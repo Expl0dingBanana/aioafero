@@ -2,9 +2,18 @@
 Changelog
 =========
 
-Version 9.4.1
+Version 9.5.0
 =============
 
+ * Lights that only expose brightness as a ``brightness-presets`` category
+   (low / medium / high), such as the Grand Duchess Christmas tree, can now be
+   dimmed instead of only toggled
+   (`Hubspace-Homeassistant#281 <https://github.com/jdeath/Hubspace-Homeassistant/issues/281>`__).
+   The presets are mapped onto ``Light.dimming`` with a new
+   ``BrightnessPresetsFeature``. Each preset's percentage comes from its device
+   value, a requested brightness snaps to the preset whose range contains it,
+   and incoming state updates keep the brightness in sync. Lights with a
+   numeric ``brightness`` function behave as before.
  * Fix setup hanging when the first discovery poll fails
    (`Hubspace-Homeassistant#275 <https://github.com/jdeath/Hubspace-Homeassistant/issues/275>`__).
    A device whose ``versions`` endpoint errors (403, 404, timeout, retries
