@@ -105,6 +105,8 @@ async def test_extract_login_data(page_filename, form_id, err_msg, expected):
     [
         # Invalid status code
         (None, None, False, {"status": 403}, auth.InvalidResponse),
+        # Unhandled non-error status: no login form or redirect to use
+        (None, None, False, {"status": 204}, auth.InvalidResponse),
         # Valid auth passed to generate_code
         (
             "auth_webapp_login.html",
