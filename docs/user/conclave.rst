@@ -55,7 +55,7 @@ Pass ``enable_conclave=True`` when constructing or opening the bridge:
    )
    await bridge.initialize()
    await bridge.async_block_until_done()
-   # ``bridge.conclave`` exposes the running client once the first poll completes.
+   # bridge.conclave exposes the running client once the first poll completes.
 
 ``AferoBridgeV1.open(..., enable_conclave=True)`` forwards the flag through the
 shorthand constructor. ``bridge.close()`` stops the Conclave client alongside

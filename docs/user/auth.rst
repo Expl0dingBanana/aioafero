@@ -183,7 +183,7 @@ no ``for_login``:
        saved_refresh_token,
        session=session,
        token=saved_bearer_token,  # optional
-       token_expiration=saved_expiration,  # needed for ``token`` to be reused
+       token_expiration=saved_expiration,  # needed for token to be reused
    )
    await bridge.initialize()
    # ...
