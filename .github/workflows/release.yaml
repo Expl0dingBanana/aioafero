@@ -1,19 +1,64 @@
 ---
+# Release pipeline: tests -> tag -> PyPI.
+# Run manually from the default branch after the version bump is merged.
+# Docs are not published here: the Read the Docs GitHub integration sees the
+# new tag and builds that docs version (needs the "SemVer -> Activate version"
+# automation rule on the Read the Docs project).
 name: Publish
 
 on:
   workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
 
 jobs:
   ci:
     uses: ./.github/workflows/reusable-ci.yaml
     secrets: inherit
 
-  pypi-publish:
+  tag:
     needs: ci
-    name: upload release to PyPI
+    name: tag release
     runs-on: ubuntu-latest
     if: github.ref_name == github.event.repository.default_branch
+    permissions:
+      contents: write
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Read version from pyproject.toml
+        id: version
+        run: |
+          VERSION=$(python3 -c "import tomllib;print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Releasing $VERSION from $GITHUB_SHA"
+      - name: Create tag and GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          # Tags are bare versions (e.g. 9.5.0); Read the Docs builds one docs
+          # version per tag. Re-running after a later step failed is fine as
+          # long as the tag already points at this commit.
+          EXISTING=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$VERSION" --jq .object.sha 2>/dev/null || true)
+          if [ -n "$EXISTING" ]; then
+            TARGET=$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$EXISTING" --jq .object.sha 2>/dev/null || echo "$EXISTING")
+            if [ "$TARGET" != "$GITHUB_SHA" ]; then
+              echo "::error::Tag $VERSION already exists on $TARGET, not $GITHUB_SHA. Bump the version in pyproject.toml."
+              exit 1
+            fi
+            echo "Tag $VERSION already on $GITHUB_SHA; continuing."
+          else
+            gh release create "$VERSION" --target "$GITHUB_SHA" --title "$VERSION" --generate-notes
+          fi
+
+  pypi-publish:
+    needs: tag
+    name: upload release to PyPI
+    runs-on: ubuntu-latest
     permissions:
       # IMPORTANT: this permission is mandatory for trusted publishing
       id-token: write
@@ -29,3 +74,6 @@ jobs:
           tox -e build
       - name: Publish package distributions to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          # Lets a re-run succeed if the upload already happened.
+          skip-existing: true
