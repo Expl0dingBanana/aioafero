@@ -40,6 +40,14 @@ Quick links
 
 .. toctree::
    :maxdepth: 2
+   :caption: BLE investigation
+   :titlesonly:
+
+   ble/index
+   ble/protocol-reference
+
+.. toctree::
+   :maxdepth: 2
    :caption: Contributing
 
    contributing

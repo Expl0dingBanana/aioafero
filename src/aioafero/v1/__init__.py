@@ -70,7 +70,7 @@ from .controllers.switch import SwitchController
 from .controllers.thermostat import ThermostatController
 from .controllers.valve import ValveController
 
-type AferoModelResource = (
+AferoModelResource = (
     models.Blinds
     | models.BlindsGateway
     | models.Device
@@ -90,7 +90,7 @@ type AferoModelResource = (
     | models.SecuritySystemSensor
 )
 
-type AferoController = (
+AferoController = (
     BlindsController
     | BlindsGatewayController
     | DeviceController

@@ -2,7 +2,6 @@
 
 import asyncio
 from collections.abc import Callable, Iterator
-import contextlib
 from dataclasses import dataclass, fields
 from inspect import iscoroutinefunction
 import re
@@ -502,7 +501,6 @@ class BaseResourcesController[AferoResource]:
         :param states: States to manually set
         :param send_duplicate_states: Send all states, regardless if there's been a change
         """
-        update_id = device_id
         try:
             cur_item = self.get_device(device_id)
         except DeviceNotFound:
@@ -511,8 +509,7 @@ class BaseResourcesController[AferoResource]:
             )
             return None
         # split devices use <elem>.update_id to specify the correct device id
-        with contextlib.suppress(AttributeError):
-            update_id = cur_item.update_id
+        update_id = getattr(cur_item, "update_id", device_id)
         if obj_in:
             device_states = dataclass_to_afero(cur_item, obj_in, send_duplicate_states)
             if not device_states:

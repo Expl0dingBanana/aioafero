@@ -371,6 +371,11 @@ class AferoAuth:
             response.raise_for_status()
         except ClientResponseError as err:
             raise InvalidResponse("Unable to query login page") from err
+        # A non-error status we do not handle (not 200 or 302) still cannot
+        # yield a login code, so fail explicitly rather than returning None.
+        raise InvalidResponse(
+            f"Unexpected response status {response.status} from login page"
+        )
 
     @staticmethod
     async def generate_challenge_data() -> AuthChallenge:

@@ -279,7 +279,6 @@ async def test_turn_on_split_device(mocked_bridge, mocker):
     await mocked_bridge.async_block_until_done()
     speaker_id = "3bec6eaa-3d87-4f3c-a065-a2b32f87c39f-light-speaker-power"
     mocked_controller = mocked_bridge.switches
-    dev = mocked_controller[speaker_id]
     # Split devices need their IDs correctly set
     json_resp = mocker.AsyncMock()
     json_resp.return_value = {

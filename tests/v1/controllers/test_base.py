@@ -22,8 +22,6 @@ from aioafero.v1.models.features import AferoFeature, AferoValueEmission, Select
 from aioafero.v1.models.resource import DeviceInformation
 from tests.v1 import utils
 
-_LOGGER = logging.getLogger(__name__)
-
 MOCK_LAST_UPDATE_TIME = 12345
 MOCK_LAST_UPDATE_TIME_MS = MOCK_LAST_UPDATE_TIME * 1000
 
