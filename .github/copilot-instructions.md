@@ -29,6 +29,10 @@ When reviewing pull requests for this repository, prioritize the checks below ov
 -   Fully async library — no blocking I/O in library code.
 -   Run locally: `uv run tox -e lint`, `uv run tox -e audit`, `uv run tox run-parallel -p auto -o --skip-env lint`.
 
+## Docs
+
+-   Flag PRs that change behavior, public API, defaults, errors, events or workflows without updating the matching `docs/user/` page, doc examples and `CHANGELOG.rst`, or that leave doc claims the change made false.
+
 ## Typing
 
 -   Public `NamedTuple` / return types must match runtime values (no `None` in fields typed as `str`).

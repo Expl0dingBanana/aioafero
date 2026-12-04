@@ -32,7 +32,8 @@ Authentication failures
 * ``OTPRequired`` / ``InvalidOTP`` — during setup, the account emailed a one-time code.
   Collect it from the user and call ``auth.submit_otp`` on the same ``v1.AferoAuth``
   instance (aioafero does not read email; see :doc:`auth`).
-* ``ExceededMaximumRetries`` — transient overload (429/503/504); bridge retries automatically.
+* ``ExceededMaximumRetries`` — the API kept answering 429/503/504 and the bridge gave up
+  after its automatic retries. Usually transient; try again later or poll less often.
 
 Incorrect split-device state
 ----------------------------

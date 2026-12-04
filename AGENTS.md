@@ -18,6 +18,18 @@ uv run tox -e docs          # when public API or docs/ changed
 
 All of the above must pass before a PR: **lint**, **audit**, **tests** (3.12–3.14), **100% coverage** ([Codecov](https://app.codecov.io/gh/Expl0dingBanana/aioafero) fails below 100%), **docs** when applicable. Coverage targets `aioafero` via `[tool.coverage.run] source_pkgs` (pytest uses bare `--cov`). After changing `src/`, run the relevant tox env and **read the missing-lines report** (or `uv run tox -e report`) before calling it done. Details: [docs/testing.rst](docs/testing.rst), [SECURITY.md](SECURITY.md).
 
+## Docs stay current (required)
+
+A change is **not done** until the docs match it. Every PR that changes behavior, public API, defaults, errors, events, CI/release workflows or supported devices must update, in the same PR:
+
+-   the relevant `docs/user/` page (and `docs/contributing.rst` / `docs/testing.rst` for tooling or workflow changes),
+-   `CHANGELOG.rst` for anything user-visible,
+-   code examples in the docs, if the change affects what they do.
+
+Before pushing, grep `docs/` and `README.rst` for every symbol, option and behavior you touched, and fix claims the change made false — not just the page you meant to edit. Run `uv run tox -e docs`. Claude Code: use the `docs-sync` skill (`.claude/skills/docs-sync/`), which has the code → page map and checklist.
+
+Read the Docs builds `latest` from every push to `main` and one version per release tag (created by the Publish workflow), so a merged change is live under `latest` right away.
+
 ## Pre-push review (reduce Copilot ping-pong)
 
 Before pushing, run the quality gate above, then review the branch diff:

@@ -20,6 +20,27 @@ value with the ``no-brightness`` category hint. That is distinct from any nightl
   ``set_state(..., color_mode=...)`` while on, or ``set_state(on=False)``.
 
 
+Brightness presets
+------------------
+
+Some lights (e.g. the Grand Duchess Christmas tree) have no numeric ``brightness``
+function and instead expose a ``brightness-presets`` category such as ``low`` /
+``medium`` / ``high``. Since 9.5.0 these are dimmable like any other light:
+
+* ``Light.dimming`` is a
+  :class:`~aioafero.v1.models.features.BrightnessPresetsFeature` (a
+  ``DimmingFeature`` subclass), so ``Light.supports_dimming`` and
+  ``Light.brightness`` work as usual, in percent.
+* Each preset's percentage comes from its device value (``presets``, e.g.
+  ``low`` → 33); ``dimming.supported`` lists only those percentages.
+* ``set_state(..., brightness=…)`` snaps to the preset whose range contains the
+  value (``ranges``), or the nearest preset otherwise, and sends the preset name.
+  ``dimming.preset_for(pct)`` / ``dimming.snap(pct)`` show what a value would pick.
+
+A light with a numeric ``brightness`` function ignores ``brightness-presets`` and
+behaves as before. Presets without a numeric device value disable this mapping.
+
+
 Dual-channel RGB+WW fixtures
 ----------------------------
 

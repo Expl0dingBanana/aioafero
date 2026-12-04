@@ -89,7 +89,7 @@ State continues to refresh in the background while the bridge is open (every
        print(light.id, light.device_information.name)
 
    light = bridge.lights.get_device("84338ebe-7ddf-4bfa-9753-3ee8cdcc8da6")
-   print(light.on)  # cached snapshot from the last poll
+   print(light.is_on)  # cached snapshot from the last poll
 
    await bridge.lights.turn_on("84338ebe-7ddf-4bfa-9753-3ee8cdcc8da6")
    await bridge.close()
@@ -167,14 +167,16 @@ Subscribe to one controller or device:
        event_filter=EventType.RESOURCE_UPDATED,
    )
 
-``bridge.events.subscribe(...)`` is lower level (raw stream / auth events) and is
-normally used inside the library, not by integrations.
+``bridge.events.subscribe(...)`` is lower level: it carries bridge-level events
+(connection status, ``INVALID_AUTH``, poll results, Conclave lifecycle) rather than
+per-device models. Integrations mainly use it to notice a rejected refresh token; see
+:ref:`reauth-events`.
 
 Reuse a refresh token
 ---------------------
 
 Skip password login when you have a saved refresh token (and optionally a still-valid
-bearer token):
+bearer token with its expiration):
 
 .. code-block:: python
 
@@ -186,13 +188,16 @@ bearer token):
        "user@example.com",
        saved_refresh_token,
        session=session,
-       token=saved_bearer_token,  # optional; skips refresh if not expired
+       token=saved_bearer_token,  # optional
+       token_expiration=saved_expiration,  # with token: skips the first refresh
    )
    await bridge.initialize()
    await bridge.async_block_until_done()
 
    # After a successful session (refresh token may rotate):
    saved_refresh_token = bridge.refresh_token
+   saved_bearer_token = bridge.token_data.token
+   saved_expiration = bridge.token_data.expiration
 
    await bridge.close()
    await session.close()
@@ -203,7 +208,8 @@ Conclave push (optional)
 For live updates without waiting for the REST poll interval, enable Conclave on
 the bridge. Setup and lifecycle are in :doc:`conclave`. The subscribe pattern
 above is unchanged — pass ``enable_conclave=True`` and use the same
-``bridge.subscribe`` / controller callbacks:
+``bridge.subscribe`` / controller callbacks (``session``, ``token_data`` and
+``on_update`` are from the examples above):
 
 .. code-block:: python
 
@@ -220,11 +226,7 @@ above is unchanged — pass ``enable_conclave=True`` and use the same
    # bridge.conclave is set once the first discovery poll and login complete.
 
    def on_event(event_type, _data):
-       if event_type in (
-           EventType.CONCLAVE_CONNECTED,
-           EventType.CONCLAVE_DISCONNECTED,
-       ):
-           print(event_type)
+       print("conclave:", event_type.value)
 
    bridge.events.subscribe(
        on_event,

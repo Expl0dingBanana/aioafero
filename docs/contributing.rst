@@ -106,6 +106,18 @@ Open ``docs/_build/html/index.html`` in a browser, or serve the tree locally:
 
 Then browse http://localhost:8000/ (user guide pages are under ``/user/``).
 
-Hosted docs are rebuilt when the **Publish** workflow runs after a release; until then,
-``main`` on GitHub may be ahead of what you see on Read the Docs — use a local build to
-review doc changes before merge.
+.. _hosted-docs:
+
+Hosted docs
+~~~~~~~~~~~
+
+Read the Docs builds through its GitHub integration, not from CI:
+
+* ``latest`` rebuilds on every push to ``main``.
+* Each release tag (created by the **Publish** workflow) becomes its own docs version
+  via the project's "SemVer → Activate version" automation rule, and ``stable`` moves
+  to the newest release.
+
+So a docs fix merged to ``main`` shows up under ``latest`` straight away, but a
+release's versioned page only ever shows the docs as they were at that tag. Use a
+local build to review doc changes before merge.

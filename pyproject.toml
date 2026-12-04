@@ -57,7 +57,7 @@ cli = [
 
 [project.urls]
 Repository = "https://github.com/Expl0dingBanana/aioafero"
-Documentation = "https://aioafero.readthedocs.io/en/latest/"
+Documentation = "https://aioafero.readthedocs.io/en/stable/"
 Changelog = "https://github.com/Expl0dingBanana/aioafero/blob/main/CHANGELOG.rst"
 
 # pyproject.toml

@@ -125,7 +125,10 @@ alongside the REST poll status events.
 Callbacks may be sync or ``async def``; async handlers are scheduled as tasks on the
 bridge event loop.
 
-* ``bridge.events`` — ``EventStream`` (polling, discovery, auth events)
+* ``bridge.events`` — ``EventStream``: bridge-level events such as ``CONNECTED`` /
+  ``DISCONNECTED`` / ``RECONNECTED``, ``INVALID_AUTH``, ``POLLED_DATA`` /
+  ``POLLED_DEVICES`` and the ``CONCLAVE_*`` lifecycle (see
+  :class:`~aioafero.types.EventType`)
 * ``bridge.subscribe(callback)`` — same callback on every initialized controller
 * ``controller.subscribe(callback, id_filter=..., event_filter=...)`` — scoped updates
 
