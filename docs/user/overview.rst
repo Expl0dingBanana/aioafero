@@ -19,14 +19,14 @@ For one account, aioafero:
   :doc:`auth`, or restored from storage).
 * **Discovers** devices from the cloud API and classifies them by type (light, fan,
   thermostat, …).
-* **Polls** device state on a timer — the API is REST-based; there is no persistent
-  WebSocket push from the cloud.
+* **Polls** device state on a timer over the REST API. Live push updates are opt-in
+  (``enable_conclave=True``; see :doc:`conclave`).
 * **Parses** raw API payloads into Python models with typed properties (on/off,
   brightness, HVAC mode, …).
 * **Sends commands** back through the same REST API when you call controller action
   methods (``turn_on``, ``set_state``, and so on).
-* **Notifies subscribers** in-process when polled state changes (optional; see
-  :doc:`examples`).
+* **Notifies subscribers** in-process when state changes, from polls or pushes
+  (optional; see :doc:`examples`).
 
 How it fits together
 --------------------

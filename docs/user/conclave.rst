@@ -1,7 +1,7 @@
 Conclave push channel
 =====================
 
-``aioafero`` 9.1 adds an optional Conclave push client that receives live device
+``aioafero`` 9.3.0 added an optional Conclave push client that receives live device
 state updates over Afero's account-scoped TLS socket. REST polling stays the
 source of truth for discovery, writes, and slow reconciliation; Conclave is
 **subscribe-only** and updates the same cached models REST polling uses.
@@ -93,7 +93,7 @@ Subscribers see push updates through the same ``bridge.subscribe`` /
 Connection status is exposed on the same :class:`~aioafero.v1.controllers.event.EventStream`
 as REST polling. Subscribe with ``bridge.events.subscribe`` and filter for
 ``EventType.CONCLAVE_CONNECTING``, ``CONCLAVE_CONNECTED``, ``CONCLAVE_DISCONNECTED``,
-and ``CONCLAVE_RECONNECTED``. The first three mirror REST ``CONNECTED`` /
+and ``CONCLAVE_RECONNECTED``. The last three mirror REST ``CONNECTED`` /
 ``DISCONNECTED`` / ``RECONNECTED``; ``CONCLAVE_CONNECTING`` is emitted on each
 reconnect attempt (REST tracks ``CONNECTING`` internally but does not emit it).
 :attr:`~aioafero.v1.conclave.client.ConclaveClient.status`
@@ -185,11 +185,12 @@ Limitations
   fetch / discovery) are also scheduled off the TLS dispatch loop for the same
   reason.
 * A **zombie** session (``welcome`` OK, heartbeats continue, but no ``private``
-  pushes) is not visible from socket-closed checks alone. Pass
-  ``push_idle_timeout=…`` to :class:`~aioafero.v1.conclave.client.ConclaveClient`
-  when you need that case (e.g. long reconcile-only REST intervals in HA). The
-  idle clock starts at ``welcome`` so a session that never receives a private
-  push is detected. :attr:`~aioafero.v1.conclave.client.ConclaveClient.push_stale`
+  pushes) is not visible from socket-closed checks alone.
+  :class:`~aioafero.v1.conclave.client.ConclaveClient` has a ``push_idle_timeout``
+  option for this (the idle clock starts at ``welcome``), but the bridge creates
+  its client with the defaults and does not expose that option, so with
+  ``enable_conclave=True`` zombie detection is off. Keep ``polling_interval`` short
+  enough that REST polling covers a silent push channel. :attr:`~aioafero.v1.conclave.client.ConclaveClient.push_stale`
   and
   :attr:`~aioafero.v1.conclave.client.ConclaveClient.seconds_since_last_push`
   expose push health for diagnostics.

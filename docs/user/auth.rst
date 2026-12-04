@@ -132,7 +132,7 @@ OTP
 
 When OTP is enabled on the account, ``login()`` raises :class:`~aioafero.errors.OTPRequired`
 after the password is accepted. The library has already stored the partial OpenID session
-on that ``AferoAuth`` instance (``_otp_data``); call ``submit_otp`` on the **same**
+in memory on that ``AferoAuth`` instance; call ``submit_otp`` on the **same**
 instance once you have the code — do not create a new ``for_login`` unless login timed
 out or failed.
 
@@ -183,15 +183,18 @@ no ``for_login``:
        saved_refresh_token,
        session=session,
        token=saved_bearer_token,  # optional
+       token_expiration=saved_expiration,  # needed for ``token`` to be reused
    )
    await bridge.initialize()
    # ...
    await bridge.close()
    await session.close()
 
-If ``token`` is provided and not expired, the first API call skips a refresh round-trip.
-Otherwise ``AferoAuth.token()`` exchanges the refresh token for a new bearer token
-automatically.
+If ``token`` and ``token_expiration`` are provided and the expiration is still in the
+future, the first API call skips a refresh round-trip. A ``token`` without
+``token_expiration`` is treated as stale. Otherwise ``AferoAuth.token()`` exchanges the
+refresh token for a new bearer token automatically. Save
+``bridge.token_data.expiration`` alongside the tokens to reuse them next time.
 
 Restore or update tokens on an existing bridge with
 :meth:`~aioafero.v1.AferoBridgeV1.set_token_data`.
@@ -223,6 +226,26 @@ Typical integration pattern (e.g. Home Assistant):
    and replace the stored refresh token.
 
 See :doc:`bridge` for bridge construction options and lifecycle.
+
+.. _reauth-events:
+
+Detecting a rejected refresh token
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Whenever the refresh token is rejected on an API request, the bridge emits
+``EventType.INVALID_AUTH`` on ``bridge.events`` and raises ``InvalidAuth``. Calls you
+make yourself (controller actions) surface the exception, but background polling only
+logs it and keeps retrying with backoff — so subscribe to the event to notice it:
+
+.. code-block:: python
+
+   from aioafero.types import EventType
+
+   def on_invalid_auth(event_type, _data):
+       # Start your re-login flow (e.g. Home Assistant reauth).
+       ...
+
+   unsub = bridge.events.subscribe(on_invalid_auth, event_filter=EventType.INVALID_AUTH)
 
 Local session cache (scripts)
 -----------------------------

@@ -38,13 +38,13 @@ Quick start (local)
    Bare ``uv run pytest`` uses ``pyproject.toml`` addopts and prints **term-missing**
    coverage.
 
-5. **All supported versions + combined coverage (optional):**
+6. **All supported versions + combined coverage (optional):**
 
    .. code-block:: bash
 
       uv run tox -e coverage
 
-6. **Parallel matrix (before commit):**
+7. **Parallel matrix (before commit):**
 
    .. code-block:: bash
 
@@ -118,14 +118,15 @@ Workflows:
 * ``.github/workflows/codeql-analysis.yml`` — CodeQL static analysis (push/PR/weekly).
 * ``.github/workflows/reusable-ci.yaml`` — shared jobs; inputs for Python versions and
   ``run-codecov``.
-* ``.github/workflows/release.yaml`` — runs CI then ``tox -e build`` and PyPI publish,
-  and triggers a Read the Docs build (default branch only; requires
-  ``READTHEDOCS_TOKEN``).
+* ``.github/workflows/release.yaml`` — **Publish** (manual, default branch only): runs
+  CI, creates the release tag (bare version, e.g. ``9.5.0``) and GitHub release from
+  the ``pyproject.toml`` version, then ``tox -e build`` and PyPI publish. It does not
+  touch Read the Docs; see :ref:`hosted-docs`.
 
 CI test step mirrors tox py envs: ``COVERAGE_FILE=.coverage.py312``, pytest with
 ``-o addopts="--cov --cov-report="``, JUnit XML per version. Coverage artifacts use
 ``include-hidden-files: true`` because ``.coverage.*`` files are dotfiles excluded by
-``upload-artifact@v4`` by default.
+``upload-artifact`` by default.
 
 Maintenance
 -----------

@@ -260,7 +260,7 @@ nothing.
 State of the code
 =================
 
-This branch is **docs-only**. During the investigation an exploratory
+The shipped library contains **no BLE code**. During the investigation an exploratory
 ``aioafero.v1.ble`` package was written, but it was **removed** once the relay
 finding showed it could only ever be a cloud-coupled bridge (no local control),
 and because much of it assumed a model that turned out to be wrong. It is not
