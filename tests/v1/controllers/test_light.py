@@ -3149,6 +3149,68 @@ def test_build_brightness_presets_requires_values():
     assert light.build_brightness_presets(dev, state) is None
 
 
+def test_build_brightness_presets_requires_function():
+    dev = utils.create_devices_from_data("light-christmas-tree.json")[2]
+    dev.functions = [
+        f for f in dev.functions if f["functionClass"] != "brightness-presets"
+    ]
+    state = next(s for s in dev.states if s.functionClass == "brightness-presets")
+    assert light.build_brightness_presets(dev, state) is None
+
+
+def test_build_brightness_presets_unknown_state_value():
+    dev = utils.create_devices_from_data("light-christmas-tree.json")[2]
+    state = next(s for s in dev.states if s.functionClass == "brightness-presets")
+    state.value = "turbo"
+    assert light.build_brightness_presets(dev, state) is None
+
+
+def test_build_brightness_presets_without_range_expression():
+    """A preset with no ``low...high`` expression snaps by closest percentage."""
+    dev = utils.create_devices_from_data("light-christmas-tree.json")[2]
+    func = next(f for f in dev.functions if f["functionClass"] == "brightness-presets")
+    medium = next(v for v in func["values"] if v["name"] == "medium")
+    medium["deviceValues"][0]["expression"] = ""
+    state = next(s for s in dev.states if s.functionClass == "brightness-presets")
+    feat = light.build_brightness_presets(dev, state)
+    assert feat.presets == {"low": 33, "medium": 66, "high": 100}
+    assert feat.ranges == {"low": (1, 33), "high": (67, 100)}
+    assert feat.preset_for(50) == "medium"
+
+
+@pytest.mark.asyncio
+async def test_initialize_brightness_presets_first_state_wins(mocked_controller):
+    """A second ``brightness-presets`` state does not replace the first."""
+    dev = utils.create_devices_from_data("light-christmas-tree.json")[2]
+    dev.states.append(
+        AferoState(
+            functionClass="brightness-presets",
+            functionInstance=None,
+            value="low",
+        )
+    )
+    await mocked_controller.initialize_elem(dev)
+    assert mocked_controller[dev.id].dimming.brightness == 100
+
+
+@pytest.mark.asyncio
+async def test_update_elem_brightness_presets_ignored_for_numeric_dimmer(
+    mocked_controller,
+):
+    await mocked_controller.initialize_elem(a21_light)
+    dev = mocked_controller[a21_light.id]
+    brightness = dev.dimming.brightness
+    dev_update = utils.create_devices_from_data("light-a21.json")[0]
+    dev_update.states = [
+        AferoState(
+            functionClass="brightness-presets", functionInstance=None, value="low"
+        )
+    ]
+    assert await mocked_controller.update_elem(dev_update) == set()
+    assert not isinstance(dev.dimming, features.BrightnessPresetsFeature)
+    assert dev.dimming.brightness == brightness
+
+
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
     ("brightness", "expected_value", "expected_brightness"),

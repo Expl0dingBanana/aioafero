@@ -142,16 +142,13 @@ class BrightnessPresetsFeature(DimmingFeature):
 
     ``brightness`` is a percentage like :class:`DimmingFeature`, so callers can
     treat it as a normal dimmer; the API receives the preset name instead.
-
-    Attributes:
-        presets: Preset name to the percentage it represents (e.g. ``low`` -> 33).
-        ranges: Preset name to the inclusive ``(low, high)`` percentages the
-            device maps to it. Brightness outside every range snaps to the
-            preset with the closest percentage.
-
     """
 
+    #: Preset name to the percentage it represents (e.g. ``low`` -> 33).
     presets: dict[str, int]
+    #: Preset name to the inclusive ``(low, high)`` percentages the device maps
+    #: to it. Brightness outside every range snaps to the preset with the
+    #: closest percentage.
     ranges: dict[str, tuple[int, int]]
 
     def preset_for(self, brightness: float) -> str:
