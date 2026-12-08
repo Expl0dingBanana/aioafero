@@ -35,6 +35,12 @@ class Light(StandardMixin):
     effect: features.EffectFeature | None = None
     supports_white: bool = False
     channels: dict[str, LightChannel] = field(default_factory=dict)
+    #: Per-segment pattern slots keyed by instance (``custom-1`` ...).
+    color_sequence_v2: dict[str, features.ColorSequenceV2Feature] = field(
+        default_factory=dict
+    )
+    #: Which ``color_sequence_v2`` slot is active (``color-individual``).
+    color_individual: features.ColorIndividualFeature | None = None
 
     def __post_init__(self):
         """Determine if white only is supported."""
@@ -62,6 +68,18 @@ class Light(StandardMixin):
         if not self.color_mode_hints:
             return False
         return hint in self.color_mode_hints.get(mode, [])
+
+    @property
+    def supports_color_sequence_v2(self) -> bool:
+        """Return if this light has per-segment pattern slots."""
+        return bool(self.color_sequence_v2)
+
+    @property
+    def active_color_sequence_v2(self) -> features.ColorSequenceV2Feature | None:
+        """Return the active per-segment pattern slot, if known."""
+        if self.color_individual is None:
+            return None
+        return self.color_sequence_v2.get(self.color_individual.slot)
 
     @property
     def supports_dimming(self) -> bool:
@@ -162,3 +180,7 @@ class LightPut[AferoResource]:
     numbers: dict[tuple[str, str | None], features.NumbersFeature] | None = field(
         default_factory=dict, repr=False, init=False
     )
+    color_sequence_v2: dict[str, features.ColorSequenceV2Feature] = field(
+        default_factory=dict
+    )
+    color_individual: features.ColorIndividualFeature | None = None

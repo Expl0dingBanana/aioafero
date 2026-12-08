@@ -2,6 +2,21 @@
 Changelog
 =========
 
+Version 9.6.0
+=============
+
+ * Per-segment pattern slots (``color-sequence-v2`` ``custom-1`` to ``custom-3``)
+   on segmented strips such as the EcoSmart ``AL-TP-RGBICTW-1`` can now be read
+   and written
+   (`Hubspace-Homeassistant#224 <https://github.com/jdeath/Hubspace-Homeassistant/issues/224>`__). ``Light.color_sequence_v2`` holds each slot as a
+   ``ColorSequenceV2Feature`` (frames, motion and brightness effects, speeds,
+   depth, Trail and Remix) and ``Light.color_individual`` the active slot.
+   ``LightController.set_color_sequence_v2`` writes a slot and shows it in one
+   update, ``activate_color_sequence_v2`` switches slots and
+   ``build_color_sequence_v2_frames`` builds frames from RGB tuples. Conclave
+   pushes of the raw slot attributes are decoded into the same model. Lights
+   without these functions behave as before.
+
 Version 9.5.0
 =============
 

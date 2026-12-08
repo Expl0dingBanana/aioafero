@@ -1,8 +1,9 @@
 """Feature Schemas used by various Afero resources."""
 
-from dataclasses import dataclass
-from enum import Enum
-from typing import Any
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, field
+from enum import Enum, IntEnum
+from typing import Any, Self
 
 from aioafero.util import percentage_to_ordered_list_item
 
@@ -69,6 +70,247 @@ class ColorFeature(AferoFeature):
                 "b": self.blue,
             }
         }
+
+
+class ColorSequenceMotionEffect(IntEnum):
+    """Motion effect of a ``color-sequence-v2`` slot (app names)."""
+
+    STEADY = 0
+    ROTATE_RIGHT = 1
+    ROTATE_LEFT = 2
+    SHUFFLE = 3
+    MIDDLE_OUT = 4
+    MIDDLE_IN = 5
+    BOUNCE = 6
+
+
+class ColorSequenceBrightnessEffect(IntEnum):
+    """Brightness effect of a ``color-sequence-v2`` slot (app names)."""
+
+    STEADY = 0
+    LIGHTNING = 1
+    OUTER_PHASE = 2
+    INNER_PHASE = 3
+    ALTER_PHASE = 4
+    BREATHING = 5
+    IMPULSE = 6
+    TWINKLE = 7
+
+
+# Trail / Remix are bits 1 / 0 of REST ``sequenceFlags`` (raw header byte 9),
+# confirmed on a live strip.
+#: ``sequenceFlags`` bit for the app's "Trail" toggle.
+COLOR_SEQUENCE_TRAIL_FLAG = 0x02
+#: ``sequenceFlags`` bit for the app's "Remix" toggle.
+COLOR_SEQUENCE_REMIX_FLAG = 0x01
+
+_FRAME_KEYS = frozenset({"r", "g", "b", "colorBrightness", "cct", "whiteBrightness"})
+_SEQUENCE_KEYS = frozenset(
+    {
+        "id",
+        "version",
+        "headerFlags",
+        "sequenceFlags",
+        "motionEffect",
+        "motionSpeed",
+        "brightnessEffect",
+        "brightnessSpeed",
+        "brightnessDepth",
+        "frameBuffer",
+    }
+)
+_FRAME_BUFFER_KEYS = frozenset({"flags", "framebuffer"})
+
+
+def _api_int(value: Any) -> int:
+    """Return ``value`` when it is a plain integer (not a bool)."""
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise TypeError(f"expected an integer, got {value!r}")
+    return int(value)
+
+
+def _enum_or_int[E: IntEnum](enum_cls: type[E], value: Any) -> E | int:
+    """Return the enum member for ``value``, or the raw int when unknown."""
+    value = _api_int(value)
+    try:
+        return enum_cls(value)
+    except ValueError:
+        return value
+
+
+@dataclass(frozen=True, kw_only=True)
+class ColorSequenceFrame:
+    """One segment of a ``color-sequence-v2`` slot.
+
+    ``cct`` is a kelvin value (raw: unsigned 16-bit little-endian) and
+    ``white_brightness`` the white channel level (raw: one byte). The app's
+    pattern editor never sets them; they are carried through unchanged.
+    """
+
+    red: int
+    green: int
+    blue: int
+    #: Segment brightness, 0-100 (0 turns the segment off and keeps its colour).
+    brightness: int = 100
+    cct: int = 0
+    white_brightness: int = 0
+    #: REST keys this library does not model, kept so emit is lossless.
+    extra: Mapping[str, Any] = field(default_factory=dict)
+
+    @classmethod
+    def from_api(cls, data: Mapping[str, Any]) -> Self:
+        """Build a frame from one REST ``framebuffer`` entry."""
+        return cls(
+            red=_api_int(data["r"]),
+            green=_api_int(data["g"]),
+            blue=_api_int(data["b"]),
+            brightness=_api_int(data["colorBrightness"]),
+            cct=_api_int(data.get("cct", 0)),
+            white_brightness=_api_int(data.get("whiteBrightness", 0)),
+            extra={k: v for k, v in data.items() if k not in _FRAME_KEYS},
+        )
+
+    @classmethod
+    def from_tuple(cls, value: Sequence[int]) -> Self:
+        """Build a frame from ``(red, green, blue)`` or ``(red, green, blue, brightness)``."""
+        if len(value) not in (3, 4):
+            raise ValueError(f"expected (r, g, b) or (r, g, b, brightness): {value!r}")
+        return cls(
+            red=value[0],
+            green=value[1],
+            blue=value[2],
+            brightness=value[3] if len(value) == 4 else 100,
+        )
+
+    def to_api(self) -> dict[str, Any]:
+        """Return the REST ``framebuffer`` entry for this frame."""
+        return {
+            **self.extra,
+            "r": self.red,
+            "g": self.green,
+            "b": self.blue,
+            "colorBrightness": self.brightness,
+            "cct": self.cct,
+            "whiteBrightness": self.white_brightness,
+        }
+
+
+@dataclass(kw_only=True)
+class ColorSequenceV2Feature(AferoFeature):
+    """One per-segment pattern slot (``color-sequence-v2`` / ``custom-N``).
+
+    ``frames`` holds one entry per segment, first segment first. Trail and
+    Remix are bits of ``sequence_flags``. ``sequence_id``, ``version``,
+    ``header_flags`` and ``frame_flags`` are carried through unchanged so that
+    parse then emit is lossless. Effect numbers the library does not know stay
+    plain ``int`` values.
+    """
+
+    frames: tuple[ColorSequenceFrame, ...]
+    motion_effect: ColorSequenceMotionEffect | int = ColorSequenceMotionEffect.STEADY
+    motion_speed: int = 50
+    brightness_effect: ColorSequenceBrightnessEffect | int = (
+        ColorSequenceBrightnessEffect.STEADY
+    )
+    brightness_speed: int = 50
+    brightness_depth: int = 100
+    #: REST ``frameBuffer.flags`` (raw header byte 10); meaning unknown.
+    frame_flags: int = 0
+    sequence_id: int = 0
+    version: int = 1
+    header_flags: int = 0
+    #: REST ``sequenceFlags``; see :attr:`trail` and :attr:`remix`.
+    sequence_flags: int = 0
+    #: Top-level REST keys this library does not model.
+    extra: Mapping[str, Any] = field(default_factory=dict)
+    #: ``frameBuffer`` REST keys this library does not model.
+    frame_buffer_extra: Mapping[str, Any] = field(default_factory=dict)
+
+    @property
+    def trail(self) -> bool:
+        """Return whether the "Trail" option is on."""
+        return bool(self.sequence_flags & COLOR_SEQUENCE_TRAIL_FLAG)
+
+    @property
+    def remix(self) -> bool:
+        """Return whether the "Remix" option is on."""
+        return bool(self.sequence_flags & COLOR_SEQUENCE_REMIX_FLAG)
+
+    @property
+    def api_value(self) -> dict[str, dict[str, Any]]:
+        """Value to send to Afero API."""
+        return {
+            "color-sequence-v2": {
+                **self.extra,
+                "id": self.sequence_id,
+                "version": self.version,
+                "headerFlags": self.header_flags,
+                "sequenceFlags": self.sequence_flags,
+                "motionEffect": int(self.motion_effect),
+                "motionSpeed": self.motion_speed,
+                "brightnessEffect": int(self.brightness_effect),
+                "brightnessSpeed": self.brightness_speed,
+                "brightnessDepth": self.brightness_depth,
+                "frameBuffer": {
+                    **self.frame_buffer_extra,
+                    "flags": self.frame_flags,
+                    "framebuffer": [frame.to_api() for frame in self.frames],
+                },
+            }
+        }
+
+    @classmethod
+    def from_api_value(
+        cls,
+        value: Any,
+        function_instance: str | None,
+        function_class: str = "color-sequence-v2",
+    ) -> Self | None:
+        """Parse a REST state value; return ``None`` when it is malformed."""
+        try:
+            body = value["color-sequence-v2"]
+            frame_buffer = body["frameBuffer"]
+            return cls(
+                function_class=function_class,
+                function_instance=function_instance,
+                frames=tuple(
+                    ColorSequenceFrame.from_api(frame)
+                    for frame in frame_buffer["framebuffer"]
+                ),
+                motion_effect=_enum_or_int(
+                    ColorSequenceMotionEffect, body["motionEffect"]
+                ),
+                motion_speed=_api_int(body["motionSpeed"]),
+                brightness_effect=_enum_or_int(
+                    ColorSequenceBrightnessEffect, body["brightnessEffect"]
+                ),
+                brightness_speed=_api_int(body["brightnessSpeed"]),
+                brightness_depth=_api_int(body["brightnessDepth"]),
+                frame_flags=_api_int(frame_buffer.get("flags", 0)),
+                sequence_id=_api_int(body.get("id", 0)),
+                version=_api_int(body.get("version", 1)),
+                header_flags=_api_int(body.get("headerFlags", 0)),
+                sequence_flags=_api_int(body.get("sequenceFlags", 0)),
+                extra={k: v for k, v in body.items() if k not in _SEQUENCE_KEYS},
+                frame_buffer_extra={
+                    k: v for k, v in frame_buffer.items() if k not in _FRAME_BUFFER_KEYS
+                },
+            )
+        except (KeyError, TypeError, AttributeError):
+            return None
+
+
+@dataclass(kw_only=True)
+class ColorIndividualFeature(AferoFeature):
+    """Active ``color-sequence-v2`` slot (``color-individual`` / ``custom``)."""
+
+    slot: str
+    slots: list[str]
+
+    @property
+    def api_value(self) -> str:
+        """Value to send to Afero API."""
+        return self.slot
 
 
 @dataclass(kw_only=True)

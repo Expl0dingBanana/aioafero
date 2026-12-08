@@ -14,7 +14,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import math
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
+
+from .color_sequence import ColorSequenceCodecError, decode_color_sequence_v2
 
 if TYPE_CHECKING:  # pragma: no cover
     from aioafero.device import AferoDevice
@@ -144,10 +146,16 @@ def coerce_rest_state_value(
     mapping; an invalid RGB update returns ``None`` so callers can preserve the
     last valid cached state instead of publishing a malformed value.
 
+    ``color-sequence-v2`` slots (attributes ``351`` to ``353`` on segmented
+    strips) are decoded from their raw bytes into the REST object; a payload
+    the codec cannot decode also returns ``None``.
+
     Other ``object`` and ``string`` functions pass through the decoded value.
     """
     if binding.function_class == "color-rgb":
         return _coerce_color_rgb(attribute_value)
+    if binding.function_class == "color-sequence-v2":
+        return _coerce_color_sequence_v2(attribute_value, attribute_data)
 
     value_str = _as_str(attribute_value)
     data_str = _as_str(attribute_data)
@@ -196,6 +204,23 @@ def _coerce_color_rgb(value: object) -> dict[str, dict[str, int]] | None:
             return None
         rgb[channel] = component
     return {"color-rgb": rgb}
+
+
+def _coerce_color_sequence_v2(
+    value: object, data: object | None
+) -> dict[str, dict[str, Any]] | None:
+    """Return a REST-shaped ``color-sequence-v2`` value from a Conclave push."""
+    if isinstance(value, dict):
+        # Already REST-shaped (e.g. replayed REST state); pass through.
+        return value if isinstance(value.get("color-sequence-v2"), dict) else None
+    for candidate in (value, data):
+        if not isinstance(candidate, str):
+            continue
+        try:
+            return {"color-sequence-v2": decode_color_sequence_v2(candidate)}
+        except ColorSequenceCodecError:
+            continue
+    return None
 
 
 def _binding_for_device_value(

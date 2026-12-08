@@ -1,0 +1,2446 @@
+[
+  {
+    "id": "a1b2c3d4-0000-4000-8000-00000000c0de",
+    "device_id": "0123456789abcdef",
+    "model": "AL-TP-RGBICTW-1",
+    "device_class": "light",
+    "default_name": "Strip Light",
+    "default_image": "color-cct-ic-tape-light-20-segment-icon",
+    "friendly_name": "Test",
+    "capabilities": [
+      {
+        "functionClass": "available",
+        "type": "boolean",
+        "schedulable": null,
+        "functionInstance": null,
+        "_opts": {}
+      },
+      {
+        "functionClass": "visible",
+        "type": "boolean",
+        "schedulable": null,
+        "functionInstance": null,
+        "_opts": {}
+      },
+      {
+        "functionClass": "direct",
+        "type": "boolean",
+        "schedulable": null,
+        "functionInstance": null,
+        "_opts": {}
+      },
+      {
+        "functionClass": "ble-mac-address",
+        "type": "string",
+        "schedulable": null,
+        "functionInstance": null,
+        "_opts": {}
+      },
+      {
+        "functionClass": "geo-coordinates",
+        "type": "object",
+        "schedulable": null,
+        "functionInstance": "system-device-location",
+        "_opts": {}
+      },
+      {
+        "functionClass": "scheduler-flags",
+        "type": "numeric",
+        "schedulable": null,
+        "functionInstance": null,
+        "_opts": {}
+      },
+      {
+        "functionClass": "wifi-ssid",
+        "type": "string",
+        "schedulable": null,
+        "functionInstance": null,
+        "_opts": {}
+      },
+      {
+        "functionClass": "wifi-rssi",
+        "type": "numeric",
+        "schedulable": null,
+        "functionInstance": null,
+        "_opts": {}
+      },
+      {
+        "functionClass": "wifi-steady-state",
+        "type": "category",
+        "schedulable": null,
+        "functionInstance": null,
+        "_opts": {
+          "values": [
+            "not-connected",
+            "pending",
+            "connected",
+            "unknown-failure",
+            "association-failure",
+            "handshake-failed",
+            "echo-failed",
+            "ssid-not-found",
+            "ntp-failed"
+          ],
+          "categoryValues": [
+            {
+              "name": "not-connected",
+              "values": [
+                "0"
+              ]
+            },
+            {
+              "name": "pending",
+              "values": [
+                "1"
+              ]
+            },
+            {
+              "name": "connected",
+              "values": [
+                "2"
+              ]
+            },
+            {
+              "name": "unknown-failure",
+              "values": [
+                "3"
+              ]
+            },
+            {
+              "name": "association-failure",
+              "values": [
+                "4"
+              ]
+            },
+            {
+              "name": "handshake-failed",
+              "values": [
+                "5"
+              ]
+            },
+            {
+              "name": "echo-failed",
+              "values": [
+                "6"
+              ]
+            },
+            {
+              "name": "ssid-not-found",
+              "values": [
+                "7"
+              ]
+            },
+            {
+              "name": "ntp-failed",
+              "values": [
+                "8"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "functionClass": "wifi-setup-state",
+        "type": "category",
+        "schedulable": null,
+        "functionInstance": null,
+        "_opts": {
+          "values": [
+            "not-connected",
+            "pending",
+            "connected",
+            "unknown-failure",
+            "association-failure",
+            "handshake-failed",
+            "echo-failed",
+            "ssid-not-found",
+            "ntp-failed"
+          ],
+          "categoryValues": [
+            {
+              "name": "not-connected",
+              "values": [
+                "0"
+              ]
+            },
+            {
+              "name": "pending",
+              "values": [
+                "1"
+              ]
+            },
+            {
+              "name": "connected",
+              "values": [
+                "2"
+              ]
+            },
+            {
+              "name": "unknown-failure",
+              "values": [
+                "3"
+              ]
+            },
+            {
+              "name": "association-failure",
+              "values": [
+                "4"
+              ]
+            },
+            {
+              "name": "handshake-failed",
+              "values": [
+                "5"
+              ]
+            },
+            {
+              "name": "echo-failed",
+              "values": [
+                "6"
+              ]
+            },
+            {
+              "name": "ssid-not-found",
+              "values": [
+                "7"
+              ]
+            },
+            {
+              "name": "ntp-failed",
+              "values": [
+                "8"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "functionClass": "wifi-mac-address",
+        "type": "string",
+        "schedulable": null,
+        "functionInstance": null,
+        "_opts": {}
+      },
+      {
+        "functionClass": "restore-values",
+        "type": "category",
+        "schedulable": false,
+        "functionInstance": null,
+        "_opts": {
+          "values": [
+            "partial-restore",
+            "not-restored",
+            "restored"
+          ],
+          "categoryValues": [
+            {
+              "name": "partial-restore",
+              "values": [
+                "2"
+              ]
+            },
+            {
+              "name": "not-restored",
+              "values": [
+                "0"
+              ]
+            },
+            {
+              "name": "restored",
+              "values": [
+                "1"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "functionClass": "color-sequence-v2",
+        "type": "object",
+        "schedulable": false,
+        "functionInstance": "custom-3",
+        "_opts": {}
+      },
+      {
+        "functionClass": "color-sequence-v2",
+        "type": "object",
+        "schedulable": false,
+        "functionInstance": "custom-2",
+        "_opts": {}
+      },
+      {
+        "functionClass": "color-sequence-v2",
+        "type": "object",
+        "schedulable": false,
+        "functionInstance": "custom-1",
+        "_opts": {}
+      },
+      {
+        "functionClass": "color-rgb",
+        "type": "object",
+        "schedulable": true,
+        "functionInstance": null,
+        "_opts": {}
+      },
+      {
+        "functionClass": "color-temperature",
+        "type": "numeric",
+        "schedulable": true,
+        "functionInstance": null,
+        "_opts": {
+          "range": {
+            "min": 2700,
+            "max": 6500,
+            "step": 100
+          }
+        }
+      },
+      {
+        "functionClass": "color-individual",
+        "type": "category",
+        "schedulable": true,
+        "functionInstance": "custom",
+        "_opts": {
+          "values": [
+            "custom-3",
+            "custom-2",
+            "custom-1"
+          ],
+          "categoryValues": [
+            {
+              "name": "custom-3",
+              "hints": [
+                "20-segment",
+                "no-white"
+              ],
+              "values": [
+                "353"
+              ]
+            },
+            {
+              "name": "custom-2",
+              "hints": [
+                "20-segment",
+                "no-white"
+              ],
+              "values": [
+                "352"
+              ]
+            },
+            {
+              "name": "custom-1",
+              "hints": [
+                "20-segment",
+                "no-white"
+              ],
+              "values": [
+                "351"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "functionClass": "color-sequence",
+        "type": "category",
+        "schedulable": true,
+        "functionInstance": "custom",
+        "_opts": {
+          "values": [
+            "moonlight",
+            "getting-ready",
+            "nightlight",
+            "clarity",
+            "dinner-party",
+            "chill",
+            "focus",
+            "sleep",
+            "wake-up"
+          ],
+          "categoryValues": [
+            {
+              "name": "moonlight",
+              "values": [
+                "0C000088130A000000"
+              ]
+            },
+            {
+              "name": "getting-ready",
+              "values": [
+                "0B0000CC105B000000"
+              ]
+            },
+            {
+              "name": "nightlight",
+              "values": [
+                "0A00008C0A05000000"
+              ]
+            },
+            {
+              "name": "clarity",
+              "values": [
+                "090000881364000000"
+              ]
+            },
+            {
+              "name": "dinner-party",
+              "values": [
+                "080000F00A3E000000"
+              ]
+            },
+            {
+              "name": "chill",
+              "values": [
+                "070000800C28000000"
+              ]
+            },
+            {
+              "name": "focus",
+              "values": [
+                "060000301155000000"
+              ]
+            },
+            {
+              "name": "sleep",
+              "values": [
+                "0504008C0A280008078C0A05000000"
+              ]
+            },
+            {
+              "name": "wake-up",
+              "values": [
+                "0204008C0A050008078C0A64000000"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "functionClass": "color-sequence",
+        "type": "category",
+        "schedulable": true,
+        "functionInstance": "preset",
+        "_opts": {
+          "values": [
+            "hanukkah",
+            "cross-faded",
+            "rainbow-roll",
+            "may-tricks",
+            "st-patricks-day",
+            "vote-of-confidence-six",
+            "easter-eggs-six",
+            "penguin-disco",
+            "rainbow-rudolf",
+            "prism",
+            "snowfall",
+            "mistletoe",
+            "rainbow-road",
+            "white-star",
+            "red-shift",
+            "effervescent",
+            "under-the-sea",
+            "double-rainbow",
+            "cinco-de-mayo",
+            "halloween",
+            "valentines-day",
+            "rainbow",
+            "july-4th",
+            "christmas",
+            "jump-3",
+            "jump-7",
+            "fade-3",
+            "fade-7",
+            "custom"
+          ],
+          "categoryValues": [
+            {
+              "name": "hanukkah",
+              "hints": [
+                "WinterHolidays"
+              ],
+              "values": [
+                "10039"
+              ]
+            },
+            {
+              "name": "cross-faded",
+              "hints": [
+                "FunPatterns"
+              ],
+              "values": [
+                "10037"
+              ]
+            },
+            {
+              "name": "rainbow-roll",
+              "hints": [
+                "FunPatterns"
+              ],
+              "values": [
+                "10036"
+              ]
+            },
+            {
+              "name": "may-tricks",
+              "hints": [
+                "FunPatterns"
+              ],
+              "values": [
+                "10034"
+              ]
+            },
+            {
+              "name": "st-patricks-day",
+              "hints": [
+                "MoreHolidays"
+              ],
+              "values": [
+                "10032"
+              ]
+            },
+            {
+              "name": "vote-of-confidence-six",
+              "hints": [
+                "FunPatterns"
+              ],
+              "values": [
+                "10031"
+              ]
+            },
+            {
+              "name": "easter-eggs-six",
+              "hints": [
+                "MoreHolidays"
+              ],
+              "values": [
+                "10030"
+              ]
+            },
+            {
+              "name": "penguin-disco",
+              "hints": [
+                "WinterHolidays"
+              ],
+              "values": [
+                "10027"
+              ]
+            },
+            {
+              "name": "rainbow-rudolf",
+              "hints": [
+                "WinterHolidays"
+              ],
+              "values": [
+                "10025"
+              ]
+            },
+            {
+              "name": "prism",
+              "hints": [
+                "FunPatterns"
+              ],
+              "values": [
+                "10023"
+              ]
+            },
+            {
+              "name": "snowfall",
+              "hints": [
+                "WinterHolidays"
+              ],
+              "values": [
+                "10042"
+              ]
+            },
+            {
+              "name": "mistletoe",
+              "hints": [
+                "WinterHolidays"
+              ],
+              "values": [
+                "10018"
+              ]
+            },
+            {
+              "name": "rainbow-road",
+              "hints": [
+                "FunPatterns"
+              ],
+              "values": [
+                "10017"
+              ]
+            },
+            {
+              "name": "white-star",
+              "hints": [
+                "WinterHolidays"
+              ],
+              "values": [
+                "10016"
+              ]
+            },
+            {
+              "name": "red-shift",
+              "hints": [
+                "FunPatterns"
+              ],
+              "values": [
+                "10012"
+              ]
+            },
+            {
+              "name": "effervescent",
+              "hints": [
+                "FunPatterns"
+              ],
+              "values": [
+                "10046"
+              ]
+            },
+            {
+              "name": "under-the-sea",
+              "hints": [
+                "FunPatterns"
+              ],
+              "values": [
+                "10010"
+              ]
+            },
+            {
+              "name": "double-rainbow",
+              "hints": [
+                "FunPatterns"
+              ],
+              "values": [
+                "10009"
+              ]
+            },
+            {
+              "name": "cinco-de-mayo",
+              "hints": [
+                "MoreHolidays"
+              ],
+              "values": [
+                "10040"
+              ]
+            },
+            {
+              "name": "halloween",
+              "hints": [
+                "FunPatterns"
+              ],
+              "values": [
+                "10045"
+              ]
+            },
+            {
+              "name": "valentines-day",
+              "hints": [
+                "MoreHolidays"
+              ],
+              "values": [
+                "10044"
+              ]
+            },
+            {
+              "name": "rainbow",
+              "hints": [
+                "FunPatterns"
+              ],
+              "values": [
+                "10002"
+              ]
+            },
+            {
+              "name": "july-4th",
+              "hints": [
+                "MoreHolidays"
+              ],
+              "values": [
+                "10041"
+              ]
+            },
+            {
+              "name": "christmas",
+              "hints": [
+                "WinterHolidays"
+              ],
+              "values": [
+                "10000"
+              ]
+            },
+            {
+              "name": "jump-3",
+              "hints": [
+                "FunPatterns"
+              ],
+              "values": [
+                "305"
+              ]
+            },
+            {
+              "name": "jump-7",
+              "hints": [
+                "FunPatterns"
+              ],
+              "values": [
+                "304"
+              ]
+            },
+            {
+              "name": "fade-3",
+              "hints": [
+                "FunPatterns"
+              ],
+              "values": [
+                "303"
+              ]
+            },
+            {
+              "name": "fade-7",
+              "hints": [
+                "FunPatterns"
+              ],
+              "values": [
+                "302"
+              ]
+            },
+            {
+              "name": "custom",
+              "values": [
+                "300"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "functionClass": "power",
+        "type": "category",
+        "schedulable": true,
+        "functionInstance": null,
+        "_opts": {
+          "values": [
+            "on",
+            "off"
+          ],
+          "categoryValues": [
+            {
+              "name": "on",
+              "values": [
+                "1"
+              ]
+            },
+            {
+              "name": "off",
+              "values": [
+                "0"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "functionClass": "speed",
+        "type": "numeric",
+        "schedulable": true,
+        "functionInstance": "color-sequence",
+        "_opts": {
+          "range": {
+            "min": -10,
+            "max": 10,
+            "step": 1
+          }
+        }
+      },
+      {
+        "functionClass": "brightness",
+        "type": "numeric",
+        "schedulable": true,
+        "functionInstance": null,
+        "_opts": {
+          "range": {
+            "min": 1,
+            "max": 100,
+            "step": 1
+          }
+        }
+      },
+      {
+        "functionClass": "color-mode",
+        "type": "category",
+        "schedulable": true,
+        "functionInstance": null,
+        "_opts": {
+          "values": [
+            "music-sync",
+            "individual",
+            "sequence",
+            "white",
+            "color"
+          ],
+          "categoryValues": [
+            {
+              "name": "music-sync",
+              "values": [
+                "6"
+              ]
+            },
+            {
+              "name": "individual",
+              "values": [
+                "4"
+              ]
+            },
+            {
+              "name": "sequence",
+              "values": [
+                "2"
+              ]
+            },
+            {
+              "name": "white",
+              "values": [
+                "0"
+              ]
+            },
+            {
+              "name": "color",
+              "values": [
+                "1"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "functions": [
+      {
+        "id": "080f7e03-ac50-4949-aaca-e79f82d3099f",
+        "functionClass": "restore-values",
+        "type": "category",
+        "schedulable": false,
+        "values": [
+          {
+            "id": "5d605a2b-acde-49cd-9642-7b268923acd9",
+            "name": "partial-restore",
+            "deviceValues": [
+              {
+                "id": "72b4b28b-9df6-4e69-9e00-f1ee51001add",
+                "type": "attribute",
+                "key": "100",
+                "value": "2"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "871d8dc2-84a4-4d1f-99d5-2a4e3be2e87c",
+            "name": "not-restored",
+            "deviceValues": [
+              {
+                "id": "a7b202ab-a508-4235-9c97-c25799782590",
+                "type": "attribute",
+                "key": "100",
+                "value": "0"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "e16c6003-9217-4626-83b0-757c9ea47e53",
+            "name": "restored",
+            "deviceValues": [
+              {
+                "id": "ef9547d2-97f6-412f-a886-babd7005a4d8",
+                "type": "attribute",
+                "key": "100",
+                "value": "1"
+              }
+            ],
+            "range": {}
+          }
+        ]
+      },
+      {
+        "id": "110696fa-5eab-4dfd-a465-9fa1a1c86f7f",
+        "functionClass": "color-sequence-v2",
+        "functionInstance": "custom-3",
+        "type": "object",
+        "schedulable": false,
+        "values": [
+          {
+            "id": "7a42074f-34d0-4032-8484-f61d0eb5bcd1",
+            "name": "color-sequence-v2",
+            "deviceValues": [
+              {
+                "id": "177e723d-5472-4488-b759-0f4320ff6e13",
+                "type": "attribute",
+                "key": "353",
+                "format": "color-sequence-v2"
+              }
+            ],
+            "range": {}
+          }
+        ]
+      },
+      {
+        "id": "72499e50-11fa-4f7c-b1de-c06fd973ec23",
+        "functionClass": "color-sequence-v2",
+        "functionInstance": "custom-2",
+        "type": "object",
+        "schedulable": false,
+        "values": [
+          {
+            "id": "b616c29f-97f4-4c83-915c-89f5c6fe67ac",
+            "name": "color-sequence-v2",
+            "deviceValues": [
+              {
+                "id": "2c95daff-0e4e-4d1f-a7d0-5ef7a85dd668",
+                "type": "attribute",
+                "key": "352",
+                "format": "color-sequence-v2"
+              }
+            ],
+            "range": {}
+          }
+        ]
+      },
+      {
+        "id": "376ccd2d-56c8-4a33-ac0d-a108076e5769",
+        "functionClass": "color-sequence-v2",
+        "functionInstance": "custom-1",
+        "type": "object",
+        "schedulable": false,
+        "values": [
+          {
+            "id": "30087e57-d3ae-437d-a737-af75bb00b297",
+            "name": "color-sequence-v2",
+            "deviceValues": [
+              {
+                "id": "07c8dc35-2bb9-48ef-9a4d-0e6d1611db84",
+                "type": "attribute",
+                "key": "351",
+                "format": "color-sequence-v2"
+              }
+            ],
+            "range": {}
+          }
+        ]
+      },
+      {
+        "id": "01af4f8c-3f16-494e-8152-999d694b1a94",
+        "functionClass": "color-rgb",
+        "type": "object",
+        "schedulable": true,
+        "values": [
+          {
+            "id": "52a85834-a660-4a3e-8557-d1d2f1127694",
+            "name": "color-rgb",
+            "deviceValues": [
+              {
+                "id": "4c4ca6e5-53df-4170-a8d5-3a93ec2a4872",
+                "type": "attribute",
+                "key": "4",
+                "format": "color-rgb"
+              }
+            ],
+            "range": {}
+          }
+        ]
+      },
+      {
+        "id": "600bbed3-2529-4664-bc94-f588f8958f8b",
+        "functionClass": "color-temperature",
+        "type": "numeric",
+        "schedulable": true,
+        "values": [
+          {
+            "id": "fa716ef6-bb7f-4f50-be8b-1695477bd4a2",
+            "name": "color-temperature",
+            "deviceValues": [
+              {
+                "id": "b9bff2ca-04ad-4f60-9e32-a55d0f788d42",
+                "type": "attribute",
+                "key": "3"
+              }
+            ],
+            "range": {
+              "min": 2700,
+              "max": 6500,
+              "step": 100
+            }
+          }
+        ]
+      },
+      {
+        "id": "1335a2e8-3429-4c3e-8161-7a6a503ccd40",
+        "functionClass": "color-individual",
+        "functionInstance": "custom",
+        "type": "category",
+        "schedulable": true,
+        "values": [
+          {
+            "id": "c1fd5914-2a89-4ea5-b893-bf0cd6bb0e57",
+            "name": "custom-3",
+            "hints": [
+              "20-segment",
+              "no-white"
+            ],
+            "deviceValues": [
+              {
+                "id": "20844f08-4532-477b-a9fa-46d9e4217902",
+                "type": "attribute",
+                "key": "12",
+                "value": "353"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "bd4b3c6f-cf81-4e73-92e3-fc906b1d8a81",
+            "name": "custom-2",
+            "hints": [
+              "20-segment",
+              "no-white"
+            ],
+            "deviceValues": [
+              {
+                "id": "7b533e1f-9490-4e99-ae7b-cdcc393a4a10",
+                "type": "attribute",
+                "key": "12",
+                "value": "352"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "6904e31b-2572-4de3-9c89-6651583f70c2",
+            "name": "custom-1",
+            "hints": [
+              "20-segment",
+              "no-white"
+            ],
+            "deviceValues": [
+              {
+                "id": "80a35f54-96a7-4a6c-b1d0-75ac7537a69c",
+                "type": "attribute",
+                "key": "12",
+                "value": "351"
+              }
+            ],
+            "range": {}
+          }
+        ]
+      },
+      {
+        "id": "d9ad6106-be47-4f95-b4c1-7e68bc8dc766",
+        "functionClass": "color-sequence",
+        "functionInstance": "custom",
+        "type": "category",
+        "schedulable": true,
+        "values": [
+          {
+            "id": "4a18dedb-926b-4ff8-9681-3b5d7e8a0d28",
+            "name": "moonlight",
+            "deviceValues": [
+              {
+                "id": "dc64d484-8583-4129-83fe-4688c5a02245",
+                "type": "attribute",
+                "key": "300",
+                "value": "0C000088130A000000"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "ce2fed1c-a7a4-4d46-90c0-7ddda8985b5e",
+            "name": "getting-ready",
+            "deviceValues": [
+              {
+                "id": "23a6feea-2293-4255-ad8c-656a24ca2ca8",
+                "type": "attribute",
+                "key": "300",
+                "value": "0B0000CC105B000000"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "17f6d6ca-388c-489d-80f5-e256f327953a",
+            "name": "nightlight",
+            "deviceValues": [
+              {
+                "id": "626f2b73-1ff1-4b03-94c1-dbb200044005",
+                "type": "attribute",
+                "key": "300",
+                "value": "0A00008C0A05000000"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "5ef697bb-7b49-45ad-8f0c-357153b00bca",
+            "name": "clarity",
+            "deviceValues": [
+              {
+                "id": "3adc3240-f7ec-41c7-8a4b-94a005e8ebb0",
+                "type": "attribute",
+                "key": "300",
+                "value": "090000881364000000"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "ebd4573b-48eb-4393-8cdb-3c3a13becb08",
+            "name": "dinner-party",
+            "deviceValues": [
+              {
+                "id": "6f88575e-e7af-4ea7-9e42-efd551eb05f4",
+                "type": "attribute",
+                "key": "300",
+                "value": "080000F00A3E000000"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "2ef2be3d-1d4b-4e09-a845-1e9ee65dd876",
+            "name": "chill",
+            "deviceValues": [
+              {
+                "id": "83b31654-67db-4bc7-9b00-acf62467541f",
+                "type": "attribute",
+                "key": "300",
+                "value": "070000800C28000000"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "fd5754da-247f-4889-b6dc-255d0292a0f6",
+            "name": "focus",
+            "deviceValues": [
+              {
+                "id": "c8ad96c4-5407-4d30-b37e-7beecf3373b9",
+                "type": "attribute",
+                "key": "300",
+                "value": "060000301155000000"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "ccbed99b-b7e5-45a6-92a7-a27499b05f4b",
+            "name": "sleep",
+            "deviceValues": [
+              {
+                "id": "4e0ba080-2888-4d05-bd6d-496886166536",
+                "type": "attribute",
+                "key": "300",
+                "value": "0504008C0A280008078C0A05000000"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "ade0e7c2-ca54-4293-b6dc-3ae90afbfbce",
+            "name": "wake-up",
+            "deviceValues": [
+              {
+                "id": "7070e40d-aa39-4a37-aae3-8e27934fcde5",
+                "type": "attribute",
+                "key": "300",
+                "value": "0204008C0A050008078C0A64000000"
+              }
+            ],
+            "range": {}
+          }
+        ]
+      },
+      {
+        "id": "824c59e0-3c0d-4f4d-b71f-582a452bd77d",
+        "functionClass": "color-sequence",
+        "functionInstance": "preset",
+        "type": "category",
+        "schedulable": true,
+        "values": [
+          {
+            "id": "36539084-1d06-4975-bba5-940f2a6acb35",
+            "name": "hanukkah",
+            "hints": [
+              "WinterHolidays"
+            ],
+            "deviceValues": [
+              {
+                "id": "87c6e037-1c4f-49d9-ab74-456f99529643",
+                "type": "attribute",
+                "key": "6",
+                "value": "10039"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "0a3c2c94-160b-4ded-8ba7-3e258a89746a",
+            "name": "cross-faded",
+            "hints": [
+              "FunPatterns"
+            ],
+            "deviceValues": [
+              {
+                "id": "bdced4fe-c507-4d94-849b-df503270e7d5",
+                "type": "attribute",
+                "key": "6",
+                "value": "10037"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "1a18325b-5afc-41f6-b68a-e64458f64f44",
+            "name": "rainbow-roll",
+            "hints": [
+              "FunPatterns"
+            ],
+            "deviceValues": [
+              {
+                "id": "5f31a6d5-dcc8-4992-a41f-1f603df06e60",
+                "type": "attribute",
+                "key": "6",
+                "value": "10036"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "04d71226-9981-4640-b173-7931df6dbaee",
+            "name": "may-tricks",
+            "hints": [
+              "FunPatterns"
+            ],
+            "deviceValues": [
+              {
+                "id": "4779d745-b8f4-404d-af5c-8edc2b5f395c",
+                "type": "attribute",
+                "key": "6",
+                "value": "10034"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "f0e4e63a-aaa9-4442-ac5f-fac09bb14ee7",
+            "name": "st-patricks-day",
+            "hints": [
+              "MoreHolidays"
+            ],
+            "deviceValues": [
+              {
+                "id": "b4194d76-b1f7-4405-a221-4f5d56ad3041",
+                "type": "attribute",
+                "key": "6",
+                "value": "10032"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "6d056127-8915-4699-92f9-56ca5d45b5e9",
+            "name": "vote-of-confidence-six",
+            "hints": [
+              "FunPatterns"
+            ],
+            "deviceValues": [
+              {
+                "id": "718bccb8-504b-4021-aff9-45f3311def9f",
+                "type": "attribute",
+                "key": "6",
+                "value": "10031"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "e59514e4-7ca4-4124-bed7-0e9cc38fdad8",
+            "name": "easter-eggs-six",
+            "hints": [
+              "MoreHolidays"
+            ],
+            "deviceValues": [
+              {
+                "id": "82b478ac-afb5-4e22-9b1d-63f7f72a38e2",
+                "type": "attribute",
+                "key": "6",
+                "value": "10030"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "24d8ce56-323a-48b4-8454-c3cd07e34837",
+            "name": "penguin-disco",
+            "hints": [
+              "WinterHolidays"
+            ],
+            "deviceValues": [
+              {
+                "id": "a98df402-f6f7-45f6-b006-471ccd8ae94e",
+                "type": "attribute",
+                "key": "6",
+                "value": "10027"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "a3cb0e81-5326-4d68-90a1-59033a71d7de",
+            "name": "rainbow-rudolf",
+            "hints": [
+              "WinterHolidays"
+            ],
+            "deviceValues": [
+              {
+                "id": "017b10c6-8cd4-4ca9-86c7-2f3d2aa67cbd",
+                "type": "attribute",
+                "key": "6",
+                "value": "10025"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "77bbb22e-ab8f-4da1-8334-1163e5a23145",
+            "name": "prism",
+            "hints": [
+              "FunPatterns"
+            ],
+            "deviceValues": [
+              {
+                "id": "d72eee55-fe59-483d-a3d5-b6744f2742d1",
+                "type": "attribute",
+                "key": "6",
+                "value": "10023"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "7480f025-b4dd-4d2d-a66a-0e48d965a9f9",
+            "name": "snowfall",
+            "hints": [
+              "WinterHolidays"
+            ],
+            "deviceValues": [
+              {
+                "id": "a6f6cad8-ced7-42e4-afac-d75a3dc4542d",
+                "type": "attribute",
+                "key": "6",
+                "value": "10042"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "3f2b393f-78a1-40db-b10a-96d261310b01",
+            "name": "mistletoe",
+            "hints": [
+              "WinterHolidays"
+            ],
+            "deviceValues": [
+              {
+                "id": "4bee6031-fa10-497f-abc7-6781c6b5d269",
+                "type": "attribute",
+                "key": "6",
+                "value": "10018"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "17755e7a-2e58-427a-9715-71c72aa9fad6",
+            "name": "rainbow-road",
+            "hints": [
+              "FunPatterns"
+            ],
+            "deviceValues": [
+              {
+                "id": "276db768-5237-4b13-9568-92f49109f9b8",
+                "type": "attribute",
+                "key": "6",
+                "value": "10017"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "c49b56f3-a0b7-469e-b257-e09f2e4c060c",
+            "name": "white-star",
+            "hints": [
+              "WinterHolidays"
+            ],
+            "deviceValues": [
+              {
+                "id": "29e3ea81-80b7-4528-afa4-72502c1b243c",
+                "type": "attribute",
+                "key": "6",
+                "value": "10016"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "5a9c7acd-3f45-4875-9084-761dff7e5152",
+            "name": "red-shift",
+            "hints": [
+              "FunPatterns"
+            ],
+            "deviceValues": [
+              {
+                "id": "0966570b-5a64-499c-adc4-311aee828375",
+                "type": "attribute",
+                "key": "6",
+                "value": "10012"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "af7ee4bd-b13c-407e-ae4f-ae2b97468c1a",
+            "name": "effervescent",
+            "hints": [
+              "FunPatterns"
+            ],
+            "deviceValues": [
+              {
+                "id": "8442b42d-42c1-402d-a060-127067588c76",
+                "type": "attribute",
+                "key": "6",
+                "value": "10046"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "4ed2dc5e-4665-4e7d-b9b3-3dee2eba4348",
+            "name": "under-the-sea",
+            "hints": [
+              "FunPatterns"
+            ],
+            "deviceValues": [
+              {
+                "id": "19d2983f-5335-454c-9294-d385e0bf3727",
+                "type": "attribute",
+                "key": "6",
+                "value": "10010"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "9fd933e4-24e8-4d9a-a678-4b5cbbe6029e",
+            "name": "double-rainbow",
+            "hints": [
+              "FunPatterns"
+            ],
+            "deviceValues": [
+              {
+                "id": "02d5fc27-e702-4156-be39-2ebb8c1ad73b",
+                "type": "attribute",
+                "key": "6",
+                "value": "10009"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "0bcc7a2d-76b0-4219-af01-c6168690b20c",
+            "name": "cinco-de-mayo",
+            "hints": [
+              "MoreHolidays"
+            ],
+            "deviceValues": [
+              {
+                "id": "94f871c7-eb64-48e0-9841-c90ebef3bc87",
+                "type": "attribute",
+                "key": "6",
+                "value": "10040"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "95fb48bd-0632-4616-88a3-268cc1775686",
+            "name": "halloween",
+            "hints": [
+              "FunPatterns"
+            ],
+            "deviceValues": [
+              {
+                "id": "4a226fa1-f11f-4c5a-8d9a-ad0a35fa4ac7",
+                "type": "attribute",
+                "key": "6",
+                "value": "10045"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "a72c8674-0d29-42bf-95f9-9d8ba0141ed5",
+            "name": "valentines-day",
+            "hints": [
+              "MoreHolidays"
+            ],
+            "deviceValues": [
+              {
+                "id": "d07ef627-de09-4668-91e2-0d78a7cbc8f3",
+                "type": "attribute",
+                "key": "6",
+                "value": "10044"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "51d4b258-e61c-44d5-ae12-7f784fd3c56e",
+            "name": "rainbow",
+            "hints": [
+              "FunPatterns"
+            ],
+            "deviceValues": [
+              {
+                "id": "4477250f-1664-4f29-a002-6878643e757a",
+                "type": "attribute",
+                "key": "6",
+                "value": "10002"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "62b74f63-643f-483d-8346-3fcff374a452",
+            "name": "july-4th",
+            "hints": [
+              "MoreHolidays"
+            ],
+            "deviceValues": [
+              {
+                "id": "1aa47c81-3c65-45da-9928-7a2ddd730381",
+                "type": "attribute",
+                "key": "6",
+                "value": "10041"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "bca8552c-2715-4e10-8342-0bf9b70d4cc0",
+            "name": "christmas",
+            "hints": [
+              "WinterHolidays"
+            ],
+            "deviceValues": [
+              {
+                "id": "096bb43e-f0c6-48d1-b34c-5cc09b62c951",
+                "type": "attribute",
+                "key": "6",
+                "value": "10000"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "3e5e068f-0f82-4077-ac1f-d235dc8ec1c3",
+            "name": "jump-3",
+            "hints": [
+              "FunPatterns"
+            ],
+            "deviceValues": [
+              {
+                "id": "6a7d1444-0974-4757-8b64-14b5b201e027",
+                "type": "attribute",
+                "key": "6",
+                "value": "305"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "d7c2a554-dcaf-4607-b010-51425ff9834a",
+            "name": "jump-7",
+            "hints": [
+              "FunPatterns"
+            ],
+            "deviceValues": [
+              {
+                "id": "3437277a-0b10-45db-8bf9-bc02f96e0aa8",
+                "type": "attribute",
+                "key": "6",
+                "value": "304"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "e258d839-f6d0-40d4-9a8d-0af420b7b0b5",
+            "name": "fade-3",
+            "hints": [
+              "FunPatterns"
+            ],
+            "deviceValues": [
+              {
+                "id": "28b49614-051b-4258-af02-fa841f40d210",
+                "type": "attribute",
+                "key": "6",
+                "value": "303"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "f2b55391-2432-409c-a9bf-b3637935767a",
+            "name": "fade-7",
+            "hints": [
+              "FunPatterns"
+            ],
+            "deviceValues": [
+              {
+                "id": "8ac80026-bef9-4fc2-9395-c1801b1066f5",
+                "type": "attribute",
+                "key": "6",
+                "value": "302"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "3091328a-3554-4059-b095-648035389372",
+            "name": "custom",
+            "deviceValues": [
+              {
+                "id": "ed7c8a7f-fe16-4134-bd34-e442b3961e59",
+                "type": "attribute",
+                "key": "6",
+                "value": "300"
+              }
+            ],
+            "range": {}
+          }
+        ]
+      },
+      {
+        "id": "549ddd1f-84af-46c9-8bd0-034bebd6de4f",
+        "functionClass": "power",
+        "type": "category",
+        "schedulable": true,
+        "values": [
+          {
+            "id": "17012d5a-c29d-4c5d-a39e-720f66d847fb",
+            "name": "on",
+            "deviceValues": [
+              {
+                "id": "69460430-beed-4661-9eef-2db56902651d",
+                "type": "attribute",
+                "key": "1",
+                "value": "1"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "52b01b36-1060-43ae-a6af-bf035d43bb33",
+            "name": "off",
+            "deviceValues": [
+              {
+                "id": "07a18665-2e8f-40bf-b39a-64fd403f4e34",
+                "type": "attribute",
+                "key": "1",
+                "value": "0"
+              }
+            ],
+            "range": {}
+          }
+        ]
+      },
+      {
+        "id": "9b4ab3b3-3f70-4bf0-b364-33f38d75aeb8",
+        "functionClass": "speed",
+        "functionInstance": "color-sequence",
+        "type": "numeric",
+        "schedulable": true,
+        "values": [
+          {
+            "id": "fbbe1207-2986-425d-9c4f-bfd06d4c5487",
+            "name": "speed",
+            "deviceValues": [
+              {
+                "id": "b9309e75-ce72-4330-8073-81f31bc98a90",
+                "type": "attribute",
+                "key": "11"
+              }
+            ],
+            "range": {
+              "min": -10,
+              "max": 10,
+              "step": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "54fb02d6-7005-4cee-87f3-78ec9a3d56ce",
+        "functionClass": "brightness",
+        "type": "numeric",
+        "schedulable": true,
+        "values": [
+          {
+            "id": "d3acc14b-8c0d-418f-b07b-be42ecbcf92f",
+            "name": "brightness",
+            "deviceValues": [
+              {
+                "id": "996510be-db89-4673-aa5a-d6c290c23c92",
+                "type": "attribute",
+                "key": "2"
+              }
+            ],
+            "range": {
+              "min": 1,
+              "max": 100,
+              "step": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "86076abe-867f-407b-b26f-f964b33a1b90",
+        "functionClass": "color-mode",
+        "type": "category",
+        "schedulable": true,
+        "values": [
+          {
+            "id": "ef339d85-0b1a-459d-9e7a-3b3b01d37e9a",
+            "name": "music-sync",
+            "deviceValues": [
+              {
+                "id": "460fdbf2-a7a9-4158-8722-edec6cad8234",
+                "type": "attribute",
+                "key": "5",
+                "value": "6"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "e7ce65af-13e1-472d-83cb-661ff1e77908",
+            "name": "individual",
+            "deviceValues": [
+              {
+                "id": "cd2b9e48-d4ad-4954-9f19-cd44ee2ed314",
+                "type": "attribute",
+                "key": "5",
+                "value": "4"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "dbc15970-fe1c-4821-9a0c-b02225313519",
+            "name": "sequence",
+            "deviceValues": [
+              {
+                "id": "bc0c44c5-87d4-4236-a590-b36eaa94cf12",
+                "type": "attribute",
+                "key": "5",
+                "value": "2"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "db76855f-ad20-4420-ad4c-7c04cfb06f92",
+            "name": "white",
+            "deviceValues": [
+              {
+                "id": "e00b2e25-9099-483d-8aef-c7193bb747f1",
+                "type": "attribute",
+                "key": "5",
+                "value": "0"
+              }
+            ],
+            "range": {}
+          },
+          {
+            "id": "2f649697-c7a6-48ee-a863-bd5549e13485",
+            "name": "color",
+            "deviceValues": [
+              {
+                "id": "aa6f70f0-b7ff-4f3d-b12a-6afab2fd5ee4",
+                "type": "attribute",
+                "key": "5",
+                "value": "1"
+              }
+            ],
+            "range": {}
+          }
+        ]
+      }
+    ],
+    "states": [
+      {
+        "functionClass": "restore-values",
+        "value": "partial-restore",
+        "lastUpdateTime": 0,
+        "functionInstance": null
+      },
+      {
+        "functionClass": "color-sequence-v2",
+        "value": {
+          "color-sequence-v2": {
+            "sequenceFlags": 0,
+            "brightnessSpeed": 50,
+            "motionSpeed": 50,
+            "motionEffect": 0,
+            "brightnessEffect": 0,
+            "headerFlags": 128,
+            "frameBuffer": {
+              "flags": 0,
+              "framebuffer": [
+                {
+                  "r": 0,
+                  "b": 255,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 255,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 255,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 255,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 255,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 255,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 255,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 255,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 255,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 255,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 255,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 255,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 255,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 255,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 255,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 255,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 255,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 255,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 255,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 255,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                }
+              ]
+            },
+            "id": 0,
+            "version": 1,
+            "brightnessDepth": 100
+          }
+        },
+        "lastUpdateTime": 0,
+        "functionInstance": "custom-3"
+      },
+      {
+        "functionClass": "color-sequence-v2",
+        "value": {
+          "color-sequence-v2": {
+            "sequenceFlags": 0,
+            "brightnessSpeed": 50,
+            "motionSpeed": 50,
+            "motionEffect": 0,
+            "brightnessEffect": 0,
+            "headerFlags": 128,
+            "frameBuffer": {
+              "flags": 0,
+              "framebuffer": [
+                {
+                  "r": 0,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 255,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 255,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 255,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 255,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 255,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 255,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 255,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 255,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 255,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 255,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 255,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 255,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 255,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 255,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 255,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 255,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 255,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 255,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 255,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 0,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 255,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                }
+              ]
+            },
+            "id": 0,
+            "version": 1,
+            "brightnessDepth": 100
+          }
+        },
+        "lastUpdateTime": 0,
+        "functionInstance": "custom-2"
+      },
+      {
+        "functionClass": "color-sequence-v2",
+        "value": {
+          "color-sequence-v2": {
+            "sequenceFlags": 0,
+            "brightnessSpeed": 50,
+            "motionSpeed": 50,
+            "motionEffect": 0,
+            "brightnessEffect": 0,
+            "headerFlags": 128,
+            "frameBuffer": {
+              "flags": 0,
+              "framebuffer": [
+                {
+                  "r": 255,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 255,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 255,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 255,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 255,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 255,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 255,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 255,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 255,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 255,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 255,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 255,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 255,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 255,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 255,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 255,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 255,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 255,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 255,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                },
+                {
+                  "r": 255,
+                  "b": 0,
+                  "cct": 0,
+                  "g": 0,
+                  "colorBrightness": 100,
+                  "whiteBrightness": 0
+                }
+              ]
+            },
+            "id": 0,
+            "version": 1,
+            "brightnessDepth": 100
+          }
+        },
+        "lastUpdateTime": 0,
+        "functionInstance": "custom-1"
+      },
+      {
+        "functionClass": "color-rgb",
+        "value": {
+          "color-rgb": {
+            "r": 255,
+            "b": 0,
+            "g": 255
+          }
+        },
+        "lastUpdateTime": 0,
+        "functionInstance": null
+      },
+      {
+        "functionClass": "color-temperature",
+        "value": 3000,
+        "lastUpdateTime": 0,
+        "functionInstance": null
+      },
+      {
+        "functionClass": "color-individual",
+        "value": "custom-1",
+        "lastUpdateTime": 0,
+        "functionInstance": "custom"
+      },
+      {
+        "functionClass": "color-sequence",
+        "value": "focus",
+        "lastUpdateTime": 0,
+        "functionInstance": "custom"
+      },
+      {
+        "functionClass": "color-sequence",
+        "value": "rainbow",
+        "lastUpdateTime": 0,
+        "functionInstance": "preset"
+      },
+      {
+        "functionClass": "power",
+        "value": "on",
+        "lastUpdateTime": 0,
+        "functionInstance": null
+      },
+      {
+        "functionClass": "speed",
+        "value": 0,
+        "lastUpdateTime": 0,
+        "functionInstance": "color-sequence"
+      },
+      {
+        "functionClass": "brightness",
+        "value": 100,
+        "lastUpdateTime": 0,
+        "functionInstance": null
+      },
+      {
+        "functionClass": "color-mode",
+        "value": "white",
+        "lastUpdateTime": 0,
+        "functionInstance": null
+      },
+      {
+        "functionClass": "wifi-steady-state",
+        "value": "connected",
+        "lastUpdateTime": 0,
+        "functionInstance": null
+      },
+      {
+        "functionClass": "wifi-setup-state",
+        "value": "connected",
+        "lastUpdateTime": 0,
+        "functionInstance": null
+      },
+      {
+        "functionClass": "scheduler-flags",
+        "value": 0,
+        "lastUpdateTime": 0,
+        "functionInstance": null
+      },
+      {
+        "functionClass": "available",
+        "value": true,
+        "lastUpdateTime": 0,
+        "functionInstance": null
+      },
+      {
+        "functionClass": "visible",
+        "value": true,
+        "lastUpdateTime": 0,
+        "functionInstance": null
+      },
+      {
+        "functionClass": "direct",
+        "value": true,
+        "lastUpdateTime": 0,
+        "functionInstance": null
+      }
+    ],
+    "children": [],
+    "manufacturerName": "Ecosmart",
+    "version_data": null
+  }
+]

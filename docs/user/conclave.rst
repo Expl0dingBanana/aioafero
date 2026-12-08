@@ -122,6 +122,11 @@ is ``53``), ``category`` text becomes the semantics name (``"3500"`` is
 ``true`` / ``false``. ``color-rgb`` values sent as six hexadecimal digits (for
 example ``FF0000``) are decoded into the REST channel mapping; malformed RGB
 values are skipped so they cannot replace the last valid cached color.
+``color-sequence-v2`` pattern slots (attributes ``351`` to ``353`` on segmented
+strips) arrive as raw bytes and are decoded into the REST object by
+:mod:`aioafero.v1.conclave.color_sequence`; a payload it cannot decode (bad
+length, or a non-zero header byte 2, whose meaning is unknown) is skipped and the next REST
+poll reconciles the slot.
 ``status_change`` updates
 ``available``, ``visible``, and ``direct`` only — not ``linked``, ``connected``, or
 ``rssi``.
@@ -156,6 +161,7 @@ integration:
 * ``protocol`` — login frame builder and ``private`` / ``public`` envelope parsing
 * ``frames`` — incremental decoder (zlib prefix, JSON objects, ``\n`` heartbeats)
 * ``semantics`` — per-device attribute index and REST value coercion
+* ``color_sequence`` — raw codec for ``color-sequence-v2`` pattern slots
 * ``events`` — apply pushes to the bridge cache and fan out controller events
 * ``client`` — TLS session, reconnect loop, and dispatch to ``events``
 

@@ -6,6 +6,7 @@ from aioafero.device import AferoDevice, SplitDeviceId
 from aioafero.errors import AferoError
 from aioafero.types import EventType, TemperatureUnit
 from aioafero.v1.conclave import events
+from aioafero.v1.models import features
 from tests.v1 import utils
 from tests.v1.conclave.helpers import get_conclave_dump, get_conclave_frames
 from tests.v1.utils import create_devices_from_data, create_hs_raw_from_device
@@ -962,3 +963,106 @@ async def test_conclave_temperature_respects_bridge_unit(mocked_bridge, unit, ex
         if s.functionClass == "temperature" and s.functionInstance == "current-temp"
     )
     assert state.value == expected
+
+
+_RGBIC_DUMP = "light-rgbic-strip.json"
+# Captured attribute 352 payload: segment 5 off, Bounce at 77, Twinkle at 24,
+# depth 55, Trail and Remix on (see tests/v1/conclave/test_color_sequence.py).
+_EDITED_352 = (
+    "00800001064D0718370300140000FF640000000000FF640000000000FF640000000000FF6400"
+    "0000FF00000000000000FF006400000000FF006400000000FF006400000000FF006400000000"
+    "FF00640000000000FF6400000000FF006400000000FF00640000000000FF640000000000FF64"
+    "0000000000FF640000000000FF640000000000FF640000000000FF640000000000FF64000000"
+)
+
+
+async def _seed_rgbic_strip(bridge):
+    strip = utils.create_devices_from_data(_RGBIC_DUMP)[0]
+    await bridge.events.generate_events_from_data(
+        utils.create_hs_raw_from_dump(_RGBIC_DUMP)
+    )
+    await bridge.async_block_until_done()
+    return strip, bridge.lights[strip.id]
+
+
+def _attr_payload(device, attr_id, value, data):
+    return {
+        "id": device.device_id,
+        "attribute": {
+            "id": attr_id,
+            "value": value,
+            "data": data,
+            "updatedTimestamp": 1700000000000,
+        },
+    }
+
+
+@pytest.mark.asyncio
+async def test_color_sequence_v2_push_updates_light_slot(mocked_bridge):
+    """A raw 352 push lands on the same model REST parses into."""
+    strip, light = await _seed_rgbic_strip(mocked_bridge)
+    assert light.color_sequence_v2["custom-2"].frames[0].green == 255
+
+    payload = _attr_payload(strip, 352, _EDITED_352, _EDITED_352)
+    assert await events.apply_attr_change(mocked_bridge, payload) is True
+    await mocked_bridge.async_block_until_done()
+
+    slot = light.color_sequence_v2["custom-2"]
+    assert slot.motion_effect is features.ColorSequenceMotionEffect.BOUNCE
+    assert slot.motion_speed == 77
+    assert slot.brightness_effect is features.ColorSequenceBrightnessEffect.TWINKLE
+    assert slot.brightness_speed == 24
+    assert slot.brightness_depth == 55
+    assert slot.trail is True
+    assert slot.remix is True
+    assert (slot.frames[4].red, slot.frames[4].brightness) == (255, 0)
+    assert len(slot.frames) == 20
+    # Other slots are untouched.
+    assert light.color_sequence_v2["custom-1"].frames[0].red == 255
+    cached = mocked_bridge.get_afero_device(strip.id)
+    state = next(
+        s
+        for s in cached.states
+        if s.functionClass == "color-sequence-v2" and s.functionInstance == "custom-2"
+    )
+    assert state.value == slot.api_value
+
+
+@pytest.mark.asyncio
+async def test_color_sequence_v2_undecodable_push_keeps_cache(mocked_bridge):
+    strip, light = await _seed_rgbic_strip(mocked_bridge)
+    before = light.color_sequence_v2["custom-1"]
+    bad = "008000010032003264000014FF0000640000"
+    payload = _attr_payload(strip, 351, bad, bad)
+    assert await events.apply_attr_change(mocked_bridge, payload) is False
+    await mocked_bridge.async_block_until_done()
+    assert light.color_sequence_v2["custom-1"] == before
+
+
+@pytest.mark.asyncio
+async def test_color_individual_and_unknown_mode_pushes(mocked_bridge):
+    """Attribute 12 selects the slot; color-mode 10 is kept as a raw value."""
+    strip, light = await _seed_rgbic_strip(mocked_bridge)
+    assert light.color_individual.slot == "custom-1"
+
+    assert await events.apply_attr_change(
+        mocked_bridge, _attr_payload(strip, 12, "352", "6001")
+    )
+    await mocked_bridge.async_block_until_done()
+    assert light.color_individual.slot == "custom-2"
+    assert light.active_color_sequence_v2 is light.color_sequence_v2["custom-2"]
+
+    assert await events.apply_attr_change(
+        mocked_bridge, _attr_payload(strip, 5, "4", "04")
+    )
+    await mocked_bridge.async_block_until_done()
+    assert light.color_mode.mode == "individual"
+
+    # The app's "Circadian Rhythm Mode" writes color-mode 10, which the
+    # function list does not name; it must not break the light.
+    assert await events.apply_attr_change(
+        mocked_bridge, _attr_payload(strip, 5, "10", "0A")
+    )
+    await mocked_bridge.async_block_until_done()
+    assert light.color_mode.mode == "10"
+    assert light.color_individual.slot == "custom-2"
