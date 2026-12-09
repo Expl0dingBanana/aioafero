@@ -3621,6 +3621,26 @@ async def test_set_state_ignores_color_sequence_v2_unsupported(
         ({"brightness_depth": -1}, "brightness_depth must be between"),
         ({"motion_effect": 7}, "is not a valid ColorSequenceMotionEffect"),
         ({"brightness_effect": 8}, "is not a valid ColorSequenceBrightnessEffect"),
+        ({"motion_effect": True}, "motion_effect must be an integer"),
+        ({"brightness_effect": False}, "brightness_effect must be an integer"),
+        (
+            {
+                "frames": [features.ColorSequenceFrame(red=0, green=0, blue=0, cct=-1)]
+                * 20
+            },
+            "cct must be between",
+        ),
+        (
+            {
+                "frames": [
+                    features.ColorSequenceFrame(
+                        red=0, green=0, blue=0, white_brightness=101
+                    )
+                ]
+                * 20
+            },
+            "white_brightness must be between",
+        ),
     ],
 )
 async def test_set_color_sequence_v2_validation(

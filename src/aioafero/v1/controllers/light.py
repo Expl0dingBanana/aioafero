@@ -4,6 +4,7 @@ from collections.abc import Sequence
 from contextlib import suppress
 import copy
 from dataclasses import replace
+from enum import IntEnum
 import logging
 import re
 
@@ -1159,6 +1160,13 @@ def _check_range(name: str, value: int, low: int, high: int) -> int:
     return value
 
 
+def _check_enum[E: IntEnum](name: str, enum_cls: type[E], value: E | int) -> E:
+    """Return the enum member for an integer ``value``; reject booleans and non-ints."""
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise TypeError(f"{name} must be an integer, got {value!r}")
+    return enum_cls(value)
+
+
 def _validate_frames(
     frames: Sequence[features.ColorSequenceFrame], expected: int
 ) -> None:
@@ -1170,6 +1178,8 @@ def _validate_frames(
         _check_range("green", frame.green, 0, 255)
         _check_range("blue", frame.blue, 0, 255)
         _check_range("brightness", frame.brightness, 0, 100)
+        _check_range("cct", frame.cct, 0, 65535)
+        _check_range("white_brightness", frame.white_brightness, 0, 100)
 
 
 def _apply_color_sequence_changes(
@@ -1196,12 +1206,16 @@ def _apply_color_sequence_changes(
         _validate_frames(new_frames, len(current.frames))
         changes["frames"] = new_frames
     if motion_effect is not None:
-        changes["motion_effect"] = features.ColorSequenceMotionEffect(motion_effect)
+        changes["motion_effect"] = _check_enum(
+            "motion_effect", features.ColorSequenceMotionEffect, motion_effect
+        )
     if motion_speed is not None:
         changes["motion_speed"] = _check_range("motion_speed", motion_speed, 1, 100)
     if brightness_effect is not None:
-        changes["brightness_effect"] = features.ColorSequenceBrightnessEffect(
-            brightness_effect
+        changes["brightness_effect"] = _check_enum(
+            "brightness_effect",
+            features.ColorSequenceBrightnessEffect,
+            brightness_effect,
         )
     if brightness_speed is not None:
         changes["brightness_speed"] = _check_range(
