@@ -41,6 +41,62 @@ A light with a numeric ``brightness`` function ignores ``brightness-presets`` an
 behaves as before. Presets without a numeric device value disable this mapping.
 
 
+Per-segment patterns (``color-sequence-v2``)
+--------------------------------------------
+
+Segmented strips such as the EcoSmart ``AL-TP-RGBICTW-1`` (20 segments) have three
+pattern slots, ``custom-1`` to ``custom-3`` (the app's "Edit Pattern" screen, shown
+in its "String Lights" tab). Since 9.6.0 they are parsed and writable. Lights
+without these functions are unchanged (``color_sequence_v2`` is empty and
+``color_individual`` is ``None``).
+
+* ``Light.color_sequence_v2`` — slot instance →
+  :class:`~aioafero.v1.models.features.ColorSequenceV2Feature`: ``frames`` (one
+  :class:`~aioafero.v1.models.features.ColorSequenceFrame` per segment: ``red``,
+  ``green``, ``blue``, ``brightness`` 0-100), ``motion_effect``
+  (:class:`~aioafero.v1.models.features.ColorSequenceMotionEffect`),
+  ``motion_speed`` 1-100, ``brightness_effect``
+  (:class:`~aioafero.v1.models.features.ColorSequenceBrightnessEffect`),
+  ``brightness_speed`` 1-100, ``brightness_depth`` 0-100, and ``trail`` /
+  ``remix`` (bits 1 and 0 of ``sequence_flags``, the cloud's ``sequenceFlags``).
+  ``frame_flags`` (the cloud's ``frameBuffer.flags``) is kept as a plain integer;
+  its meaning is unknown.
+* ``Light.color_individual`` — the active slot
+  (:class:`~aioafero.v1.models.features.ColorIndividualFeature`);
+  ``Light.active_color_sequence_v2`` returns that slot's feature and
+  ``Light.supports_color_sequence_v2`` the capability.
+* The slot is shown while ``color-mode`` is ``individual``.
+
+.. code-block:: python
+
+   from aioafero.v1.models.features import ColorSequenceMotionEffect
+
+   # One (r, g, b) or (r, g, b, brightness) tuple per segment: 20 on this strip.
+   colors = [(255, 0, 0)] * 10 + [(0, 0, 255, 50)] * 10
+   frames = bridge.lights.build_color_sequence_v2_frames(light.id, "custom-1", colors)
+   await bridge.lights.set_color_sequence_v2(
+       light.id,
+       "custom-1",
+       frames=frames,
+       motion_effect=ColorSequenceMotionEffect.ROTATE_RIGHT,
+       motion_speed=30,
+   )
+   await bridge.lights.activate_color_sequence_v2(light.id, "custom-2")
+
+``set_color_sequence_v2`` keeps any field left as ``None``, always writes the whole
+slot (never suppressed by the cache) and, unless ``activate=False``, sends power on,
+``color-mode`` ``individual`` and ``color-individual`` = the slot in the same
+update. The frame count must match the slot's current length; values out of range
+raise ``ValueError`` (non-integers raise ``TypeError``).
+
+Each frame also carries ``cct`` (kelvin) and ``white_brightness``. The app's pattern
+editor never sets them; they are kept unchanged on write, but their visible effect
+on the strip has not been documented yet. Effect numbers outside the known enums are
+kept as plain ``int`` values. The app's
+"Circadian Rhythm Mode" sets ``color-mode`` to a value the cloud does not name;
+``Light.color_mode.mode`` then holds the raw value (``"10"``) over Conclave.
+
+
 Dual-channel RGB+WW fixtures
 ----------------------------
 

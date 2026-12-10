@@ -489,3 +489,71 @@ def test_build_attribute_index_coerces_non_string_device_value():
     )
     index = semantics.build_attribute_index(device)
     assert index["1"][0].device_value == "1"
+
+
+_SEQ_BINDING = semantics.SemanticBinding(
+    "color-sequence-v2", "custom-1", "color-sequence-v2", None, "object"
+)
+_SEQ_HEX = "008000010132003264020002FF000064000000000A0532000000"
+
+
+def test_coerce_color_sequence_v2_decodes_hex():
+    assert semantics.coerce_rest_state_value(_SEQ_BINDING, _SEQ_HEX, _SEQ_HEX) == {
+        "color-sequence-v2": {
+            "id": 0,
+            "headerFlags": 128,
+            "sequenceFlags": 2,
+            "version": 1,
+            "motionEffect": 1,
+            "motionSpeed": 50,
+            "brightnessEffect": 0,
+            "brightnessSpeed": 50,
+            "brightnessDepth": 100,
+            "frameBuffer": {
+                "flags": 0,
+                "framebuffer": [
+                    {
+                        "r": 255,
+                        "g": 0,
+                        "b": 0,
+                        "colorBrightness": 100,
+                        "cct": 0,
+                        "whiteBrightness": 0,
+                    },
+                    {
+                        "r": 0,
+                        "g": 10,
+                        "b": 5,
+                        "colorBrightness": 50,
+                        "cct": 0,
+                        "whiteBrightness": 0,
+                    },
+                ],
+            },
+        }
+    }
+
+
+def test_coerce_color_sequence_v2_falls_back_to_data():
+    decoded = semantics.coerce_rest_state_value(_SEQ_BINDING, "nothex", _SEQ_HEX)
+    assert decoded["color-sequence-v2"]["motionEffect"] == 1
+
+
+@pytest.mark.parametrize(
+    ("value", "data"),
+    [
+        ("nothex", None),
+        ("0080", "0080"),
+        (None, None),
+        (12, None),
+        ({"color-sequence-v2": "x"}, None),
+        ({"other": {}}, None),
+    ],
+)
+def test_coerce_color_sequence_v2_rejects(value, data):
+    assert semantics.coerce_rest_state_value(_SEQ_BINDING, value, data) is None
+
+
+def test_coerce_color_sequence_v2_passes_rest_shape_through():
+    value = {"color-sequence-v2": {"motionEffect": 0}}
+    assert semantics.coerce_rest_state_value(_SEQ_BINDING, value) is value

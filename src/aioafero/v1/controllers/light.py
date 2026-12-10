@@ -1,8 +1,10 @@
 """Controller holding and managing Hubspace resources of type `light`."""
 
+from collections.abc import Sequence
 from contextlib import suppress
 import copy
 from dataclasses import replace
+from enum import IntEnum
 import logging
 import re
 
@@ -177,6 +179,29 @@ def apply_brightness_state_update(
     if cur_item.dimming.function_instance != instance:
         cur_item.dimming.function_instance = instance
         updated_keys.add("dimming")
+
+
+def apply_color_sequence_v2_update(
+    cur_item: Light, state: AferoState, updated_keys: set[str]
+) -> None:
+    """Apply an inbound ``color-sequence-v2`` or ``color-individual`` state."""
+    if state.functionClass == "color-individual":
+        if (
+            cur_item.color_individual is not None
+            and cur_item.color_individual.slot != state.value
+        ):
+            cur_item.color_individual.slot = state.value
+            updated_keys.add("color_individual")
+        return
+    new_slot = features.ColorSequenceV2Feature.from_api_value(
+        state.value, state.functionInstance
+    )
+    if (
+        new_slot is not None
+        and cur_item.color_sequence_v2.get(state.functionInstance) != new_slot
+    ):
+        cur_item.color_sequence_v2[state.functionInstance] = new_slot
+        updated_keys.add("color_sequence_v2")
 
 
 _PRESET_RANGE = re.compile(r"^\s*(\d+)\s*\.\.\.\s*(\d+)\s*$")
@@ -488,6 +513,144 @@ class LightController(BaseResourcesController[Light]):
         """
         await self.set_state(device_id, on=True, effect=effect, color_mode="sequence")
 
+    def build_color_sequence_v2_frames(
+        self,
+        device_id: str,
+        slot: str,
+        colors: Sequence[Sequence[int]],
+    ) -> tuple[features.ColorSequenceFrame, ...]:
+        """Build pattern frames from RGB tuples for a light's slot.
+
+        Args:
+            device_id: Device ID from this controller.
+            slot: Slot instance (``custom-1``, ``custom-2`` or ``custom-3``).
+            colors: One ``(red, green, blue)`` or
+                ``(red, green, blue, brightness)`` tuple per segment, first
+                segment first. Brightness defaults to ``100``.
+
+        Returns:
+            Frames ready for :meth:`set_color_sequence_v2`.
+
+        Raises:
+            DeviceNotFound: If ``device_id`` is not tracked by this controller.
+            TypeError: If a color or brightness is not an integer.
+            ValueError: If the light has no such slot, the number of colors
+                differs from the slot's current length, or a value is out of
+                range.
+
+        """
+        current = self.get_device(device_id).color_sequence_v2.get(slot)
+        if current is None:
+            raise ValueError(f"Light {device_id} has no color-sequence-v2 slot {slot}")
+        frames = tuple(features.ColorSequenceFrame.from_tuple(c) for c in colors)
+        _validate_frames(frames, len(current.frames))
+        return frames
+
+    async def activate_color_sequence_v2(self, device_id: str, slot: str) -> None:
+        """Show a per-segment pattern slot, turning the light on if needed.
+
+        Sends ``color-individual`` = ``slot`` and ``color-mode`` =
+        ``individual``.
+
+        Args:
+            device_id: Device ID from this controller.
+            slot: Slot instance (``custom-1``, ``custom-2`` or ``custom-3``).
+
+        """
+        try:
+            cur_item = self.get_device(device_id)
+        except errors.DeviceNotFound:
+            self._logger.info("Unable to find device %s", device_id)
+            return
+        if slot not in cur_item.color_sequence_v2:
+            self._logger.warning(
+                "Ignoring unknown color-sequence-v2 slot %r for device %s",
+                slot,
+                device_id,
+            )
+            return
+        await self.set_state(
+            device_id, on=True, color_mode="individual", color_individual=slot
+        )
+
+    async def set_color_sequence_v2(
+        self,
+        device_id: str,
+        slot: str,
+        *,
+        frames: Sequence[features.ColorSequenceFrame | Sequence[int]] | None = None,
+        motion_effect: features.ColorSequenceMotionEffect | int | None = None,
+        motion_speed: int | None = None,
+        brightness_effect: features.ColorSequenceBrightnessEffect | int | None = None,
+        brightness_speed: int | None = None,
+        brightness_depth: int | None = None,
+        trail: bool | None = None,
+        remix: bool | None = None,
+        activate: bool = True,
+    ) -> None:
+        """Write a per-segment pattern slot and (by default) show it.
+
+        Fields left as ``None`` keep the slot's current (cached) value. The
+        whole slot is always written (``color-sequence-v2/<slot>``), even when
+        the cache says it is unchanged. With ``activate`` the same update also
+        turns the light on and sends ``color-individual`` = ``slot`` and
+        ``color-mode`` = ``individual``.
+
+        Args:
+            device_id: Device ID from this controller.
+            slot: Slot instance (``custom-1``, ``custom-2`` or ``custom-3``).
+            frames: One frame per segment; RGB(+brightness) tuples are
+                accepted. Must match the slot's current length.
+            motion_effect: Motion effect.
+            motion_speed: Motion speed ``1``-``100``.
+            brightness_effect: Brightness effect.
+            brightness_speed: Brightness speed ``1``-``100``.
+            brightness_depth: Brightness depth ``0``-``100``.
+            trail: "Trail" option.
+            remix: "Remix" option.
+            activate: Also make the slot active and switch to individual mode.
+
+        Raises:
+            TypeError: If a frame value or setting is not an integer.
+            ValueError: If a value is out of range or the frame count differs
+                from the slot's length.
+
+        """
+        try:
+            cur_item = self.get_device(device_id)
+        except errors.DeviceNotFound:
+            self._logger.info("Unable to find device %s", device_id)
+            return
+        current = cur_item.color_sequence_v2.get(slot)
+        if current is None:
+            self._logger.warning(
+                "Ignoring unknown color-sequence-v2 slot %r for device %s",
+                slot,
+                device_id,
+            )
+            return
+        new_slot = _apply_color_sequence_changes(
+            current,
+            frames=frames,
+            motion_effect=motion_effect,
+            motion_speed=motion_speed,
+            brightness_effect=brightness_effect,
+            brightness_speed=brightness_speed,
+            brightness_depth=brightness_depth,
+            trail=trail,
+            remix=remix,
+        )
+        if not activate:
+            await self.set_state(device_id, color_sequence_v2=new_slot)
+            return
+        await self.set_state(
+            device_id,
+            on=True,
+            color_mode="individual",
+            color_sequence_v2=new_slot,
+            color_individual=slot,
+        )
+
     async def initialize_elem(self, afero_device: AferoDevice) -> Light:
         """Initialize the element.
 
@@ -508,6 +671,8 @@ class LightController(BaseResourcesController[Light]):
         dual_channel = is_dual_channel_rgb_fixture(afero_device)
         channels: dict[str, LightChannel] = {}
         color_seq_states: dict[str | None, AferoState] = {}
+        color_sequence_v2: dict[str, features.ColorSequenceV2Feature] = {}
+        color_individual: features.ColorIndividualFeature | None = None
         if dual_channel:
             for name in _channel_brightness_instances(afero_device):
                 channels[name] = LightChannel()
@@ -570,6 +735,27 @@ class LightController(BaseResourcesController[Light]):
                     function_class=state.functionClass,
                     function_instance=state.functionInstance,
                 )
+            elif state.functionClass == "color-sequence-v2":
+                slot = features.ColorSequenceV2Feature.from_api_value(
+                    state.value, state.functionInstance
+                )
+                if slot is None:
+                    logger.debug(
+                        "Skipping malformed color-sequence-v2/%s on %s",
+                        state.functionInstance,
+                        afero_device.id,
+                    )
+                else:
+                    color_sequence_v2[state.functionInstance] = slot
+            elif state.functionClass == "color-individual":
+                color_individual = features.ColorIndividualFeature(
+                    slot=state.value,
+                    slots=sorted(process_names(func_def["values"]))
+                    if func_def
+                    else [state.value],
+                    function_class=state.functionClass,
+                    function_instance=state.functionInstance,
+                )
             elif state.functionClass == "available":
                 available = state.value
             elif dual_channel and state.functionClass == "toggle":
@@ -620,6 +806,8 @@ class LightController(BaseResourcesController[Light]):
             color_mode_hints=color_mode_hints or None,
             effect=effect,
             numbers=numbers,
+            color_sequence_v2=color_sequence_v2,
+            color_individual=color_individual,
         )
         return self._items[afero_device.id]
 
@@ -692,6 +880,8 @@ class LightController(BaseResourcesController[Light]):
                     if cur_item.channels[instance].on != new_val:
                         cur_item.channels[instance].on = new_val
                         updated_keys.add("channels")
+            elif state.functionClass in ("color-sequence-v2", "color-individual"):
+                apply_color_sequence_v2_update(cur_item, state, updated_keys)
             elif state.functionClass == "available":
                 if cur_item.available != state.value:
                     cur_item.available = state.value
@@ -733,6 +923,8 @@ class LightController(BaseResourcesController[Light]):
         force_white_mode: int | None = None,
         numbers: dict[tuple[str, str | None], float] | None = None,
         channel: str | None = None,
+        color_sequence_v2: features.ColorSequenceV2Feature | None = None,
+        color_individual: str | None = None,
     ) -> None:
         """Update light state in the cloud.
 
@@ -753,6 +945,11 @@ class LightController(BaseResourcesController[Light]):
                 a channel off also moves ``color-mode`` to the remaining
                 channel when one is still on. Unknown channel names are
                 ignored (logged) and do not fall through to primary power.
+            color_sequence_v2: Complete per-segment pattern slot to write; its
+                ``function_instance`` names the slot (``custom-1`` ...).
+                Slots the light does not have are ignored. When set, every
+                requested state is sent even if the cache says it is unchanged.
+            color_individual: Slot to make active (``color-individual``).
 
         ``no-brightness`` modes omit brightness and, when turning on from off,
         select the mode before power (aborting if that PUT fails). Turn-off
@@ -838,6 +1035,8 @@ class LightController(BaseResourcesController[Light]):
                 numbers=numbers,
                 channel=channel,
                 channel_valid=channel_valid,
+                color_sequence_v2=color_sequence_v2,
+                color_individual=color_individual,
             )
         await self.update(
             device_id, obj_in=update_obj, send_duplicate_states=send_duplicate_states
@@ -857,6 +1056,8 @@ def _populate_light_put(
     numbers: dict[tuple[str, str | None], float] | None,
     channel: str | None,
     channel_valid: bool,
+    color_sequence_v2: features.ColorSequenceV2Feature | None = None,
+    color_individual: str | None = None,
 ) -> bool:
     """Apply non-force-white fields to ``update_obj``.
 
@@ -933,7 +1134,106 @@ def _populate_light_put(
             send_duplicate_states = True
     if effect is not None and cur_item.effect is not None:
         update_obj.effect = replace(cur_item.effect, effect=effect)
+    if (
+        color_sequence_v2 is not None
+        and color_sequence_v2.function_instance in cur_item.color_sequence_v2
+    ):
+        update_obj.color_sequence_v2[color_sequence_v2.function_instance] = (
+            color_sequence_v2
+        )
+        # The device only shows a slot that was actually written; never let a
+        # stale cache suppress part of a pattern update.
+        send_duplicate_states = True
+    if color_individual is not None and cur_item.color_individual is not None:
+        update_obj.color_individual = replace(
+            cur_item.color_individual, slot=color_individual
+        )
     return send_duplicate_states
+
+
+def _check_range(name: str, value: int, low: int, high: int) -> int:
+    """Return ``value`` when it is an int in ``[low, high]``; else raise."""
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise TypeError(f"{name} must be an integer, got {value!r}")
+    if not low <= value <= high:
+        raise ValueError(f"{name} must be between {low} and {high}, got {value}")
+    return value
+
+
+def _check_enum[E: IntEnum](name: str, enum_cls: type[E], value: E | int) -> E:
+    """Return the enum member for an integer ``value``; reject booleans and non-ints."""
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise TypeError(f"{name} must be an integer, got {value!r}")
+    return enum_cls(value)
+
+
+def _validate_frames(
+    frames: Sequence[features.ColorSequenceFrame], expected: int
+) -> None:
+    """Validate frame values and count for a color-sequence-v2 write."""
+    if len(frames) != expected:
+        raise ValueError(f"Expected {expected} frames for this slot, got {len(frames)}")
+    for frame in frames:
+        _check_range("red", frame.red, 0, 255)
+        _check_range("green", frame.green, 0, 255)
+        _check_range("blue", frame.blue, 0, 255)
+        _check_range("brightness", frame.brightness, 0, 100)
+        _check_range("cct", frame.cct, 0, 65535)
+        _check_range("white_brightness", frame.white_brightness, 0, 100)
+
+
+def _apply_color_sequence_changes(
+    current: features.ColorSequenceV2Feature,
+    *,
+    frames: Sequence[features.ColorSequenceFrame | Sequence[int]] | None,
+    motion_effect: features.ColorSequenceMotionEffect | int | None,
+    motion_speed: int | None,
+    brightness_effect: features.ColorSequenceBrightnessEffect | int | None,
+    brightness_speed: int | None,
+    brightness_depth: int | None,
+    trail: bool | None,
+    remix: bool | None,
+) -> features.ColorSequenceV2Feature:
+    """Return ``current`` with the requested (validated) changes applied."""
+    changes: dict = {}
+    if frames is not None:
+        new_frames = tuple(
+            frame
+            if isinstance(frame, features.ColorSequenceFrame)
+            else features.ColorSequenceFrame.from_tuple(frame)
+            for frame in frames
+        )
+        _validate_frames(new_frames, len(current.frames))
+        changes["frames"] = new_frames
+    if motion_effect is not None:
+        changes["motion_effect"] = _check_enum(
+            "motion_effect", features.ColorSequenceMotionEffect, motion_effect
+        )
+    if motion_speed is not None:
+        changes["motion_speed"] = _check_range("motion_speed", motion_speed, 1, 100)
+    if brightness_effect is not None:
+        changes["brightness_effect"] = _check_enum(
+            "brightness_effect",
+            features.ColorSequenceBrightnessEffect,
+            brightness_effect,
+        )
+    if brightness_speed is not None:
+        changes["brightness_speed"] = _check_range(
+            "brightness_speed", brightness_speed, 1, 100
+        )
+    if brightness_depth is not None:
+        changes["brightness_depth"] = _check_range(
+            "brightness_depth", brightness_depth, 0, 100
+        )
+    flags = current.sequence_flags
+    for enabled, bit in (
+        (trail, features.COLOR_SEQUENCE_TRAIL_FLAG),
+        (remix, features.COLOR_SEQUENCE_REMIX_FLAG),
+    ):
+        if enabled is not None:
+            flags = flags | bit if enabled else flags & ~bit
+    changes["sequence_flags"] = flags
+    return replace(current, **changes)
 
 
 def process_color_temps(color_temps: dict) -> list[int]:

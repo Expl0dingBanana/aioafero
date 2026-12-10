@@ -1,5 +1,9 @@
 """Test LightController"""
 
+import copy
+from dataclasses import replace
+import logging
+
 import pytest
 
 from aioafero.device import (
@@ -3272,3 +3276,409 @@ async def test_update_elem_brightness_presets(mocked_controller):
     dev_update.states[0].value = "turbo"
     assert await mocked_controller.update_elem(dev_update) == set()
     assert dev.dimming.brightness == 33
+
+
+rgbic_strip = utils.create_devices_from_data("light-rgbic-strip.json")[0]
+
+
+async def _seed_rgbic(mocked_controller):
+    await mocked_controller._bridge.events.generate_events_from_data(
+        utils.create_hs_raw_from_dump("light-rgbic-strip.json")
+    )
+    await mocked_controller._bridge.async_block_until_done()
+    return mocked_controller[rgbic_strip.id]
+
+
+def _rainbow(count=20):
+    return [((i * 13) % 256, (i * 29) % 256, (i * 47) % 256) for i in range(count)]
+
+
+@pytest.mark.asyncio
+async def test_initialize_rgbic_strip_color_sequence_v2(mocked_controller):
+    dev = await _seed_rgbic(mocked_controller)
+    assert dev.supports_color_sequence_v2
+    assert sorted(dev.color_sequence_v2) == ["custom-1", "custom-2", "custom-3"]
+    assert dev.color_individual == features.ColorIndividualFeature(
+        slot="custom-1",
+        slots=["custom-1", "custom-2", "custom-3"],
+        function_class="color-individual",
+        function_instance="custom",
+    )
+    assert dev.active_color_sequence_v2 is dev.color_sequence_v2["custom-1"]
+    expected = {
+        "custom-1": (255, 0, 0),
+        "custom-2": (0, 255, 0),
+        "custom-3": (0, 0, 255),
+    }
+    for instance, rgb in expected.items():
+        slot = dev.color_sequence_v2[instance]
+        assert len(slot.frames) == 20
+        assert {(f.red, f.green, f.blue, f.brightness) for f in slot.frames} == {
+            (*rgb, 100)
+        }
+        assert slot.motion_effect is features.ColorSequenceMotionEffect.STEADY
+        assert slot.motion_speed == 50
+        assert slot.brightness_depth == 100
+        assert (slot.trail, slot.remix) == (False, False)
+        raw = next(
+            s.value
+            for s in rgbic_strip.states
+            if s.functionClass == "color-sequence-v2" and s.functionInstance == instance
+        )
+        assert slot.api_value == raw
+    assert "individual" in dev.color_modes
+    assert dev.color_mode.mode == "white"
+
+
+@pytest.mark.asyncio
+async def test_lights_without_color_sequence_v2_unchanged(mocked_controller):
+    await mocked_controller.initialize_elem(a21_light)
+    dev = mocked_controller[a21_light.id]
+    assert dev.color_sequence_v2 == {}
+    assert dev.color_individual is None
+    assert dev.supports_color_sequence_v2 is False
+
+
+@pytest.mark.asyncio
+async def test_initialize_rgbic_skips_malformed_slot(mocked_controller):
+    strip = utils.create_devices_from_data("light-rgbic-strip.json")[0]
+    utils.modify_state(
+        strip,
+        AferoState(
+            functionClass="color-sequence-v2",
+            functionInstance="custom-2",
+            value="00800001",
+        ),
+    )
+    strip.functions = [
+        f for f in strip.functions if f["functionClass"] != "color-individual"
+    ]
+    await mocked_controller.initialize_elem(strip)
+    dev = mocked_controller[strip.id]
+    assert sorted(dev.color_sequence_v2) == ["custom-1", "custom-3"]
+    # Without its function definition the active slot is still read.
+    assert dev.color_individual.slots == ["custom-1"]
+
+
+@pytest.mark.asyncio
+async def test_update_rgbic_color_sequence_v2(mocked_controller):
+    dev = await _seed_rgbic(mocked_controller)
+    strip = utils.create_devices_from_data("light-rgbic-strip.json")[0]
+    new_value = copy.deepcopy(dev.color_sequence_v2["custom-3"].api_value)
+    new_value["color-sequence-v2"]["motionEffect"] = 4
+    new_value["color-sequence-v2"]["sequenceFlags"] = 2
+    new_value["color-sequence-v2"]["frameBuffer"]["framebuffer"][0]["r"] = 9
+    strip.states = [
+        AferoState(
+            functionClass="color-sequence-v2",
+            functionInstance="custom-3",
+            value=new_value,
+        ),
+        AferoState(
+            functionClass="color-sequence-v2",
+            functionInstance="custom-1",
+            value=dev.color_sequence_v2["custom-1"].api_value,
+        ),
+        AferoState(
+            functionClass="color-sequence-v2",
+            functionInstance="custom-2",
+            value="not-a-slot",
+        ),
+        AferoState(
+            functionClass="color-individual",
+            functionInstance="custom",
+            value="custom-3",
+        ),
+        AferoState(functionClass="color-mode", functionInstance=None, value="10"),
+    ]
+    before_custom_2 = dev.color_sequence_v2["custom-2"]
+    updates = await mocked_controller.update_elem(strip)
+    assert updates == {"color_sequence_v2", "color_individual", "color_mode"}
+    slot = dev.color_sequence_v2["custom-3"]
+    assert slot.motion_effect is features.ColorSequenceMotionEffect.MIDDLE_OUT
+    assert slot.trail is True
+    assert slot.frames[0].red == 9
+    assert dev.color_sequence_v2["custom-2"] is before_custom_2
+    assert dev.active_color_sequence_v2 is slot
+    assert dev.color_mode.mode == "10"
+    # Same values again: nothing changes.
+    assert await mocked_controller.update_elem(strip) == set()
+
+
+@pytest.mark.asyncio
+async def test_update_color_individual_ignored_without_feature(mocked_controller):
+    await mocked_controller.initialize_elem(a21_light)
+    dev = mocked_controller[a21_light.id]
+    update = copy.deepcopy(a21_light)
+    update.states = [
+        AferoState(
+            functionClass="color-individual", functionInstance="custom", value="x"
+        )
+    ]
+    assert await mocked_controller.update_elem(update) == set()
+    assert dev.color_individual is None
+
+
+@pytest.mark.asyncio
+async def test_set_color_sequence_v2(mocked_controller, mocker):
+    dev = await _seed_rgbic(mocked_controller)
+    dev.on.on = False
+    update_afero_api = utils.mock_update_api(mocked_controller, mocker)
+    colors = _rainbow()
+    await mocked_controller.set_color_sequence_v2(
+        rgbic_strip.id,
+        "custom-1",
+        frames=[*colors[:19], (*colors[19], 40)],
+        motion_effect=features.ColorSequenceMotionEffect.ROTATE_RIGHT,
+        motion_speed=30,
+        trail=True,
+    )
+    await mocked_controller._bridge.async_block_until_done()
+    expected_frames = [
+        {
+            "r": r,
+            "g": g,
+            "b": b,
+            "colorBrightness": 100,
+            "cct": 0,
+            "whiteBrightness": 0,
+        }
+        for r, g, b in colors
+    ]
+    expected_frames[19]["colorBrightness"] = 40
+    expected_slot = {
+        "color-sequence-v2": {
+            "id": 0,
+            "version": 1,
+            "headerFlags": 128,
+            "sequenceFlags": 2,
+            "motionEffect": 1,
+            "motionSpeed": 30,
+            "brightnessEffect": 0,
+            "brightnessSpeed": 50,
+            "brightnessDepth": 100,
+            "frameBuffer": {"flags": 0, "framebuffer": expected_frames},
+        }
+    }
+    update_afero_api.assert_awaited_once_with(
+        rgbic_strip.id,
+        [
+            {
+                "functionClass": "power",
+                "functionInstance": None,
+                "value": "on",
+                "lastUpdateTime": mocker.ANY,
+            },
+            {
+                "functionClass": "color-mode",
+                "functionInstance": None,
+                "value": "individual",
+                "lastUpdateTime": mocker.ANY,
+            },
+            {
+                "functionClass": "color-sequence-v2",
+                "functionInstance": "custom-1",
+                "value": expected_slot,
+                "lastUpdateTime": mocker.ANY,
+            },
+            {
+                "functionClass": "color-individual",
+                "functionInstance": "custom",
+                "value": "custom-1",
+                "lastUpdateTime": mocker.ANY,
+            },
+        ],
+    )
+    assert dev.is_on
+    assert dev.color_mode.mode == "individual"
+    assert dev.color_individual.slot == "custom-1"
+    assert dev.color_sequence_v2["custom-1"].api_value == expected_slot
+    assert dev.color_sequence_v2["custom-1"].frames[19].brightness == 40
+
+
+@pytest.mark.asyncio
+async def test_set_color_sequence_v2_without_activate(mocked_controller, mocker):
+    dev = await _seed_rgbic(mocked_controller)
+    current = dev.color_sequence_v2["custom-2"]
+    dev.color_sequence_v2["custom-2"] = replace(current, sequence_flags=3)
+    update_afero_api = utils.mock_update_api(mocked_controller, mocker)
+    await mocked_controller.set_color_sequence_v2(
+        rgbic_strip.id,
+        "custom-2",
+        remix=False,
+        brightness_effect=7,
+        brightness_speed=24,
+        brightness_depth=0,
+        activate=False,
+    )
+    await mocked_controller._bridge.async_block_until_done()
+    states = update_afero_api.await_args.args[1]
+    assert [(s["functionClass"], s["functionInstance"]) for s in states] == [
+        ("color-sequence-v2", "custom-2")
+    ]
+    body = states[0]["value"]["color-sequence-v2"]
+    assert body["sequenceFlags"] == 2
+    assert body["frameBuffer"]["flags"] == 0
+    assert (body["brightnessEffect"], body["brightnessSpeed"]) == (7, 24)
+    assert body["brightnessDepth"] == 0
+    assert (
+        body["frameBuffer"]["framebuffer"]
+        == (current.api_value["color-sequence-v2"]["frameBuffer"]["framebuffer"])
+    )
+    assert dev.color_mode.mode == "white"
+
+
+@pytest.mark.asyncio
+async def test_set_color_sequence_v2_sends_unchanged_slot(mocked_controller, mocker):
+    """A write is never suppressed by a cache that already matches."""
+    await _seed_rgbic(mocked_controller)
+    update_afero_api = utils.mock_update_api(mocked_controller, mocker)
+    await mocked_controller.set_color_sequence_v2(
+        rgbic_strip.id, "custom-1", activate=False
+    )
+    states = update_afero_api.await_args.args[1]
+    assert [s["functionClass"] for s in states] == ["color-sequence-v2"]
+
+
+@pytest.mark.asyncio
+async def test_activate_color_sequence_v2(mocked_controller, mocker):
+    dev = await _seed_rgbic(mocked_controller)
+    dev.on.on = True
+    update_afero_api = utils.mock_update_api(mocked_controller, mocker)
+    await mocked_controller.activate_color_sequence_v2(rgbic_strip.id, "custom-3")
+    await mocked_controller._bridge.async_block_until_done()
+    update_afero_api.assert_awaited_once_with(
+        rgbic_strip.id,
+        [
+            {
+                "functionClass": "color-mode",
+                "functionInstance": None,
+                "value": "individual",
+                "lastUpdateTime": mocker.ANY,
+            },
+            {
+                "functionClass": "color-individual",
+                "functionInstance": "custom",
+                "value": "custom-3",
+                "lastUpdateTime": mocker.ANY,
+            },
+        ],
+    )
+    assert dev.active_color_sequence_v2 is dev.color_sequence_v2["custom-3"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "method", ["set_color_sequence_v2", "activate_color_sequence_v2"]
+)
+async def test_color_sequence_v2_unknown_slot_or_device(
+    mocked_controller, mocker, caplog, method
+):
+    caplog.set_level(logging.INFO)
+    await _seed_rgbic(mocked_controller)
+    await mocked_controller.initialize_elem(a21_light)
+    update_afero_api = utils.mock_update_api(mocked_controller, mocker)
+    await getattr(mocked_controller, method)(rgbic_strip.id, "custom-9")
+    await getattr(mocked_controller, method)(a21_light.id, "custom-1")
+    await getattr(mocked_controller, method)("not-a-device", "custom-1")
+    update_afero_api.assert_not_called()
+    assert "Ignoring unknown color-sequence-v2 slot 'custom-9'" in caplog.text
+    assert "Unable to find device not-a-device" in caplog.text
+
+
+@pytest.mark.asyncio
+async def test_set_state_ignores_color_sequence_v2_unsupported(
+    mocked_controller, mocker
+):
+    """Lights without the functions ignore the new set_state arguments."""
+    await mocked_controller.initialize_elem(a21_light)
+    dev = mocked_controller[a21_light.id]
+    dev.on.on = True
+    slot = features.ColorSequenceV2Feature(
+        frames=(),
+        function_class="color-sequence-v2",
+        function_instance="custom-1",
+    )
+    update_afero_api = utils.mock_update_api(mocked_controller, mocker)
+    await mocked_controller.set_state(
+        a21_light.id, color_sequence_v2=slot, color_individual="custom-1"
+    )
+    update_afero_api.assert_not_called()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("kwargs", "message"),
+    [
+        ({"frames": _rainbow(19)}, "Expected 20 frames"),
+        ({"frames": [(256, 0, 0)] * 20}, "red must be between"),
+        ({"frames": [(0, -1, 0)] * 20}, "green must be between"),
+        ({"frames": [(0, 0, 1.5)] * 20}, "blue must be an integer"),
+        ({"frames": [(0, 0, 0, 101)] * 20}, "brightness must be between"),
+        ({"frames": [(0, 0, 0, True)] * 20}, "brightness must be an integer"),
+        ({"motion_speed": 0}, "motion_speed must be between"),
+        ({"brightness_speed": 101}, "brightness_speed must be between"),
+        ({"brightness_depth": -1}, "brightness_depth must be between"),
+        ({"motion_effect": 7}, "is not a valid ColorSequenceMotionEffect"),
+        ({"brightness_effect": 8}, "is not a valid ColorSequenceBrightnessEffect"),
+        ({"motion_effect": True}, "motion_effect must be an integer"),
+        ({"brightness_effect": False}, "brightness_effect must be an integer"),
+        (
+            {
+                "frames": [features.ColorSequenceFrame(red=0, green=0, blue=0, cct=-1)]
+                * 20
+            },
+            "cct must be between",
+        ),
+        (
+            {
+                "frames": [
+                    features.ColorSequenceFrame(
+                        red=0, green=0, blue=0, white_brightness=101
+                    )
+                ]
+                * 20
+            },
+            "white_brightness must be between",
+        ),
+    ],
+)
+async def test_set_color_sequence_v2_validation(
+    mocked_controller, mocker, kwargs, message
+):
+    await _seed_rgbic(mocked_controller)
+    update_afero_api = utils.mock_update_api(mocked_controller, mocker)
+    with pytest.raises((TypeError, ValueError), match=message):
+        await mocked_controller.set_color_sequence_v2(
+            rgbic_strip.id, "custom-1", **kwargs
+        )
+    update_afero_api.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_set_color_sequence_v2_accepts_frame_objects(mocked_controller, mocker):
+    dev = await _seed_rgbic(mocked_controller)
+    frames = mocked_controller.build_color_sequence_v2_frames(
+        rgbic_strip.id, "custom-2", [(0, 0, 0, 0)] * 19 + [(1, 2, 3)]
+    )
+    assert frames[19] == features.ColorSequenceFrame(red=1, green=2, blue=3)
+    assert frames[0].brightness == 0
+    utils.mock_update_api(mocked_controller, mocker)
+    await mocked_controller.set_color_sequence_v2(
+        rgbic_strip.id, "custom-2", frames=frames
+    )
+    await mocked_controller._bridge.async_block_until_done()
+    assert dev.color_sequence_v2["custom-2"].frames == frames
+
+
+@pytest.mark.asyncio
+async def test_build_color_sequence_v2_frames_errors(mocked_controller):
+    await _seed_rgbic(mocked_controller)
+    with pytest.raises(ValueError, match="Expected 20 frames"):
+        mocked_controller.build_color_sequence_v2_frames(
+            rgbic_strip.id, "custom-1", _rainbow(21)
+        )
+    with pytest.raises(ValueError, match="has no color-sequence-v2 slot custom-4"):
+        mocked_controller.build_color_sequence_v2_frames(
+            rgbic_strip.id, "custom-4", _rainbow()
+        )

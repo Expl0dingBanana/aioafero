@@ -23,6 +23,8 @@ if TYPE_CHECKING:  # pragma: no cover
 logger = logging.getLogger(__name__)
 
 STATUS_FIELDS: tuple[str, ...] = ("available", "visible", "direct")
+# Function classes whose raw push is decoded; ``None`` means "drop the push".
+_DECODED_CLASSES: frozenset[str] = frozenset({"color-rgb", "color-sequence-v2"})
 
 
 def translate_attr_change(
@@ -43,9 +45,11 @@ def translate_attr_change(
     if binding is None:
         return None
     value = coerce_rest_state_value(binding, attr_value, attr_data)
-    if binding.function_class == "color-rgb" and value is None:
+    if binding.function_class in _DECODED_CLASSES and value is None:
         logger.debug(
-            "Ignoring malformed Conclave color-rgb value for device %s", device.id
+            "Ignoring undecodable Conclave %s value for device %s",
+            binding.function_class,
+            device.id,
         )
         return None
     if (
