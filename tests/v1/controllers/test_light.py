@@ -3691,6 +3691,9 @@ async def test_set_state_ignores_color_sequence_v2_unsupported(
     ("kwargs", "message"),
     [
         ({"frames": _rainbow(19)}, "Expected 20 frames"),
+        ({"frames": _rainbow(21)}, "Expected 20 frames"),
+        ({"frames": [(0, 0)] * 20}, r"expected \(r, g, b\)"),
+        ({"frames": [(0, 0, 0, 0, 0)] * 20}, r"expected \(r, g, b\)"),
         ({"frames": [(256, 0, 0)] * 20}, "red must be between"),
         ({"frames": [(0, -1, 0)] * 20}, "green must be between"),
         ({"frames": [(0, 0, 1.5)] * 20}, "blue must be an integer"),
@@ -3748,3 +3751,98 @@ async def test_set_color_sequence_v2_accepts_frame_objects(mocked_controller, mo
     )
     await mocked_controller._bridge.async_block_until_done()
     assert dev.color_sequence_v2["custom-2"].frames == frames
+
+
+@pytest.mark.asyncio
+async def test_set_color_sequence_v2_tuples_keep_frame_fields(
+    mocked_controller, mocker
+):
+    """Tuple frames change colour and brightness only; cct, white_brightness and
+    unmodelled keys keep the segment's current values."""
+    dev = await _seed_rgbic(mocked_controller)
+    current = dev.color_sequence_v2["custom-1"]
+    dev.color_sequence_v2["custom-1"] = replace(
+        current,
+        frames=tuple(
+            replace(
+                frame,
+                brightness=0,
+                cct=2700 + index,
+                white_brightness=50,
+                extra={"future": index},
+            )
+            for index, frame in enumerate(current.frames)
+        ),
+    )
+    update_afero_api = utils.mock_update_api(mocked_controller, mocker)
+    await mocked_controller.set_color_sequence_v2(
+        rgbic_strip.id,
+        "custom-1",
+        frames=[(1, 2, 3)] * 10 + [(4, 5, 6, 40)] * 10,
+        activate=False,
+    )
+    await mocked_controller._bridge.async_block_until_done()
+    sent = update_afero_api.await_args.args[1][0]["value"]["color-sequence-v2"]
+    framebuffer = sent["frameBuffer"]["framebuffer"]
+    assert framebuffer[0] == {
+        "future": 0,
+        "r": 1,
+        "g": 2,
+        "b": 3,
+        "colorBrightness": 100,
+        "cct": 2700,
+        "whiteBrightness": 50,
+    }
+    assert framebuffer[19] == {
+        "future": 19,
+        "r": 4,
+        "g": 5,
+        "b": 6,
+        "colorBrightness": 40,
+        "cct": 2719,
+        "whiteBrightness": 50,
+    }
+    assert [frame.cct for frame in dev.color_sequence_v2["custom-1"].frames] == list(
+        range(2700, 2720)
+    )
+
+
+@pytest.mark.asyncio
+async def test_set_color_sequence_v2_frame_objects_written_as_given(
+    mocked_controller, mocker
+):
+    """ColorSequenceFrame objects replace the current frame whole."""
+    dev = await _seed_rgbic(mocked_controller)
+    current = dev.color_sequence_v2["custom-1"]
+    dev.color_sequence_v2["custom-1"] = replace(
+        current,
+        frames=tuple(
+            replace(frame, cct=2700, white_brightness=50) for frame in current.frames
+        ),
+    )
+    frames = (features.ColorSequenceFrame(red=1, green=2, blue=3),) * 20
+    utils.mock_update_api(mocked_controller, mocker)
+    await mocked_controller.set_color_sequence_v2(
+        rgbic_strip.id, "custom-1", frames=frames, activate=False
+    )
+    await mocked_controller._bridge.async_block_until_done()
+    assert dev.color_sequence_v2["custom-1"].frames == frames
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("current_count", [0, 5])
+async def test_set_color_sequence_v2_tuples_over_shorter_slot(
+    mocked_controller, mocker, current_count
+):
+    """Frames must match the slot's current length; nothing is sent otherwise."""
+    dev = await _seed_rgbic(mocked_controller)
+    current = dev.color_sequence_v2["custom-1"]
+    dev.color_sequence_v2["custom-1"] = replace(
+        current, frames=current.frames[:current_count]
+    )
+    update_afero_api = utils.mock_update_api(mocked_controller, mocker)
+    with pytest.raises(ValueError, match=f"Expected {current_count} frames"):
+        await mocked_controller.set_color_sequence_v2(
+            rgbic_strip.id, "custom-1", frames=[(1, 2, 3)] * 20
+        )
+    update_afero_api.assert_not_called()

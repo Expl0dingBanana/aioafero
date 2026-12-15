@@ -94,10 +94,11 @@ update. ``frames`` takes tuples as above or
 must match the slot's current length; values out of range raise ``ValueError``
 (non-integers raise ``TypeError``).
 
-Each frame also carries ``cct`` (kelvin) and ``white_brightness``. The app's pattern
-editor never sets them; they are kept unchanged on write, but their visible effect
-on the strip has not been documented yet. Effect numbers outside the known enums are
-kept as plain ``int`` values.
+Each frame also carries ``cct`` (kelvin) and ``white_brightness`` (0-100). The app's
+pattern editor never sets them; they are kept unchanged on write unless ``frames``
+passes ``ColorSequenceFrame`` objects, which are written as given. Their visible
+effect on the strip has not been documented yet. Effect numbers outside the known
+enums are kept as plain ``int`` values.
 
 
 Dual-channel RGB+WW fixtures

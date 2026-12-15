@@ -181,6 +181,15 @@ def apply_brightness_state_update(
         updated_keys.add("dimming")
 
 
+def apply_color_mode_update(
+    cur_item: Light, state: AferoState, updated_keys: set[str]
+) -> None:
+    """Apply an inbound ``color-mode`` state."""
+    if cur_item.color_mode.mode != state.value:
+        cur_item.color_mode.mode = state.value
+        updated_keys.add("color_mode")
+
+
 def apply_color_individual_update(
     cur_item: Light, state: AferoState, updated_keys: set[str]
 ) -> None:
@@ -196,10 +205,7 @@ def apply_color_individual_update(
 def apply_color_sequence_v2_update(
     cur_item: Light, state: AferoState, updated_keys: set[str]
 ) -> None:
-    """Apply an inbound ``color-sequence-v2`` or ``color-individual`` state."""
-    if state.functionClass == "color-individual":
-        apply_color_individual_update(cur_item, state, updated_keys)
-        return
+    """Apply an inbound ``color-sequence-v2`` (pattern slot contents) state."""
     new_slot = features.ColorSequenceV2Feature.from_api_value(
         state.value, state.functionInstance
     )
@@ -847,9 +853,7 @@ class LightController(BaseResourcesController[Light]):
                     cur_item.color.blue = color_blue
                     updated_keys.add("color")
             elif state.functionClass == "color-mode":
-                if cur_item.color_mode.mode != state.value:
-                    cur_item.color_mode.mode = state.value
-                    updated_keys.add("color_mode")
+                apply_color_mode_update(cur_item, state, updated_keys)
             elif state.functionClass == "toggle":
                 instance = state.functionInstance
                 if instance in cur_item.channels:
@@ -857,7 +861,9 @@ class LightController(BaseResourcesController[Light]):
                     if cur_item.channels[instance].on != new_val:
                         cur_item.channels[instance].on = new_val
                         updated_keys.add("channels")
-            elif state.functionClass in ("color-sequence-v2", "color-individual"):
+            elif state.functionClass == "color-individual":
+                apply_color_individual_update(cur_item, state, updated_keys)
+            elif state.functionClass == "color-sequence-v2":
                 apply_color_sequence_v2_update(cur_item, state, updated_keys)
             elif state.functionClass == "available":
                 if cur_item.available != state.value:
@@ -1144,19 +1150,36 @@ def _check_enum[E: IntEnum](name: str, enum_cls: type[E], value: E | int) -> E:
     return enum_cls(value)
 
 
-def _validate_frames(
-    frames: Sequence[features.ColorSequenceFrame], expected: int
-) -> None:
-    """Validate frame values and count for a color-sequence-v2 write."""
-    if len(frames) != expected:
-        raise ValueError(f"Expected {expected} frames for this slot, got {len(frames)}")
+def _validate_frames(frames: Sequence[features.ColorSequenceFrame]) -> None:
+    """Validate frame values for a color-sequence-v2 write."""
     for frame in frames:
         _check_range("red", frame.red, 0, 255)
         _check_range("green", frame.green, 0, 255)
         _check_range("blue", frame.blue, 0, 255)
         _check_range("brightness", frame.brightness, 0, 100)
         _check_range("cct", frame.cct, 0, 65535)
+        # whiteBrightness is 0-100, like colorBrightness. The raw slot stores the
+        # REST number unchanged in one byte: a REST write of 50 read back as 0x32,
+        # the only non-zero value on record. The upper bound has not been tested.
         _check_range("white_brightness", frame.white_brightness, 0, 100)
+
+
+def _frame_from_tuple(
+    current: features.ColorSequenceFrame, value: Sequence[int]
+) -> features.ColorSequenceFrame:
+    """Return ``current`` with the colour and brightness of an RGB(+brightness) tuple.
+
+    Fields a tuple does not carry (``cct``, ``white_brightness``, ``extra``)
+    keep the segment's current values.
+    """
+    frame = features.ColorSequenceFrame.from_tuple(value)
+    return replace(
+        current,
+        red=frame.red,
+        green=frame.green,
+        blue=frame.blue,
+        brightness=frame.brightness,
+    )
 
 
 def _apply_color_sequence_changes(
@@ -1174,13 +1197,18 @@ def _apply_color_sequence_changes(
     """Return ``current`` with the requested (validated) changes applied."""
     changes: dict = {}
     if frames is not None:
+        expected = len(current.frames)
+        if len(frames) != expected:
+            raise ValueError(
+                f"Expected {expected} frames for this slot, got {len(frames)}"
+            )
         new_frames = tuple(
             frame
             if isinstance(frame, features.ColorSequenceFrame)
-            else features.ColorSequenceFrame.from_tuple(frame)
-            for frame in frames
+            else _frame_from_tuple(cur_frame, frame)
+            for frame, cur_frame in zip(frames, current.frames, strict=True)
         )
-        _validate_frames(new_frames, len(current.frames))
+        _validate_frames(new_frames)
         changes["frames"] = new_frames
     if motion_effect is not None:
         changes["motion_effect"] = _check_enum(

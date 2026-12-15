@@ -143,8 +143,9 @@ class ColorSequenceFrame:
     """One segment of a ``color-sequence-v2`` slot.
 
     ``cct`` is a kelvin value (raw: unsigned 16-bit little-endian) and
-    ``white_brightness`` the white channel level (raw: one byte). The app's
-    pattern editor never sets them; they are carried through unchanged.
+    ``white_brightness`` the white channel level, 0-100 like ``brightness``
+    (raw: one byte holding the same number). The app's pattern editor never
+    sets them; they are carried through unchanged.
     """
 
     red: int
@@ -264,14 +265,13 @@ class ColorSequenceV2Feature(AferoFeature):
         cls,
         value: Any,
         function_instance: str | None,
-        function_class: str = "color-sequence-v2",
     ) -> Self | None:
         """Parse a REST state value; return ``None`` when it is malformed."""
         try:
             body = value["color-sequence-v2"]
             frame_buffer = body["frameBuffer"]
             return cls(
-                function_class=function_class,
+                function_class="color-sequence-v2",
                 function_instance=function_instance,
                 frames=tuple(
                     ColorSequenceFrame.from_api(frame)
