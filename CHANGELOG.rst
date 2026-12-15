@@ -13,6 +13,11 @@ Version 9.6.0
    ``LightController.activate_color_sequence_v2`` switches to a slot (power on,
    ``color-mode`` ``individual`` and ``color-individual`` in one update). Lights
    without these functions behave as before.
+ * The contents of those slots can now be read and written over REST.
+   ``Light.color_sequence_v2`` holds each slot as a ``ColorSequenceV2Feature``
+   (frames, motion and brightness effects, speeds, depth, Trail and Remix).
+   ``LightController.set_color_sequence_v2`` writes a slot and, by default,
+   shows it in the same update.
 
 Version 9.5.0
 =============
