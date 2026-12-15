@@ -989,8 +989,8 @@ def _attr_payload(device, attr_id, value, data):
 
 
 @pytest.mark.asyncio
-async def test_color_individual_and_unknown_mode_pushes(mocked_bridge):
-    """Attribute 12 selects the slot; color-mode 10 is kept as a raw value."""
+async def test_color_individual_pushes(mocked_bridge):
+    """Attribute 12 selects the slot."""
     strip, light = await _seed_rgbic_strip(mocked_bridge)
     assert light.color_individual.slot == "custom-1"
 
@@ -999,12 +999,23 @@ async def test_color_individual_and_unknown_mode_pushes(mocked_bridge):
     )
     await mocked_bridge.async_block_until_done()
     assert light.color_individual.slot == "custom-2"
+    assert light.active_color_sequence_v2 is light.color_sequence_v2["custom-2"]
 
     assert await events.apply_attr_change(
         mocked_bridge, _attr_payload(strip, 5, "4", "04")
     )
     await mocked_bridge.async_block_until_done()
     assert light.color_mode.mode == "individual"
+
+
+@pytest.mark.asyncio
+async def test_circadian_rhythm_color_mode_push(mocked_bridge):
+    """color-mode 10 is kept as a raw value."""
+    strip, light = await _seed_rgbic_strip(mocked_bridge)
+    assert await events.apply_attr_change(
+        mocked_bridge, _attr_payload(strip, 12, "352", "6001")
+    )
+    await mocked_bridge.async_block_until_done()
 
     # The app's "Circadian Rhythm Mode" writes color-mode 10, which the
     # function list does not name; it must not break the light.

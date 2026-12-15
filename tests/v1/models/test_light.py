@@ -206,3 +206,31 @@ def test_feature_for_update_comparison_channel_edges():
     # Missing dimming feature on the light also does not suppress.
     dual.dimming = None
     assert dual.feature_for_update_comparison("dimming", dim) is None
+
+
+def _slot(instance, red):
+    return features.ColorSequenceV2Feature(
+        frames=(features.ColorSequenceFrame(red=red, green=0, blue=0),),
+        function_class="color-sequence-v2",
+        function_instance=instance,
+    )
+
+
+def test_color_sequence_v2_properties():
+    light = Light(_id="entity-1", available=True)
+    assert light.supports_color_sequence_v2 is False
+    assert light.active_color_sequence_v2 is None
+
+    light.color_sequence_v2 = {"custom-1": _slot("custom-1", 1)}
+    assert light.supports_color_sequence_v2 is True
+    assert light.active_color_sequence_v2 is None
+
+    light.color_individual = features.ColorIndividualFeature(
+        slot="custom-1",
+        slots=["custom-1"],
+        function_class="color-individual",
+        function_instance="custom",
+    )
+    assert light.active_color_sequence_v2 is light.color_sequence_v2["custom-1"]
+    light.color_individual.slot = "custom-3"
+    assert light.active_color_sequence_v2 is None
