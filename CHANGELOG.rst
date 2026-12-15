@@ -2,6 +2,18 @@
 Changelog
 =========
 
+Version 9.6.0
+=============
+
+ * Segmented strips such as the EcoSmart ``AL-TP-RGBICTW-1`` store three
+   per-segment patterns (``color-sequence-v2`` ``custom-1`` to ``custom-3``),
+   built in the app
+   (`Hubspace-Homeassistant#224 <https://github.com/jdeath/Hubspace-Homeassistant/issues/224>`__).
+   ``Light.color_individual`` holds the active slot and
+   ``LightController.activate_color_sequence_v2`` switches to a slot (power on,
+   ``color-mode`` ``individual`` and ``color-individual`` in one update). Lights
+   without these functions behave as before.
+
 Version 9.5.0
 =============
 

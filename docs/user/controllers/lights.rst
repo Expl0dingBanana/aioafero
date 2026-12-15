@@ -41,6 +41,28 @@ A light with a numeric ``brightness`` function ignores ``brightness-presets`` an
 behaves as before. Presets without a numeric device value disable this mapping.
 
 
+Per-segment patterns (``color-sequence-v2``)
+--------------------------------------------
+
+Segmented strips such as the EcoSmart ``AL-TP-RGBICTW-1`` (20 segments) have three
+pattern slots, ``custom-1`` to ``custom-3`` (the app's "Edit Pattern" screen, shown
+in its "String Lights" tab). Since 9.6.0 the active slot can be read and switched.
+Lights without these functions are unchanged (``color_individual`` is ``None``).
+
+* ``Light.color_individual`` — the active slot
+  (:class:`~aioafero.v1.models.features.ColorIndividualFeature`): ``slot`` and
+  the light's ``slots``.
+* The slot is shown while ``color-mode`` is ``individual``.
+
+.. code-block:: python
+
+   await bridge.lights.activate_color_sequence_v2(light.id, "custom-2")
+
+``activate_color_sequence_v2`` sends power on (when the light is off),
+``color-mode`` ``individual`` and ``color-individual`` = the slot in one update.
+A slot the light does not list is ignored (logged).
+
+
 Dual-channel RGB+WW fixtures
 ----------------------------
 

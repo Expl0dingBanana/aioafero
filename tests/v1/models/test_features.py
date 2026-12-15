@@ -270,3 +270,13 @@ def test_SecuritySensorSirenFeature():
         function_instance=None,
     )
     assert feat.api_value is None
+
+
+def test_ColorIndividualFeature():
+    feat = features.ColorIndividualFeature(
+        slot="custom-2",
+        slots=["custom-1", "custom-2", "custom-3"],
+        function_class="color-individual",
+        function_instance="custom",
+    )
+    assert feat.api_value == "custom-2"

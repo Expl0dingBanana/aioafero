@@ -1,5 +1,8 @@
 """Test LightController"""
 
+import copy
+import logging
+
 import pytest
 
 from aioafero.device import (
@@ -3272,3 +3275,155 @@ async def test_update_elem_brightness_presets(mocked_controller):
     dev_update.states[0].value = "turbo"
     assert await mocked_controller.update_elem(dev_update) == set()
     assert dev.dimming.brightness == 33
+
+
+rgbic_strip = utils.create_devices_from_data("light-rgbic-strip.json")[0]
+
+
+async def _seed_rgbic(mocked_controller):
+    await mocked_controller._bridge.events.generate_events_from_data(
+        utils.create_hs_raw_from_dump("light-rgbic-strip.json")
+    )
+    await mocked_controller._bridge.async_block_until_done()
+    return mocked_controller[rgbic_strip.id]
+
+
+@pytest.mark.asyncio
+async def test_initialize_rgbic_strip_color_individual(mocked_controller):
+    dev = await _seed_rgbic(mocked_controller)
+    assert dev.color_individual == features.ColorIndividualFeature(
+        slot="custom-1",
+        slots=["custom-1", "custom-2", "custom-3"],
+        function_class="color-individual",
+        function_instance="custom",
+    )
+    assert "individual" in dev.color_modes
+    assert dev.color_mode.mode == "white"
+
+
+@pytest.mark.asyncio
+async def test_lights_without_color_individual_unchanged(mocked_controller):
+    await mocked_controller.initialize_elem(a21_light)
+    dev = mocked_controller[a21_light.id]
+    assert dev.color_individual is None
+
+
+@pytest.mark.asyncio
+async def test_initialize_rgbic_color_individual_without_function(mocked_controller):
+    strip = utils.create_devices_from_data("light-rgbic-strip.json")[0]
+    strip.functions = [
+        f for f in strip.functions if f["functionClass"] != "color-individual"
+    ]
+    await mocked_controller.initialize_elem(strip)
+    dev = mocked_controller[strip.id]
+    # Without its function definition the active slot is still read.
+    assert dev.color_individual.slots == ["custom-1"]
+
+
+@pytest.mark.asyncio
+async def test_update_rgbic_color_individual(mocked_controller):
+    dev = await _seed_rgbic(mocked_controller)
+    strip = utils.create_devices_from_data("light-rgbic-strip.json")[0]
+    strip.states = [
+        AferoState(
+            functionClass="color-individual",
+            functionInstance="custom",
+            value="custom-3",
+        ),
+        AferoState(functionClass="color-mode", functionInstance=None, value="10"),
+    ]
+    updates = await mocked_controller.update_elem(strip)
+    assert updates == {"color_individual", "color_mode"}
+    assert dev.color_individual.slot == "custom-3"
+    assert dev.color_mode.mode == "10"
+    # Same values again: nothing changes.
+    assert await mocked_controller.update_elem(strip) == set()
+
+
+@pytest.mark.asyncio
+async def test_update_color_individual_ignored_without_feature(mocked_controller):
+    await mocked_controller.initialize_elem(a21_light)
+    dev = mocked_controller[a21_light.id]
+    update = copy.deepcopy(a21_light)
+    update.states = [
+        AferoState(
+            functionClass="color-individual", functionInstance="custom", value="x"
+        )
+    ]
+    assert await mocked_controller.update_elem(update) == set()
+    assert dev.color_individual is None
+
+
+@pytest.mark.asyncio
+async def test_activate_color_sequence_v2(mocked_controller, mocker):
+    dev = await _seed_rgbic(mocked_controller)
+    dev.on.on = True
+    update_afero_api = utils.mock_update_api(mocked_controller, mocker)
+    await mocked_controller.activate_color_sequence_v2(rgbic_strip.id, "custom-3")
+    await mocked_controller._bridge.async_block_until_done()
+    update_afero_api.assert_awaited_once_with(
+        rgbic_strip.id,
+        [
+            {
+                "functionClass": "color-mode",
+                "functionInstance": None,
+                "value": "individual",
+                "lastUpdateTime": mocker.ANY,
+            },
+            {
+                "functionClass": "color-individual",
+                "functionInstance": "custom",
+                "value": "custom-3",
+                "lastUpdateTime": mocker.ANY,
+            },
+        ],
+    )
+    assert dev.color_mode.mode == "individual"
+    assert dev.color_individual.slot == "custom-3"
+
+
+@pytest.mark.asyncio
+async def test_activate_color_sequence_v2_turns_light_on(mocked_controller, mocker):
+    dev = await _seed_rgbic(mocked_controller)
+    dev.on.on = False
+    update_afero_api = utils.mock_update_api(mocked_controller, mocker)
+    await mocked_controller.activate_color_sequence_v2(rgbic_strip.id, "custom-2")
+    await mocked_controller._bridge.async_block_until_done()
+    states = update_afero_api.await_args.args[1]
+    assert [(s["functionClass"], s["value"]) for s in states] == [
+        ("power", "on"),
+        ("color-mode", "individual"),
+        ("color-individual", "custom-2"),
+    ]
+    assert dev.is_on
+    assert dev.color_individual.slot == "custom-2"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("method", ["activate_color_sequence_v2"])
+async def test_color_sequence_v2_unknown_slot_or_device(
+    mocked_controller, mocker, caplog, method
+):
+    caplog.set_level(logging.INFO)
+    await _seed_rgbic(mocked_controller)
+    await mocked_controller.initialize_elem(a21_light)
+    update_afero_api = utils.mock_update_api(mocked_controller, mocker)
+    await getattr(mocked_controller, method)(rgbic_strip.id, "custom-9")
+    await getattr(mocked_controller, method)(a21_light.id, "custom-1")
+    await getattr(mocked_controller, method)("not-a-device", "custom-1")
+    update_afero_api.assert_not_called()
+    assert "Ignoring unknown color-sequence-v2 slot 'custom-9'" in caplog.text
+    assert "Unable to find device not-a-device" in caplog.text
+
+
+@pytest.mark.asyncio
+async def test_set_state_ignores_color_individual_unsupported(
+    mocked_controller, mocker
+):
+    """Lights without the function ignore the new set_state argument."""
+    await mocked_controller.initialize_elem(a21_light)
+    dev = mocked_controller[a21_light.id]
+    dev.on.on = True
+    update_afero_api = utils.mock_update_api(mocked_controller, mocker)
+    await mocked_controller.set_state(a21_light.id, color_individual="custom-1")
+    update_afero_api.assert_not_called()

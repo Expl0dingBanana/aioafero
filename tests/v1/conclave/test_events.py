@@ -962,3 +962,55 @@ async def test_conclave_temperature_respects_bridge_unit(mocked_bridge, unit, ex
         if s.functionClass == "temperature" and s.functionInstance == "current-temp"
     )
     assert state.value == expected
+
+
+_RGBIC_DUMP = "light-rgbic-strip.json"
+
+
+async def _seed_rgbic_strip(bridge):
+    strip = utils.create_devices_from_data(_RGBIC_DUMP)[0]
+    await bridge.events.generate_events_from_data(
+        utils.create_hs_raw_from_dump(_RGBIC_DUMP)
+    )
+    await bridge.async_block_until_done()
+    return strip, bridge.lights[strip.id]
+
+
+def _attr_payload(device, attr_id, value, data):
+    return {
+        "id": device.device_id,
+        "attribute": {
+            "id": attr_id,
+            "value": value,
+            "data": data,
+            "updatedTimestamp": 1700000000000,
+        },
+    }
+
+
+@pytest.mark.asyncio
+async def test_color_individual_and_unknown_mode_pushes(mocked_bridge):
+    """Attribute 12 selects the slot; color-mode 10 is kept as a raw value."""
+    strip, light = await _seed_rgbic_strip(mocked_bridge)
+    assert light.color_individual.slot == "custom-1"
+
+    assert await events.apply_attr_change(
+        mocked_bridge, _attr_payload(strip, 12, "352", "6001")
+    )
+    await mocked_bridge.async_block_until_done()
+    assert light.color_individual.slot == "custom-2"
+
+    assert await events.apply_attr_change(
+        mocked_bridge, _attr_payload(strip, 5, "4", "04")
+    )
+    await mocked_bridge.async_block_until_done()
+    assert light.color_mode.mode == "individual"
+
+    # The app's "Circadian Rhythm Mode" writes color-mode 10, which the
+    # function list does not name; it must not break the light.
+    assert await events.apply_attr_change(
+        mocked_bridge, _attr_payload(strip, 5, "10", "0A")
+    )
+    await mocked_bridge.async_block_until_done()
+    assert light.color_mode.mode == "10"
+    assert light.color_individual.slot == "custom-2"
