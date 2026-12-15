@@ -35,6 +35,8 @@ class Light(StandardMixin):
     effect: features.EffectFeature | None = None
     supports_white: bool = False
     channels: dict[str, LightChannel] = field(default_factory=dict)
+    #: Which ``color-sequence-v2`` slot is active (``color-individual``).
+    color_individual: features.ColorIndividualFeature | None = None
 
     def __post_init__(self):
         """Determine if white only is supported."""
@@ -162,3 +164,4 @@ class LightPut[AferoResource]:
     numbers: dict[tuple[str, str | None], features.NumbersFeature] | None = field(
         default_factory=dict, repr=False, init=False
     )
+    color_individual: features.ColorIndividualFeature | None = None

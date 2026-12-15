@@ -72,6 +72,19 @@ class ColorFeature(AferoFeature):
 
 
 @dataclass(kw_only=True)
+class ColorIndividualFeature(AferoFeature):
+    """Active ``color-sequence-v2`` slot (``color-individual`` / ``custom``)."""
+
+    slot: str
+    slots: list[str]
+
+    @property
+    def api_value(self) -> str:
+        """Value to send to Afero API."""
+        return self.slot
+
+
+@dataclass(kw_only=True)
 class ColorTemperatureFeature(AferoFeature):
     """Represent Current temperature Feature."""
 

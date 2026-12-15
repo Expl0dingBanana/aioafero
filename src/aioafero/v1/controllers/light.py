@@ -179,6 +179,18 @@ def apply_brightness_state_update(
         updated_keys.add("dimming")
 
 
+def apply_color_individual_update(
+    cur_item: Light, state: AferoState, updated_keys: set[str]
+) -> None:
+    """Apply an inbound ``color-individual`` (active pattern slot) state."""
+    if (
+        cur_item.color_individual is not None
+        and cur_item.color_individual.slot != state.value
+    ):
+        cur_item.color_individual.slot = state.value
+        updated_keys.add("color_individual")
+
+
 _PRESET_RANGE = re.compile(r"^\s*(\d+)\s*\.\.\.\s*(\d+)\s*$")
 
 
@@ -488,6 +500,36 @@ class LightController(BaseResourcesController[Light]):
         """
         await self.set_state(device_id, on=True, effect=effect, color_mode="sequence")
 
+    async def activate_color_sequence_v2(self, device_id: str, slot: str) -> None:
+        """Show a per-segment pattern slot, turning the light on if needed.
+
+        Sends ``color-individual`` = ``slot`` and ``color-mode`` =
+        ``individual``.
+
+        Args:
+            device_id: Device ID from this controller.
+            slot: Slot instance (``custom-1``, ``custom-2`` or ``custom-3``).
+
+        """
+        try:
+            cur_item = self.get_device(device_id)
+        except errors.DeviceNotFound:
+            self._logger.info("Unable to find device %s", device_id)
+            return
+        if (
+            cur_item.color_individual is None
+            or slot not in cur_item.color_individual.slots
+        ):
+            self._logger.warning(
+                "Ignoring unknown color-sequence-v2 slot %r for device %s",
+                slot,
+                device_id,
+            )
+            return
+        await self.set_state(
+            device_id, on=True, color_mode="individual", color_individual=slot
+        )
+
     async def initialize_elem(self, afero_device: AferoDevice) -> Light:
         """Initialize the element.
 
@@ -508,6 +550,7 @@ class LightController(BaseResourcesController[Light]):
         dual_channel = is_dual_channel_rgb_fixture(afero_device)
         channels: dict[str, LightChannel] = {}
         color_seq_states: dict[str | None, AferoState] = {}
+        color_individual: features.ColorIndividualFeature | None = None
         if dual_channel:
             for name in _channel_brightness_instances(afero_device):
                 channels[name] = LightChannel()
@@ -570,6 +613,15 @@ class LightController(BaseResourcesController[Light]):
                     function_class=state.functionClass,
                     function_instance=state.functionInstance,
                 )
+            elif state.functionClass == "color-individual":
+                color_individual = features.ColorIndividualFeature(
+                    slot=state.value,
+                    slots=sorted(process_names(func_def["values"]))
+                    if func_def
+                    else [state.value],
+                    function_class=state.functionClass,
+                    function_instance=state.functionInstance,
+                )
             elif state.functionClass == "available":
                 available = state.value
             elif dual_channel and state.functionClass == "toggle":
@@ -620,6 +672,7 @@ class LightController(BaseResourcesController[Light]):
             color_mode_hints=color_mode_hints or None,
             effect=effect,
             numbers=numbers,
+            color_individual=color_individual,
         )
         return self._items[afero_device.id]
 
@@ -692,6 +745,8 @@ class LightController(BaseResourcesController[Light]):
                     if cur_item.channels[instance].on != new_val:
                         cur_item.channels[instance].on = new_val
                         updated_keys.add("channels")
+            elif state.functionClass == "color-individual":
+                apply_color_individual_update(cur_item, state, updated_keys)
             elif state.functionClass == "available":
                 if cur_item.available != state.value:
                     cur_item.available = state.value
@@ -733,6 +788,7 @@ class LightController(BaseResourcesController[Light]):
         force_white_mode: int | None = None,
         numbers: dict[tuple[str, str | None], float] | None = None,
         channel: str | None = None,
+        color_individual: str | None = None,
     ) -> None:
         """Update light state in the cloud.
 
@@ -753,6 +809,7 @@ class LightController(BaseResourcesController[Light]):
                 a channel off also moves ``color-mode`` to the remaining
                 channel when one is still on. Unknown channel names are
                 ignored (logged) and do not fall through to primary power.
+            color_individual: Slot to make active (``color-individual``).
 
         ``no-brightness`` modes omit brightness and, when turning on from off,
         select the mode before power (aborting if that PUT fails). Turn-off
@@ -838,6 +895,7 @@ class LightController(BaseResourcesController[Light]):
                 numbers=numbers,
                 channel=channel,
                 channel_valid=channel_valid,
+                color_individual=color_individual,
             )
         await self.update(
             device_id, obj_in=update_obj, send_duplicate_states=send_duplicate_states
@@ -857,6 +915,7 @@ def _populate_light_put(
     numbers: dict[tuple[str, str | None], float] | None,
     channel: str | None,
     channel_valid: bool,
+    color_individual: str | None = None,
 ) -> bool:
     """Apply non-force-white fields to ``update_obj``.
 
@@ -933,6 +992,10 @@ def _populate_light_put(
             send_duplicate_states = True
     if effect is not None and cur_item.effect is not None:
         update_obj.effect = replace(cur_item.effect, effect=effect)
+    if color_individual is not None and cur_item.color_individual is not None:
+        update_obj.color_individual = replace(
+            cur_item.color_individual, slot=color_individual
+        )
     return send_duplicate_states
 
 
