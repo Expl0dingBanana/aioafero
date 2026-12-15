@@ -18,6 +18,9 @@ Version 9.6.0
    (frames, motion and brightness effects, speeds, depth, Trail and Remix).
    ``LightController.set_color_sequence_v2`` writes a slot and, by default,
    shows it in the same update.
+ * Conclave pushes of the raw slot attributes (``351`` to ``353`` on the strip) are
+   decoded into the same ``Light.color_sequence_v2`` model; a payload that
+   cannot be decoded is skipped and the next REST poll reconciles the slot.
 
 Version 9.5.0
 =============
