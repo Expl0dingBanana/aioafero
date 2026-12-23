@@ -18,6 +18,16 @@ Version 9.6.0
    (frames, motion and brightness effects, speeds, depth, Trail and Remix).
    ``LightController.set_color_sequence_v2`` writes a slot and, by default,
    shows it in the same update.
+ * Stop logging the bearer token when a poll fails
+   (`#124 <https://github.com/Expl0dingBanana/aioafero/issues/124>`__).
+   The "Error contacting Afero IoT API" and "Unable to fetch version data"
+   warnings added in 9.5.0 printed the error's ``repr``, which for an HTTP
+   error includes the request headers. They now log only the status, message
+   and URL.
+ * New ``hide_username`` option on ``AferoBridgeV1``, ``AferoBridgeV1.open``,
+   ``AferoAuth`` and ``AferoAuth.for_login`` (default ``False``). When set, the
+   username (email) is left out of logger names and, with ``hide_secrets``,
+   redacted from logs.
 
 Version 9.5.0
 =============

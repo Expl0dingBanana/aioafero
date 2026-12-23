@@ -145,6 +145,7 @@ class AferoAuth:
         token: str | None = None,
         token_expiration: float | None = None,
         hide_secrets: bool = True,
+        hide_username: bool = False,
         afero_client: str = "hubspace",
         client_name: str = "aioafero",
     ) -> None:
@@ -157,6 +158,8 @@ class AferoAuth:
         :param token_expiration: Unix timestamp when ``token`` expires; omit with ``token``
             to refresh on first API use.
         :param hide_secrets: Redact sensitive values from logs.
+        :param hide_username: Treat the username (email) as a secret: keep it out of
+            logger names and, with ``hide_secrets``, redact it from logs.
         :param afero_client: Afero client identifier (default ``hubspace``).
         :param client_name: User-Agent token for auth requests.
         """
@@ -168,6 +171,7 @@ class AferoAuth:
             session,
             username,
             hide_secrets=hide_secrets,
+            hide_username=hide_username,
             afero_client=afero_client,
             client_name=client_name,
         )
@@ -190,11 +194,17 @@ class AferoAuth:
         username: str,
         *,
         hide_secrets: bool,
+        hide_username: bool,
         afero_client: str,
         client_name: str,
     ) -> None:
         """Shared setup for runtime and login instances."""
-        self.logger = logging.getLogger(f"{__package__}[{username}]")
+        if hide_username:
+            self.logger = logging.getLogger(__package__)
+            if hide_secrets and username:
+                add_secret(username)
+        else:
+            self.logger = logging.getLogger(f"{__package__}[{username}]")
         if hide_secrets:
             self.secret_logger = LogRedactorMessage
         else:
@@ -223,6 +233,7 @@ class AferoAuth:
         *,
         afero_client: str = "hubspace",
         hide_secrets: bool = True,
+        hide_username: bool = False,
         client_name: str = "aioafero",
     ) -> AferoAuth:
         """Create an auth instance for credential-based login flows.
@@ -230,6 +241,7 @@ class AferoAuth:
         :param session: Shared ``aiohttp.ClientSession`` for OpenID and token requests.
         :param username: Afero-backed account username.
         :param password: Account password (cleared after successful login).
+        :param hide_username: Treat the username (email) as a secret (see ``__init__``).
         """
         if session is None:
             raise ValueError("session is required")
@@ -238,6 +250,7 @@ class AferoAuth:
             session,
             username,
             hide_secrets=hide_secrets,
+            hide_username=hide_username,
             afero_client=afero_client,
             client_name=client_name,
         )

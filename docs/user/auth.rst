@@ -271,6 +271,8 @@ Configuration
 
 * ``afero_client`` — ``"hubspace"`` (default; only supported client today)
 * ``hide_secrets`` — redact tokens from debug logs via ``securelogging`` (default ``True``)
+* ``hide_username`` — treat the username (email) as a secret: leave it out of the logger
+  name and, with ``hide_secrets``, redact it from debug logs (default ``False``)
 * ``client_name`` — substituted into the User-Agent string (default ``"aioafero"``)
 
 Errors
