@@ -330,7 +330,7 @@ class EventStream:
                 await self.process_backoff(consecutive_http_errors)
             except (HTTPForbidden, HTTPTooManyRequests, ClientError) as err:
                 consecutive_http_errors += 1
-                self._logger.warning("Error contacting Afero IoT API: %r", err)
+                self._logger.warning("Error contacting Afero IoT API: %s", err)
                 await self.process_backoff(consecutive_http_errors)
             except TypeError as err:
                 self._logger.warning(

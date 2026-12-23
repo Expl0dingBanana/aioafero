@@ -197,6 +197,11 @@ def gather_data_error_gen():
     yield []
 
 
+def gather_data_client_response_error_gen():
+    yield utils.client_response_error(500)
+    yield []
+
+
 def gather_data_multi_error_gen():
     yield HTTPForbidden()
     yield HTTPTooManyRequests()
@@ -252,6 +257,14 @@ def gather_data_invalid_auth():
                 "Lost connection to the Afero IoT API",
                 "Error contacting Afero IoT API",
             ],
+            None,
+            [event.EventType.DISCONNECTED, event.EventType.RECONNECTED],
+        ),
+        # HTTP error from raise_for_status: logged without the request headers
+        (
+            event.EventStreamStatus.CONNECTING,
+            gather_data_client_response_error_gen,
+            ["Error contacting Afero IoT API: 500, message='Boom'"],
             None,
             [event.EventType.DISCONNECTED, event.EventType.RECONNECTED],
         ),
@@ -321,6 +334,7 @@ async def test_gather_discovery_data(
     for message in expected_messages:
         assert message in caplog.text
         assert caplog.text.count(message) == 1
+    assert utils.SECRET_TOKEN not in caplog.text
 
 
 @pytest.mark.asyncio

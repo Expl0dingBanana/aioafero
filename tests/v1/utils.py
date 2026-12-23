@@ -2,10 +2,24 @@ import json
 from pathlib import Path
 from typing import Any
 
+from aiohttp import ClientResponseError, RequestInfo
+from multidict import CIMultiDict, CIMultiDictProxy
+from yarl import URL
+
 from aioafero.device import AferoCapability, AferoDevice, AferoState, SplitDeviceId
 
 current_path = Path(__file__).parent
 _DEFAULT_UPDATE_RESPONSE = object()
+SECRET_TOKEN = "super-secret-bearer-token"
+
+
+def client_response_error(status: int) -> ClientResponseError:
+    """Create the error ``raise_for_status()`` raises, with an Authorization header."""
+    url = URL("https://semantics2.afero.net/v1/accounts/acct/metadevices")
+    headers = CIMultiDictProxy(CIMultiDict(Authorization=f"Bearer {SECRET_TOKEN}"))
+    return ClientResponseError(
+        RequestInfo(url, "GET", headers, url), (), status=status, message="Boom"
+    )
 
 
 def create_update_response(mocker, device_id: str, states: list[dict]):

@@ -108,6 +108,28 @@ def test_bridge_requires_session():
         AferoBridgeV1("username", "mock-refresh-token", None)
 
 
+@pytest.mark.parametrize(
+    ("hide_username", "bridge_logger", "auth_logger"),
+    [
+        (
+            False,
+            "aioafero.v1-hubspace[user@example.com]",
+            "aioafero.v1[user@example.com]",
+        ),
+        (True, "aioafero.v1-hubspace", "aioafero.v1"),
+    ],
+)
+def test_bridge_hide_username(hide_username, bridge_logger, auth_logger):
+    bridge = AferoBridgeV1(
+        "user@example.com",
+        "mock-refresh-token",
+        Mock(),
+        hide_username=hide_username,
+    )
+    assert bridge.logger.name == bridge_logger
+    assert bridge._auth.logger.name == auth_logger
+
+
 def test_devices(mocked_bridge):
     assert isinstance(mocked_bridge.devices, DeviceController)
 
@@ -363,6 +385,7 @@ async def test_fetch_discovery_data_skips_missing_device_id(mocked_bridge_req, m
     [
         TimeoutError(),
         ClientResponseError(Mock(), (), status=404),
+        utils.client_response_error(500),
         ClientConnectionError(),
         web_exceptions.HTTPForbidden(),
         ExceededMaximumRetries("too many"),
@@ -392,6 +415,7 @@ async def test_fetch_discovery_data_version_failure_is_not_fatal(
     assert resp[1]["version_data"] == {"version": "2.0.0"}
     assert resp[2]["version_data"] is None
     assert "Unable to fetch version data for device bad_id" in caplog.text
+    assert utils.SECRET_TOKEN not in caplog.text
 
 
 @pytest.mark.asyncio
