@@ -2,35 +2,6 @@
 Changelog
 =========
 
-Version 9.7.0
-=============
-
- * Fix thermostat alerts (``filter-replacement``, ``max-temp-exceeded`` and
-   ``min-temp-exceeded``) keeping the value they had when the device was
-   discovered. Polls and Conclave pushes now update them.
- * A sensor that is missing when a device is discovered and reported later no
-   longer raises ``KeyError``, which dropped that update of the device.
- * Fix fans that report a speed of zero (``fan-speed-6-000``). The update raised
-   ``ValueError``, and such a fan was missing if it did so when discovered.
- * Fix every device disappearing when a security sensor has a ``bypassType`` the
-   library does not know, such as ``3`` on a motion sensor
-   (`Hubspace-Homeassistant#207 <https://github.com/jdeath/Hubspace-Homeassistant/issues/207>`__).
-   The select shows ``Unknown (3)``, and changing another setting of the sensor
-   keeps the value.
- * A device that cannot be split into its parts no longer stops the discovery of
-   the others. It is logged once, and kept without its parts.
- * A device that cannot be loaded because of an unexpected value is tried again on
-   every update, and added once it can be read. It stayed missing until a restart.
- * An update that fails halfway announces what did change. Subscribers kept the old
-   values until those changed again.
- * Both log one error that names the device, instead of ``Task exception was never
-   retrieved``.
- * A callback that raises no longer keeps an update from the other subscribers of
-   that device. The error is logged.
- * ``anonymize_devices`` blanks Bluetooth keys (``abc-receiver-keys`` and
-   ``abc-transmitter-key``), PINs and the device ids inside states. Remove these
-   from dumps made with an earlier version before you share them.
-
 Version 9.6.0
 =============
 
@@ -57,6 +28,34 @@ Version 9.6.0
    ``AferoAuth`` and ``AferoAuth.for_login`` (default ``False``). When set, the
    username (email) is left out of logger names and, with ``hide_secrets``,
    redacted from logs.
+ * Fix thermostat alerts (``filter-replacement``, ``max-temp-exceeded`` and
+   ``min-temp-exceeded``) keeping the value they had when the device was
+   discovered. Polls and Conclave pushes now update them.
+ * A sensor that is missing when a device is discovered and reported later no
+   longer raises ``KeyError``, which dropped that update of the device.
+ * Fix fans that report a speed of zero (``fan-speed-6-000``). The update raised
+   ``ValueError``, and such a fan was missing if it did so when discovered.
+ * Fix every device disappearing when a security sensor has a ``bypassType`` the
+   library does not know, such as ``3`` on a motion sensor
+   (`Hubspace-Homeassistant#207 <https://github.com/jdeath/Hubspace-Homeassistant/issues/207>`__).
+   The select shows ``Unknown (3)``, and changing another setting of the sensor
+   keeps the value.
+ * Thermostat and portable AC target temperatures are rounded to one decimal on
+   updates too, not only when the device is found (``26.7`` became
+   ``26.66665649414062``).
+ * A device that cannot be split into its parts no longer stops the discovery of
+   the others. It is logged once, and kept without its parts.
+ * A device that cannot be loaded because of an unexpected value is tried again on
+   every update, and added once it can be read. It stayed missing until a restart.
+ * An update that fails halfway announces what did change. Subscribers kept the old
+   values until those changed again.
+ * Both log one error that names the device, instead of ``Task exception was never
+   retrieved``.
+ * A callback that raises no longer keeps an update from the other subscribers of
+   that device. The error is logged.
+ * ``anonymize_devices`` blanks Bluetooth keys (``abc-receiver-keys`` and
+   ``abc-transmitter-key``), PINs and the device ids inside states. Remove these
+   from dumps made with an earlier version before you share them.
 
 Version 9.5.0
 =============

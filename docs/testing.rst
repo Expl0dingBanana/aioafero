@@ -89,6 +89,12 @@ lock, mode, ...). A device that is already on is also turned on after turning it
 document (null, an unknown text, another type, nothing). No other device may notice,
 and the device itself has to be back after the next good poll.
 
+``tests/v1/test_device_sequences.py`` replays dumps that owners took one after another
+while changing their device, such as arming the alarm or removing a sensor and adding
+it again. A device that got into a state through polls has to equal one found in that
+state. A file in ``tests/v1/data/device_sequences/`` names a dump, and lists for each
+step what differs from it.
+
 After adding a dump, or changing behaviour on purpose, regenerate them and
 review the diff. Every changed line is a change callers can see:
 

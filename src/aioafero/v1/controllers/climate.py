@@ -151,8 +151,11 @@ class ClimateController(BaseResourcesController[AferoResourceT]):
                         TARGET_INSTANCE_MAPPING.get(state.functionInstance),
                         None,
                     )
-                    if temp_item and temp_item.value != state.value:
-                        temp_item.value = state.value
+                    new_value = state.value
+                    if isinstance(new_value, float):
+                        new_value = round(new_value, 1)
+                    if temp_item and temp_item.value != new_value:
+                        temp_item.value = new_value
                         updated_keys.add(f"temperature-{state.functionInstance}")
             elif state.functionClass == "mode":
                 if cur_item.hvac_mode and cur_item.hvac_mode.mode != state.value:
