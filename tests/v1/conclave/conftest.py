@@ -15,7 +15,7 @@ def conclave_bridge(mocked_bridge):
     """
     device = AferoDevice(
         id="dev-meta",
-        device_id="8ad8cc7b5c18ce2a",
+        device_id="e48cbfb3-a185-44d0-bdc9-ebae51f4cf75",
         model="m",
         device_class="light",
         default_name="n",

@@ -515,22 +515,24 @@ async def test_update_elem_timer_conclave_push(function_class, mocked_controller
         45.0,
     ],
 )
-async def test_set_state_timer(value, mocked_controller, mocker):
+@pytest.mark.parametrize("function_class", ["timer", "power-off-timer"])
+async def test_set_state_timer(function_class, value, mocked_controller, mocker):
+    fan = _zandra_with_timer_class(function_class)
     await mocked_controller._bridge.events.generate_events_from_data(
-        [utils.create_hs_raw_from_device(zandra_fan)]
+        [utils.create_hs_raw_from_device(fan)]
     )
     await mocked_controller._bridge.async_block_until_done()
     update_afero_api = utils.mock_update_api(mocked_controller, mocker)
     await mocked_controller.set_state(
         zandra_fan.id,
-        numbers={("timer", "fan-power"): value, ("invalid", "state"): 5},
+        numbers={(function_class, "fan-power"): value, ("invalid", "state"): 5},
     )
     await mocked_controller._bridge.async_block_until_done()
     update_afero_api.assert_awaited_once_with(
         zandra_fan.id,
         [
             {
-                "functionClass": "timer",
+                "functionClass": function_class,
                 "functionInstance": "fan-power",
                 "value": 45,
                 "lastUpdateTime": mocker.ANY,
@@ -539,4 +541,25 @@ async def test_set_state_timer(value, mocked_controller, mocker):
     )
     sent = update_afero_api.await_args.args[1][0]["value"]
     assert type(sent) is int
-    assert mocked_controller.items[0].numbers[("timer", "fan-power")].value == 45
+    assert mocked_controller.items[0].numbers[(function_class, "fan-power")].value == 45
+
+
+@pytest.mark.asyncio
+async def test_discovered_with_speed_zero(mocked_bridge):
+    """A stopped fan has a speed of zero, and is not left out."""
+    device = next(
+        dev
+        for dev in utils.create_devices_from_data("fan-ZandraFan.json")
+        if dev.device_class == "fan"
+    )
+    utils.modify_state(
+        device,
+        AferoState(
+            functionClass="fan-speed",
+            functionInstance="fan-speed",
+            value="fan-speed-6-000",
+        ),
+    )
+    await mocked_bridge.generate_devices_from_data([device])
+    (fan,) = mocked_bridge.fans
+    assert fan.speed.speed == 0

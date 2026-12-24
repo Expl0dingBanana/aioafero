@@ -362,7 +362,6 @@ async def test_generate_refresh_token(
     caplog,
 ):
     caplog.set_level(logging.DEBUG)
-    auth.add_secret("those-are-some-cool-beans")
     if not secure_mode:
         hs_auth.secret_logger = auth.passthrough
     hs_auth._token_data = None

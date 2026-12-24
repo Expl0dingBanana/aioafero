@@ -59,6 +59,7 @@ class PortableACPut:
     current_temperature: features.CurrentTemperatureFeature | None = None
     hvac_mode: features.HVACModeFeature | None = None
     target_temperature_cooling: features.TargetTemperatureFeature | None = None
+    target_temperature_heating: features.TargetTemperatureFeature | None = None
     numbers: dict[tuple[str, str | None], features.NumbersFeature] | None = field(
         default_factory=dict, repr=False, init=False
     )

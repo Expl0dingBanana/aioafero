@@ -1,6 +1,8 @@
+import copy
 from dataclasses import dataclass, field, fields, replace
 import logging
 
+from aiohttp import web_exceptions
 import pytest
 import pytest_asyncio
 
@@ -21,6 +23,7 @@ from aioafero.v1.controllers.base import (
 from aioafero.v1.models.features import AferoFeature, AferoValueEmission, SelectFeature
 from aioafero.v1.models.resource import DeviceInformation
 from tests.v1 import utils
+from tests.v1.dump_tools import settle
 
 MOCK_LAST_UPDATE_TIME = 12345
 MOCK_LAST_UPDATE_TIME_MS = MOCK_LAST_UPDATE_TIME * 1000
@@ -701,6 +704,43 @@ async def test_emit_to_subscribers(
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("mock_type", ["Mock", "AsyncMock"])
+async def test_failing_subscriber_does_not_stop_the_others(
+    ex1_rc_mocked, mocker, caplog, mock_type
+):
+    failing = getattr(mocker, mock_type)(side_effect=ValueError("not a number"))
+    working = mocker.Mock()
+    ex1_rc_mocked.subscribe(failing, id_filter="beans")
+    ex1_rc_mocked.subscribe(working, id_filter="beans")
+    await ex1_rc_mocked.emit_to_subscribers(
+        event.EventType.RESOURCE_UPDATED, "beans", test_res
+    )
+    await ex1_rc_mocked._bridge.async_block_until_done()
+    failing.assert_called_once()
+    working.assert_called_once_with(event.EventType.RESOURCE_UPDATED, test_res)
+    (record,) = [rec for rec in caplog.records if rec.levelname == "ERROR"]
+    assert record.getMessage() == "A subscriber failed on beans"
+    assert record.exc_info[0] is ValueError
+
+
+@pytest.mark.asyncio
+async def test_subscriber_that_cannot_be_called_does_not_stop_the_others(
+    ex1_rc_mocked, mocker, caplog
+):
+    async def takes_nothing():
+        """Miss the arguments that a subscriber is called with."""
+
+    working = mocker.Mock()
+    ex1_rc_mocked.subscribe(takes_nothing)
+    ex1_rc_mocked.subscribe(working)
+    await ex1_rc_mocked.emit_to_subscribers(
+        event.EventType.RESOURCE_UPDATED, "beans", test_res
+    )
+    working.assert_called_once_with(event.EventType.RESOURCE_UPDATED, test_res)
+    assert "A subscriber failed on beans" in caplog.text
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize(
     ("evt_type", "evt_data", "called"),
     [
@@ -757,17 +797,17 @@ def mocked_get_filtered_devices(initial_data) -> list[AferoDevice]:
         (
             False,
             {
-                "99a03fb7-ebaa-4fc2-a7b5-df223003b127",
-                "84338ebe-7ddf-4bfa-9753-3ee8cdcc8da6",
-                "bc429efe-592a-4852-a18b-5b2a5e6ca5f1",
+                "23a7798e-a4f9-4383-9388-45ecba34b8e0",
+                "d2e65b0c-45d3-4921-8f3f-5c24dd4a9e31",
+                "e3119bb5-a84c-40d8-ad70-1c5c36ef9984",
             },
         ),
         (
             mocked_get_filtered_devices,
             {
-                "b16fc78d-4639-41a7-8a10-868405c412d6",
-                "84338ebe-7ddf-4bfa-9753-3ee8cdcc8da6",
-                "b50d9823-7ba0-44d9-b9a9-ad64dbbb225f",
+                "4759396c-a5b0-4bdc-8ba0-76278fe5b300",
+                "d2e65b0c-45d3-4921-8f3f-5c24dd4a9e31",
+                "02396c96-4e10-4f58-b6fb-4aacab692d65",
             },
         ),
     ],
@@ -1728,3 +1768,185 @@ def test_unsubscribe(ex1_rc):
     ex1_rc._subscribers = {"*": [], "beans": [(whatever, None)]}
     unsub()
     assert ex1_rc._subscribers == {"*": [], "beans": []}
+
+
+def light_with(function_class: str, value) -> list[dict]:
+    """Return a light as the cloud sends it, with one state changed."""
+    raw = utils.create_hs_raw_from_dump("light-a21.json")
+    for state in raw[0]["state"]["values"]:
+        if state["functionClass"] == function_class:
+            state["value"] = value
+    return raw
+
+
+@pytest.mark.asyncio
+async def test_device_that_cannot_be_loaded_is_tried_again(mocked_bridge, caplog):
+    """It is added as soon as it can be read, and logged once until then."""
+    events = []
+    mocked_bridge.lights.subscribe(lambda evt_type, item: events.append(evt_type))
+
+    async def poll(raw):
+        await mocked_bridge.events.generate_events_from_data(raw)
+        await settle(mocked_bridge)
+        return [rec.getMessage() for rec in caplog.records if rec.levelname == "ERROR"]
+
+    for _ in range(2):
+        (error,) = await poll(light_with("brightness", None))
+    assert error.startswith("Unable to load friendly-device-")
+    assert mocked_bridge.lights.items == []
+    assert events == []
+
+    await poll(light_with("brightness", 50))
+    (item,) = mocked_bridge.lights.items
+    assert item.dimming.brightness == 50
+    assert events == [event.EventType.RESOURCE_ADDED]
+    assert mocked_bridge.get_device_controller(item.id) is mocked_bridge.lights
+    # It was fine in between, so this is news
+    assert len(await poll(light_with("brightness", None))) == 2
+    # And so it is for a device that was removed and is back
+    await poll([])
+    assert mocked_bridge.lights.items == []
+    assert len(await poll(light_with("brightness", None))) == 3
+
+
+@pytest.mark.asyncio
+async def test_device_is_loaded_by_a_state_poll_or_push(mocked_bridge):
+    """It does not have to wait for the next discovery."""
+    raw = light_with("brightness", None)
+    await mocked_bridge.events.generate_events_from_data(raw)
+    await settle(mocked_bridge)
+    assert mocked_bridge.lights.items == []
+    device = mocked_bridge.get_afero_device(raw[0]["id"])
+    for state in device.states:
+        if state.functionClass == "brightness":
+            state.value = 50
+    await mocked_bridge.events.generate_events_from_update(device)
+    await settle(mocked_bridge)
+    (item,) = mocked_bridge.lights.items
+    assert item.dimming.brightness == 50
+
+
+@pytest.mark.asyncio
+async def test_update_that_fails_halfway_is_announced(mocked_bridge, caplog):
+    """Subscribers hear of what did change, or they would never see it."""
+    await mocked_bridge.events.generate_events_from_data(light_with("power", "on"))
+    await settle(mocked_bridge)
+    (light,) = mocked_bridge.lights.items
+    seen = []
+    mocked_bridge.lights.subscribe(lambda evt_type, item: seen.append(item.on.on))
+
+    raw = light_with("power", "off")
+    states = raw[0]["state"]["values"]
+    states.sort(key=lambda state: state["functionClass"] != "power")
+    states.append(
+        {"functionClass": "brightness", "functionInstance": None, "value": None}
+    )
+    # The second poll has nothing new, and the third has
+    for power, expected in (("off", [False]), ("off", [False]), ("on", [False, True])):
+        states[0]["value"] = power
+        await mocked_bridge.events.generate_events_from_data(copy.deepcopy(raw))
+        await settle(mocked_bridge)
+        assert light.on.on is (power == "on")
+        assert seen == expected
+    (error,) = [rec for rec in caplog.records if rec.levelname == "ERROR"]
+    assert error.getMessage().startswith("Unable to update friendly-device-")
+
+
+@pytest.mark.asyncio
+async def test_failing_device_that_was_unavailable_is_announced(mocked_bridge, mocker):
+    """What changed since the last failure counts too, not only what the poll changed."""
+    raw = light_with("available", True)
+    await mocked_bridge.events.generate_events_from_data(copy.deepcopy(raw))
+    await settle(mocked_bridge)
+    seen = []
+    mocked_bridge.lights.subscribe(lambda evt_type, item: seen.append(item.available))
+    states = raw[0]["state"]["values"]
+    states.sort(key=lambda state: state["functionClass"] != "available")
+    states.append(
+        {"functionClass": "brightness", "functionInstance": None, "value": None}
+    )
+
+    async def failing_poll():
+        await mocked_bridge.events.generate_events_from_data(copy.deepcopy(raw))
+        await settle(mocked_bridge)
+
+    await failing_poll()
+    mocker.patch.object(
+        mocked_bridge, "_fetch_device_states", side_effect=web_exceptions.HTTPForbidden
+    )
+    await mocked_bridge.fetch_all_device_states()
+    await failing_poll()
+    await failing_poll()
+    assert seen == [True, False, True]
+
+
+def split_off(raw: list[dict], function_class: str) -> dict:
+    """Take a state from what the cloud sends, and return it."""
+    states = raw[0]["state"]["values"]
+    (state,) = [item for item in states if item["functionClass"] == function_class]
+    states.remove(state)
+    return state
+
+
+@pytest.fixture
+async def dimmable_later(mocked_bridge):
+    """Return a light found without its brightness, and a poll that has it."""
+    raw = light_with("power", "on")
+    brightness = split_off(raw, "brightness")
+    power = split_off(raw, "power")
+    raw[0]["state"]["values"].append(power)
+    await mocked_bridge.events.generate_events_from_data(copy.deepcopy(raw))
+    await settle(mocked_bridge)
+    (light,) = mocked_bridge.lights.items
+    assert light.dimming is None
+    # Reported before the power, which has to be updated as well
+    raw[0]["state"]["values"].insert(0, brightness)
+
+    async def poll(brightness_value, power_value):
+        brightness["value"] = brightness_value
+        power["value"] = power_value
+        await mocked_bridge.events.generate_events_from_data(copy.deepcopy(raw))
+        await settle(mocked_bridge)
+        assert mocked_bridge.lights[light.id] is light
+
+    return light, poll
+
+
+@pytest.mark.asyncio
+async def test_function_reported_after_discovery(mocked_bridge, dimmable_later, caplog):
+    """The brightness is added to the light, and does not stop what comes after it."""
+    light, poll = dimmable_later
+    seen = []
+    mocked_bridge.lights.subscribe(lambda *event_data: seen.append(event_data))
+    for brightness, power in ((40, "off"), (60, "on"), (60, "on")):
+        await poll(brightness, power)
+        assert light.dimming.brightness == brightness
+        assert light.on.on is (power == "on")
+    # The last poll has nothing new
+    assert seen == [(event.EventType.RESOURCE_UPDATED, light)] * 2
+    assert not [rec for rec in caplog.records if rec.levelname == "ERROR"]
+
+
+@pytest.mark.asyncio
+async def test_only_a_late_function_is_announced(mocked_bridge, dimmable_later):
+    """Nothing else has to change for subscribers to hear about it."""
+    light, poll = dimmable_later
+    seen = []
+    mocked_bridge.lights.subscribe(lambda _, item: seen.append(item.dimming.brightness))
+    await poll(40, "on")
+    assert seen == [40]
+
+
+@pytest.mark.asyncio
+async def test_late_function_that_cannot_be_read(dimmable_later, caplog):
+    """It is added once it is fine, and logged once until then."""
+    light, poll = dimmable_later
+    caplog.set_level("DEBUG")
+    for _ in range(2):
+        await poll("zz-unknown", "on")
+        assert light.dimming is None
+    assert f"Unable to add to {light.id}: ValueError" in caplog.text
+    assert len([rec for rec in caplog.records if rec.levelname == "ERROR"]) == 1
+    await poll(40, "off")
+    assert light.dimming.brightness == 40
+    assert light.on.on is False

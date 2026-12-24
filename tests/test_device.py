@@ -455,7 +455,7 @@ def test_AferoDevice(afero_device, expected):
             device_lock_response[0],
             {
                 "id": "5a5d5e04-a6ad-47c0-b9f4-b9fe5c049ef4",
-                "device_id": "0123f95ec14bdb23",
+                "device_id": "46379474-569a-4b20-857a-9f00efc2ce1e",
                 "model": "Keypad Deadbolt Lock",
                 "device_class": "door-lock",
                 "default_name": "Keypad Deadbolt Lock",

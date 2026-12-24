@@ -114,7 +114,8 @@ Polling loop (simplified):
    replacing the full ``states`` list. Partial poll payloads therefore do not drop
    other zones or split-light state rows.
 3. Changed devices are queued on ``bridge.events``.
-4. Each controller merges API data into its models (``update_elem``).
+4. Each controller merges API data into its models (``update_elem``). Something the
+   device had not reported before, such as a sensor, is added to the same model.
 5. If something changed, registered callbacks run with ``(event_type, item)``.
 
 With ``enable_conclave=True`` (:doc:`conclave`), a background TLS client also merges
@@ -125,7 +126,8 @@ alongside the REST poll status events.
 
 ``item`` is the controller's typed model (``Fan``, ``Light``, etc.) after the merge.
 Callbacks may be sync or ``async def``; async handlers are scheduled as tasks on the
-bridge event loop.
+bridge event loop. If a callback raises, the error is logged and the other
+subscribers still get the update.
 
 * ``bridge.events`` — ``EventStream``: bridge-level events such as ``CONNECTED`` /
   ``DISCONNECTED`` / ``RECONNECTED``, ``INVALID_AUTH``, ``POLLED_DATA`` /

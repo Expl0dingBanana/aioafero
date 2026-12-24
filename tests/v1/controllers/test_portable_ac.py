@@ -373,6 +373,47 @@ async def test_set_state(mocked_controller, mocker):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("active_mode", "arguments", "expected"),
+    [
+        ("cool", {"target_temperature": 25}, {"cooling-target": 25}),
+        ("heat", {"target_temperature": 25}, {"heating-target": 25}),
+        ("fan", {"target_temperature": 25}, {"cooling-target": 25}),
+        # The new mode counts
+        (
+            "cool",
+            {"target_temperature": 25, "hvac_mode": "heat"},
+            {None: "heat", "heating-target": 25},
+        ),
+        # Both can be set by name in any mode
+        (
+            "cool",
+            {"target_temperature_cooling": 20, "target_temperature_heating": 25},
+            {"cooling-target": 20, "heating-target": 25},
+        ),
+    ],
+)
+async def test_set_target_temperature_of_mode(
+    mocked_controller, mocker, active_mode, arguments, expected
+):
+    """An AC that also heats has two setpoints."""
+    device = utils.create_devices_from_data("portable-ac-with-swing.json")[1]
+    utils.modify_state(
+        device,
+        AferoState(functionClass="mode", functionInstance=None, value=active_mode),
+    )
+    await mocked_controller._bridge.events.generate_events_from_data(
+        [utils.create_hs_raw_from_device(device)]
+    )
+    await mocked_controller._bridge.async_block_until_done()
+    update_afero_api = utils.mock_update_api(mocked_controller, mocker)
+    await mocked_controller.set_state(device.id, **arguments)
+    ((device_id, states), _) = update_afero_api.await_args
+    assert device_id == device.id
+    assert {state["functionInstance"]: state["value"] for state in states} == expected
+
+
+@pytest.mark.asyncio
 async def test_set_state_invalid_dev(mocked_controller, mocker):
     await mocked_controller._bridge.events.generate_events_from_data(
         [utils.create_hs_raw_from_device(portable_ac)]

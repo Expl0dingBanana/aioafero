@@ -733,8 +733,8 @@
         "functionClass": "geo-coordinates",
         "value": {
           "geo-coordinates": {
-            "latitude": "0.8546202126921449",
-            "longitude": "0.792014530653249"
+            "latitude": "0",
+            "longitude": "0"
           }
         },
         "lastUpdateTime": 0,

@@ -74,7 +74,7 @@ More: [docs/user/auth.rst](docs/user/auth.rst), [docs/user/overview.rst](docs/us
 
 `src/aioafero/v1/` — `__init__.py` (bridge), `auth.py`, `conclave/`, `controllers/`, `models/`, `controllers/event.py` (polling). `tests/` mirrors `src/`. Cloud I/O via controllers — do not bypass `BaseResourcesController.set_state` / `update_afero_api`.
 
-**Secrets / dumps:** never commit credentials, live tokens, or dumps with PII. Prefer anonymized device dumps under `tests/v1/device_dumps/`.
+**Secrets / dumps:** never commit credentials, live tokens, or dumps with PII. Prefer anonymized device dumps under `tests/v1/device_dumps/`; `tests/v1/test_dump_privacy.py` checks them, except for the names of devices.
 
 ## Testing
 

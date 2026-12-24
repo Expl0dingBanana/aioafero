@@ -110,7 +110,9 @@ class PortableACController(ClimateController[PortableAC]):
         Args:
             device_id: Device ID from this controller.
             hvac_mode: HVAC mode name from ``hvac_mode.supported_modes``.
-            target_temperature: Cooling setpoint shorthand.
+            target_temperature: Shorthand for the setpoint of the active mode, or of
+                ``hvac_mode`` when that is set too. This is the heating setpoint in
+                ``heat`` mode (when supported), and the cooling setpoint otherwise.
             target_temperature_cooling: Cooling setpoint.
             target_temperature_heating: Heating setpoint (when supported).
             selects: Select features keyed by ``(functionClass, functionInstance)``.
@@ -140,7 +142,16 @@ class PortableACController(ClimateController[PortableAC]):
                     ", ".join(sorted(cur_item.hvac_mode.modes)),
                 )
         if target_temperature is not None:
-            kwargs["target_temperature_cooling"] = kwargs.pop("target_temperature")
+            mode_feature = update_obj.hvac_mode or cur_item.hvac_mode
+            heats = (
+                mode_feature is not None
+                and mode_feature.mode == "heat"
+                and cur_item.target_temperature_heating is not None
+            )
+            setpoint = (
+                "target_temperature_heating" if heats else "target_temperature_cooling"
+            )
+            kwargs[setpoint] = kwargs.pop("target_temperature")
 
         for key, val in selects.items():
             if key not in cur_item.selects:

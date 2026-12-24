@@ -68,6 +68,50 @@ Requires ``uv sync --extra test`` so ``tox`` is on your PATH. Build fails on Sph
 warnings (``-W``). See :doc:`contributing` for doc layout, when to edit user-guide pages,
 and a direct ``sphinx-build`` workflow for local preview.
 
+Device dumps
+------------
+
+Tests check what the cloud sends us and what we send back. They do not imitate the
+cloud: whether a device does what we ask is confirmed by people who own one. A few
+tests run over every dump in ``tests/v1/device_dumps/``, so a new dump is covered as
+soon as it is added. They compare with rules, not with saved results.
+
+``tests/v1/test_dump_updates.py`` goes from one dump to a new dump. It reports the other
+values that a function lists, and the lowest and highest of a range, in a poll and as a
+Conclave push. The device has to end up equal to one that is found in that state, and
+subscribers have to be told. Values that are objects, such as a color or the state of a
+security sensor, are only polled, and only if the test knows their fields. The same
+goes for the states in dumps that owners took one after another, for example while
+arming the alarm or removing a sensor and adding it again. A file in
+``tests/v1/data/device_sequences/`` names a dump, and lists for each of those states what
+differs from it. To add one, ask the owner for a dump after every change, and run:
+
+.. code-block:: bash
+
+   uv run python scripts/make_sequence.py door-lock --dump door-lock-TBD.json \
+       --issue 143 before.json unlocked.json locked.json
+
+``tests/v1/test_dump_writes.py`` uses every control of every device: power, brightness,
+color, mode, position, lock, and each number and select. A request has to go to the
+right device, with values that the function list of the device allows. If the device
+then reports what was sent, it has to equal what the model already shows. A failure
+names the control and the states it sent. Arming and disarming need an answer of the
+panel, so those are tested with their controller.
+
+``tests/v1/test_odd_values.py`` replaces every state by something the cloud does not
+document (null, an unknown text, another type, nothing). No other device may notice. A
+device that is known stays, with all its parts. One that is found while a value is odd
+has to be there after the next good poll, with everything that was missing.
+
+A test that goes through a dump reports everything that is wrong with it, not only the
+first problem.
+
+``tests/v1/test_dump_privacy.py`` checks that no test data tells whose device it is: no
+network names, MAC addresses, locations, PINs or email addresses. IDs have to be random
+UUIDs, which is what ``anonymize_devices`` makes of them. Text that a device reports
+without listing it as a value has to be looked at once, and added to ``KNOWN_TEXT``.
+Names that owners gave to devices are not checked, so read those.
+
 Tox environments
 ----------------
 

@@ -8,6 +8,30 @@ Afero does not always report enough metadata for automatic classification.
 Open a PR against ``src/aioafero/device.py`` and update ``AferoDevice.__post_init__``
 so the device maps to the correct ``device_class``.
 
+Device is missing or does not update
+------------------------------------
+
+Look for ``Unable to load``, ``Unable to update`` or ``Unable to split`` in the log. The
+cloud sent a value that aioafero does not expect. Other devices are not affected. If a
+device cannot be split, all its parts are unavailable. The error is logged once, until the device is fine again. It is tried again when there is new
+data: with the next poll or push, or for a device that was never loaded at the latest with
+the next discovery (``discovery_interval``, an hour by default). Please open a bug report
+with the log and an anonymized dump of the device.
+
+A device does not do what you ask
+---------------------------------
+
+Set the ``aioafero`` logger to ``DEBUG``, use the control once, and look for ``Request
+kwargs`` after ``Making request [put]``. ``values`` lists exactly what was sent. Compare
+it with the functions in a dump of the device:
+
+* The value is not what you asked for, or nothing was sent: this is a bug in aioafero.
+* The value is right, but the device does nothing: change the same setting in the app,
+  take another dump, and compare the two. The device may need another value or function.
+* ``Invalid update provided`` follows: the cloud refused the request.
+
+Please add the log lines and the dumps to the bug report.
+
 Slow or stale updates
 ---------------------
 

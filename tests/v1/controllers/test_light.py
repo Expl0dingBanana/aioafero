@@ -3017,7 +3017,17 @@ async def test_set_state_night_light_omits_brightness(mocked_controller, mocker)
 
 
 @pytest.mark.asyncio
-async def test_set_state_turn_off_drops_color_mode(mocked_controller, mocker, caplog):
+@pytest.mark.parametrize(
+    "mode",
+    [
+        {"color_mode": "white", "force_white_mode": 75},
+        {"color_mode": "white"},
+        {"force_white_mode": 75},
+    ],
+)
+async def test_set_state_turn_off_drops_color_mode(
+    mocked_controller, mocker, caplog, mode
+):
     """Turning off must never PUT a color-mode change alongside power."""
     await mocked_controller._bridge.events.generate_events_from_data(
         [utils.create_hs_raw_from_device(penrose_light)]
@@ -3025,9 +3035,7 @@ async def test_set_state_turn_off_drops_color_mode(mocked_controller, mocker, ca
     await mocked_controller._bridge.async_block_until_done()
     update_afero_api = utils.mock_update_api(mocked_controller, mocker)
     with caplog.at_level("WARNING"):
-        await mocked_controller.set_state(
-            penrose_light.id, on=False, color_mode="white", force_white_mode=75
-        )
+        await mocked_controller.set_state(penrose_light.id, on=False, **mode)
     await mocked_controller._bridge.async_block_until_done()
     update_afero_api.assert_awaited_once_with(
         penrose_light.id,
