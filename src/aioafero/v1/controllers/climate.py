@@ -1,7 +1,7 @@
 """Base controller for climate devices."""
 
 from dataclasses import replace
-from typing import TypeVar
+from typing import Any, TypeVar
 
 from aioafero import device
 from aioafero.device import AferoCapability, AferoDevice, AferoResource, AferoState
@@ -23,12 +23,17 @@ TARGET_INSTANCE_MAPPING = {
 }
 
 
+def round_temperature(value: Any) -> Any:
+    """Round to the precision that is shown. A value that is not a number is kept."""
+    return round(value, 1) if isinstance(value, int | float) else value
+
+
 def generate_target_temp(
     func_def: dict, state: AferoState
 ) -> features.TargetTemperatureFeature:
     """Determine the target temp based on the function definition."""
     return features.TargetTemperatureFeature(
-        value=round(state.value, 1),
+        value=round_temperature(state.value),
         step=func_def["range"]["step"],
         min=func_def["range"]["min"],
         max=func_def["range"]["max"],
@@ -42,7 +47,7 @@ def generate_target_temp_capability(
 ) -> features.TargetTemperatureFeature:
     """Determine the target temp based on the function definition."""
     return features.TargetTemperatureFeature(
-        value=round(state.value, 1),
+        value=round_temperature(state.value),
         step=capability.options["range"]["step"],
         min=capability.options["range"]["min"],
         max=capability.options["range"]["max"],
@@ -76,7 +81,7 @@ class ClimateController(BaseResourcesController[AferoResourceT]):
                 if state.functionInstance == "current-temp":
                     climate_data["current_temperature"] = (
                         features.CurrentTemperatureFeature(
-                            temperature=round(state.value, 1),
+                            temperature=round_temperature(state.value),
                             function_class=state.functionClass,
                             function_instance=state.functionInstance,
                         )
@@ -141,7 +146,7 @@ class ClimateController(BaseResourcesController[AferoResourceT]):
             elif state.functionClass == "temperature":
                 if state.functionInstance == "current-temp":
                     temp_value = cur_item.current_temperature.temperature
-                    rounded_val = round(state.value, 1)
+                    rounded_val = round_temperature(state.value)
                     if temp_value != rounded_val:
                         cur_item.current_temperature.temperature = rounded_val
                         updated_keys.add(f"temperature-{state.functionInstance}")
@@ -151,8 +156,9 @@ class ClimateController(BaseResourcesController[AferoResourceT]):
                         TARGET_INSTANCE_MAPPING.get(state.functionInstance),
                         None,
                     )
-                    if temp_item and temp_item.value != state.value:
-                        temp_item.value = state.value
+                    new_value = round_temperature(state.value)
+                    if temp_item and temp_item.value != new_value:
+                        temp_item.value = new_value
                         updated_keys.add(f"temperature-{state.functionInstance}")
             elif state.functionClass == "mode":
                 if cur_item.hvac_mode and cur_item.hvac_mode.mode != state.value:

@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from dataclasses import asdict
 import json
 import logging
+import re
 from unittest.mock import AsyncMock, Mock
 from urllib.parse import urlencode
 
@@ -234,6 +235,28 @@ async def test_initialize(bridge_with_acct, mocker):
     mocker.patch.object(bridge_with_acct.devices, "_initialized", True)
     await bridge_with_acct.initialize()
     await bridge_with_acct.async_block_until_done()
+
+
+@pytest.mark.asyncio
+async def test_initialize_finds_the_devices(bridge_with_acct, mock_aioresponse, caplog):
+    """A login is enough to find the devices, as only the web is mocked here."""
+    api = "https://api2.afero.net/v1"
+    mock_aioresponse.get(
+        f"{api}/users/me",
+        payload={"accountAccess": [{"account": {"accountId": "test_account_id"}}]},
+    )
+    account = f"{api}/accounts/test_account_id"
+    mock_aioresponse.get(
+        re.compile(rf"{account}/metadevices\?.*"),
+        payload=utils.create_hs_raw_from_dump("light-a21.json"),
+    )
+    mock_aioresponse.get(re.compile(rf"{account}/devices/.*/versions"), payload={})
+    async with asyncio.timeout(5):
+        await bridge_with_acct.initialize()
+        await bridge_with_acct.async_block_until_done()
+    (light,) = bridge_with_acct.lights
+    assert light.device_information.name == "friendly-device-53"
+    assert [rec for rec in caplog.records if rec.levelno >= logging.WARNING] == []
 
 
 @pytest.mark.asyncio
@@ -665,6 +688,25 @@ async def test_request(max_retries, times_to_sleep, response_gen, exp_error, moc
             assert mock_sleep.call_count == times_to_sleep
     finally:
         await bridge.close()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("kwargs", "expected"),
+    [
+        ({}, "Bearer mock-token"),
+        ({"include_token": False}, None),
+    ],
+)
+async def test_request_sends_token(
+    mocked_bridge_req, mock_aioresponse, kwargs, expected
+):
+    """Every request is signed in, unless the caller says otherwise."""
+    url = "https://example.com/v1/anything"
+    mock_aioresponse.get(url, status=200)
+    await mocked_bridge_req.request("GET", url, **kwargs)
+    ((call,),) = mock_aioresponse.requests.values()
+    assert call.kwargs["headers"].get("Authorization") == expected
 
 
 @pytest.mark.asyncio

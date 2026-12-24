@@ -19,7 +19,7 @@ from aioafero.v1.controllers import (
 )
 from aioafero.v1.models.resource import ResourceTypes
 from aioafero.v1.v1_const import VERSION_POLL_INTERVAL_SECONDS
-from tests.v1 import utils
+from tests.v1 import dump_tools, utils
 
 a21_light = utils.create_devices_from_data("light-a21.json")[0]
 switch = utils.create_devices_from_data("switch-HPDA311CWB.json")[0]
@@ -1103,3 +1103,63 @@ async def test_generate_events_from_update_refreshes_clones_and_dedupes(bridge, 
     assert len(clone.states) == 1
     assert clone.states[0].functionInstance == "trim"
     add_dev.assert_called_once_with(clone, clone.id)
+
+
+@pytest.mark.asyncio
+async def test_device_that_cannot_be_split_does_not_hide_the_others(
+    mocked_bridge, caplog
+):
+    """One device with data nobody expected used to drop the whole account."""
+    raw = utils.create_hs_raw_from_dump("security-system.json")
+    raw += utils.create_hs_raw_from_dump("light-a21.json")
+    sensors = mocked_bridge.security_systems_sensors
+    splits = mocked_bridge.events._multiple_device_finder
+    ((name, split),) = [
+        item
+        for item in splits.items()
+        if item[1] is security_system.security_system_callback
+    ]
+
+    def failing_split(device: AferoDevice):
+        if device.device_class == ResourceTypes.SECURITY_SYSTEM.value:
+            raise ValueError("nobody expected this")
+        return split(device)
+
+    async def poll(callback) -> int:
+        """Process a poll, and return how many errors were logged for splits."""
+        caplog.clear()
+        splits[name] = callback
+        await mocked_bridge.events.generate_events_from_data(copy.deepcopy(raw))
+        await mocked_bridge.async_block_until_done()
+        assert len(mocked_bridge.lights.items) == 1
+        assert len(mocked_bridge.security_systems.items) == 1
+        errors = [rec for rec in caplog.records if rec.levelname == "ERROR"]
+        assert all(
+            rec.getMessage().startswith("Unable to split Helms Deep [")
+            for rec in errors
+        )
+        return len(errors)
+
+    assert await poll(failing_split) == 1
+    assert sensors.items == []
+    # Only logged again if it was fine in the meantime
+    assert await poll(failing_split) == 0
+    assert await poll(split) == 0
+    parts = sensors.items
+    assert len(parts) == 3
+    states = [dump_tools.describe_resource(part) for part in parts]
+    assert await poll(failing_split) == 1
+    # The parts it had are still there, also when the panel is pushed or written to.
+    # They are unavailable, as their states are not known.
+    (panel,) = mocked_bridge.security_systems.items
+    for _ in range(2):
+        assert sensors.items == parts
+        assert [part.available for part in parts] == [False] * 3
+        assert panel.available
+        await mocked_bridge.events.generate_events_from_update(
+            mocked_bridge.get_afero_device(panel.id)
+        )
+        await mocked_bridge.async_block_until_done()
+    assert await poll(split) == 0
+    assert sensors.items == parts
+    assert [dump_tools.describe_resource(part) for part in parts] == states

@@ -1,6 +1,6 @@
 [
   {
-    "id": "6073f228-7839-4b3e-8416-950477861cda",
+    "id": "a780cfbd-8f74-41b0-b4c7-2a8bf400a2cf",
     "createdTimestampMs": 1756738393365,
     "updatedTimestampMs": 1756738415009,
     "version": 1,
@@ -2448,7 +2448,7 @@
       ],
       "descriptions": []
     },
-    "deviceId": "8416d8132ada728a",
+    "deviceId": "aaf5fcd3-ca4d-460c-b8fc-fbf8fa648582",
     "children": [],
     "capabilities": [
       {
@@ -3374,7 +3374,7 @@
       }
     ],
     "state": {
-      "metadeviceId": "6073f228-7839-4b3e-8416-950477861cda",
+      "metadeviceId": "a780cfbd-8f74-41b0-b4c7-2a8bf400a2cf",
       "values": [
         {
           "functionClass": "battery-level",
@@ -3855,7 +3855,7 @@
         },
         {
           "functionClass": "wifi-ssid",
-          "value": "HTTP403_GUEST",
+          "value": "e26f86b0-7e45-4529-bcfe-960be9b480cd",
           "lastUpdateTime": 1756738477587
         },
         {
@@ -3875,7 +3875,7 @@
         },
         {
           "functionClass": "wifi-mac-address",
-          "value": "d8132ada7288",
+          "value": "03f38665-f8ca-4523-9173-000c433e3cf2",
           "lastUpdateTime": 0
         },
         {
@@ -3883,8 +3883,8 @@
           "functionInstance": "system-device-location",
           "value": {
             "geo-coordinates": {
-              "latitude": "35.59030151367188",
-              "longitude": "-78.81748962402344"
+              "latitude": "0",
+              "longitude": "0"
             }
           },
           "lastUpdateTime": 1756738477791
@@ -3911,13 +3911,13 @@
         },
         {
           "functionClass": "ble-mac-address",
-          "value": "d8132ada728a",
+          "value": "c3efcd19-3f0f-4952-9137-f71218fde281",
           "lastUpdateTime": 0
         }
       ]
     },
     "location": {},
-    "timezone": "America/New_York",
+    "timezone": "Etc/UTC",
     "scheduleCapabilities": {
       "scheduleCount": 0,
       "activeScheduleCount": 0,

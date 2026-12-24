@@ -3,11 +3,30 @@
 __all__ = ["anonymize_device", "anonymize_devices"]
 
 from dataclasses import asdict
+from typing import Any
 from uuid import uuid4
 
 from .device import AferoDevice, AferoState, SplitDeviceId
 
-ANONYMIZE_STATES: set[str] = {"wifi-ssid", "wifi-mac-address", "ble-mac-address"}
+ANONYMIZE_STATES: set[str] = {
+    "ble-mac-address",
+    "disarm",
+    "keypad-device-id",
+    "micro-hub-soul-mates",
+    "siren-device-id",
+    "wifi-mac-address",
+    "wifi-ssid",
+}
+# Fields inside any state, such as the Bluetooth keys of ``abc-receiver-keys``
+ANONYMIZE_FIELDS: set[str] = {"deviceId", "key", "pin"}
+# States that are a secret as a whole if they do not have such fields
+SECRET_STATES: set[str] = {
+    "abc-receiver-keys",
+    "abc-transmitter-key",
+    "lock-pin",
+    "pin",
+    "pin-unlock",
+}
 
 FNAME_IND: int = 0
 
@@ -87,6 +106,20 @@ def anonymize_device(
     return fake_dev
 
 
+def anonymize_fields(value: Any, *, secret: bool = False) -> Any:
+    """Blank the secret fields of a state, and keep its structure."""
+    if isinstance(value, dict):
+        return {
+            key: anonymize_fields(val, secret=secret or key in ANONYMIZE_FIELDS)
+            for key, val in value.items()
+        }
+    if isinstance(value, list):
+        return [anonymize_fields(val, secret=secret) for val in value]
+    if not secret or value is None or isinstance(value, bool):
+        return value
+    return "" if isinstance(value, str) else 0
+
+
 def anonymize_state(state: AferoState, only_geo: bool = False) -> dict:
     fake_state = asdict(state)
     fake_state["lastUpdateTime"] = 0
@@ -95,4 +128,11 @@ def anonymize_state(state: AferoState, only_geo: bool = False) -> dict:
     elif not only_geo:
         if fake_state["functionClass"] in ANONYMIZE_STATES:
             fake_state["value"] = str(uuid4())
+        else:
+            value = fake_state["value"]
+            fake_state["value"] = anonymize_fields(
+                value,
+                secret=fake_state["functionClass"] in SECRET_STATES
+                and not isinstance(value, dict),
+            )
     return fake_state

@@ -1,8 +1,9 @@
 """Base class for Controllers."""
 
 import asyncio
-from collections.abc import Callable, Iterator
-from dataclasses import dataclass, fields
+from collections.abc import Awaitable, Callable, Iterator
+import copy
+from dataclasses import dataclass, fields, is_dataclass
 from inspect import iscoroutinefunction
 import re
 from typing import TYPE_CHECKING, Any, NamedTuple
@@ -81,6 +82,10 @@ class BaseResourcesController[AferoResource]:
         self._subscribers: dict[str, list[EventSubscriptionType]] = {ID_FILTER_ALL: []}
         self._initialized: bool = False
         self._item_values = [x.value for x in self.ITEM_TYPES]
+        # Devices whose last event could not be processed
+        self._failing: set[str] = set()
+        # Functions that each item was built from
+        self._reported: dict[str, set[tuple[str, str | None]]] = {}
 
     def __getitem__(self, device_id: str) -> AferoResource:
         """Get item by device_id."""
@@ -116,11 +121,47 @@ class BaseResourcesController[AferoResource]:
         if evt_data is None:
             return
         item_id = evt_data.get("device_id", None)
-        cur_item = await self._handle_event_type(evt_type, item_id, evt_data)
+        failed_before = item_id in self._failing
+        if failed_before and self._should_load_again(evt_type, item_id):
+            evt_type = EventType.RESOURCE_ADDED
+        before = copy.deepcopy(self._items.get(item_id)) if failed_before else None
+        try:
+            cur_item = await self._handle_event_type(evt_type, item_id, evt_data)
+        except Exception as err:  # noqa: BLE001
+            self._log_failure(item_id, evt_data, err)
+            # The states before the one that failed are applied, so tell about them,
+            # but not again on every poll that fails in the same way
+            self._failing.add(item_id)
+            cur_item = self._items.get(item_id)
+            if failed_before and cur_item == before:
+                return
+        else:
+            self._failing.discard(item_id)
         if evt_type == EventType.RESOURCE_UPDATE_RESPONSE:
             evt_type = EventType.RESOURCE_UPDATED
         if cur_item:
             await self.emit_to_subscribers(evt_type, item_id, cur_item)
+
+    def _should_load_again(self, evt_type: EventType, item_id: str) -> bool:
+        """Tell if this is a chance to load a device that failed when it was added."""
+        return item_id not in self._items and evt_type in (
+            EventType.RESOURCE_UPDATED,
+            EventType.RESOURCE_UPDATE_RESPONSE,
+        )
+
+    def _log_failure(self, item_id: str, evt_data: AferoEvent, err: Exception) -> None:
+        """Log a device that sent something unexpected, once until it is fine again."""
+        log = self._logger.debug if item_id in self._failing else self._logger.error
+        device = evt_data.get("device")
+        log(
+            "Unable to %s %s [%s]: %r. It is tried again when there is new data. "
+            "Please open a bug report",
+            "update" if item_id in self._items else "load",
+            device.friendly_name if device else "device",
+            item_id,
+            err,
+            exc_info=err,
+        )
 
     async def _handle_event_type(
         self, evt_type: EventType, item_id: str, evt_data: AferoEvent
@@ -142,9 +183,11 @@ class BaseResourcesController[AferoResource]:
             )
             cur_item = await self.initialize_elem(evt_data["device"])
             self._items[item_id] = cur_item
+            self._reported[item_id] = reported_functions(evt_data["device"])
             self._bridge.add_device(evt_data["device"].id, self)
         elif evt_type == EventType.RESOURCE_DELETED:
             cur_item = self._items.pop(item_id, evt_data)
+            self._reported.pop(item_id, None)
             self._bridge.remove_device(evt_data["device_id"])
         elif evt_type in [
             EventType.RESOURCE_UPDATED,
@@ -155,14 +198,39 @@ class BaseResourcesController[AferoResource]:
                 cur_item = self.get_device(item_id)
             except DeviceNotFound:
                 return None
-            if not await self.update_elem(evt_data["device"]) and not evt_data.get(
-                "force_forward", False
-            ):
+            added = await self._add_late_functions(cur_item, evt_data["device"])
+            updated = await self.update_elem(evt_data["device"])
+            if not (added or updated or evt_data.get("force_forward", False)):
                 return None
         else:
             # Skip all other events
             return None
         return cur_item
+
+    async def _add_late_functions(
+        self, cur_item: AferoResource, device: AferoDevice
+    ) -> bool:
+        """Add what a device did not report yet when it was loaded.
+
+        An update only changes what the item has. A light that was loaded without its
+        brightness would fail on every update that has one.
+
+        :return: True if something was added
+        """
+        known = self._reported.get(device.id)
+        reported = reported_functions(device)
+        if known is None or reported <= known:
+            return False
+        try:
+            complete = await self.initialize_elem(device)
+        except Exception as err:  # noqa: BLE001
+            self._logger.debug("Unable to add to %s: %r", device.id, err)
+            return False
+        finally:
+            # It was replaced by the complete one, but subscribers hold on to this one
+            self._items[device.id] = cur_item
+        self._reported[device.id] = known | reported
+        return add_missing(cur_item, complete)
 
     async def emit_to_subscribers(
         self, evt_type: EventType, item_id: str, item: AferoResource
@@ -180,10 +248,23 @@ class BaseResourcesController[AferoResource]:
             if event_filter is not None and evt_type not in event_filter:
                 continue
             # dispatch the full resource object to the callback
+            try:
+                notification = callback(evt_type, item)
+            except Exception:
+                # The other subscribers still need to hear about it
+                self._logger.exception("A subscriber failed on %s", item_id)
+                continue
             if iscoroutinefunction(callback):
-                self._bridge.add_job(asyncio.create_task(callback(evt_type, item)))
-            else:
-                callback(evt_type, item)
+                self._bridge.add_job(
+                    asyncio.create_task(self._await_subscriber(notification, item_id))
+                )
+
+    async def _await_subscriber(self, notification: Awaitable, item_id: str) -> None:
+        """Wait for an async subscriber, and treat a failure like any other."""
+        try:
+            await notification
+        except Exception:
+            self._logger.exception("A subscriber failed on %s", item_id)
 
     def get_filtered_devices(self, initial_data: list[dict]) -> list[AferoDevice]:
         """Determine devices that align to the controller."""
@@ -346,14 +427,16 @@ class BaseResourcesController[AferoResource]:
         """
         if state.functionClass in self.ITEM_SENSORS:
             value, _ = await self.split_sensor_data(state)
-            if cur_item.sensors[state.functionClass].value != value:
-                cur_item.sensors[state.functionClass].value = value
+            sensor = cur_item.sensors.get(state.functionClass)
+            if sensor is not None and sensor.value != value:
+                sensor.value = value
                 return f"sensor-{state.functionClass}"
         elif state.functionClass in self.ITEM_BINARY_SENSORS:
             value, _ = await self.split_sensor_data(state)
             key = f"{state.functionClass}|{state.functionInstance}"
-            if cur_item.binary_sensors[key].current_value != value:
-                cur_item.binary_sensors[key].current_value = value
+            sensor = cur_item.binary_sensors.get(key)
+            if sensor is not None and sensor.current_value != value:
+                sensor.current_value = value
                 return f"binary-{key}"
         return None
 
@@ -568,6 +651,36 @@ class BaseResourcesController[AferoResource]:
             return self[device_id]
         except KeyError as err:
             raise DeviceNotFound(device_id) from err
+
+
+def reported_functions(device: AferoDevice) -> set[tuple[str, str | None]]:
+    """Return the functions that a device reports a value for."""
+    return {
+        (state.functionClass, state.functionInstance)
+        for state in device.states
+        if state.value is not None
+    }
+
+
+def add_missing(item: Any, complete: Any) -> bool:
+    """Add what only the complete item has. What the item has stays as it is.
+
+    :return: True if something was added
+    """
+    added = False
+    for field in fields(item):
+        current = getattr(item, field.name)
+        new = getattr(complete, field.name)
+        if current is None and new is not None:
+            setattr(item, field.name, new)
+            added = True
+        elif isinstance(current, dict) and new:
+            missing = {key: new[key] for key in new.keys() - current.keys()}
+            current.update(missing)
+            added = added or bool(missing)
+        elif is_dataclass(current) and new is not None:
+            added = add_missing(current, new) or added
+    return added
 
 
 def dataclass_to_afero(

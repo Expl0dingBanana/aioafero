@@ -1,5 +1,7 @@
 """Test SecuritySystemController"""
 
+import copy
+
 import pytest
 
 from aioafero.device import AferoCapability, AferoDevice, AferoState
@@ -872,6 +874,25 @@ def test_get_valid_elements_state():
     ]
 
 
+@pytest.mark.parametrize("flag", ["tampered", "triggered"])
+@pytest.mark.parametrize(
+    ("value", "expected"), [(0, "Off"), (1, "On"), (2, "On"), (None, "On")]
+)
+def test_unknown_alert_is_not_safe(flag, value, expected):
+    """Only a zero says that nothing is wrong."""
+    states = copy.deepcopy(alarm_panel.states)
+    for state in states:
+        if (state.functionClass, state.functionInstance) == (
+            "sensor-state",
+            "sensor-4",
+        ):
+            next(iter(state.value.values()))[flag] = value
+    (found,) = [
+        state for state in get_valid_states(states, 4) if state.functionClass == flag
+    ]
+    assert found.value == expected
+
+
 def test_get_valid_functions():
     assert get_valid_functions(alarm_panel.functions, 4) == [
         {
@@ -907,6 +928,10 @@ def test_security_system_callback():
     assert results.split_devices[0].model == "Security System - Motion Sensor"
     assert results.split_devices[1].model == "Security System - Door/Window Sensor"
     assert results.split_devices[2].model == "Security System - Unknown"
+    # Sharing the ID of the panel would send its pushes to a sensor
+    for sensor_id, sensor in zip((1, 2, 4), results.split_devices, strict=True):
+        assert sensor.id == f"{alarm_panel.id}-sensor-{sensor_id}"
+        assert sensor.device_id == sensor.id
 
 
 capability_device = AferoDevice(
@@ -923,7 +948,7 @@ capability_device = AferoDevice(
             functionInstance="sensor-1",
             type="object",
             schedulable=False,
-            _opts={"name": "Aaaaa"},
+            _opts={"name": "Not the name of the sensor"},
         ),
         AferoCapability(
             functionClass="sensor-state",
@@ -1001,6 +1026,19 @@ def test_get_sensor_name(device, sensor_id, expected):
                 )
             ],
             "Unknown",
+        ),
+        *(
+            (
+                [
+                    AferoState(
+                        functionClass="sensor-state",
+                        functionInstance="sensor-4",
+                        value=odd,
+                    )
+                ],
+                "Unknown",
+            )
+            for odd in ({}, "zz-unknown", {"security-sensor-state": {}})
         ),
     ],
 )

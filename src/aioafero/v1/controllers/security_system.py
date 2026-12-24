@@ -19,6 +19,8 @@ from .base import AferoBinarySensor, AferoSensor, BaseResourcesController, Numbe
 from .callback import CallbackResponse
 
 SENSOR_SPLIT_IDENTIFIER = "sensor"
+# State of a sensor that tells which of its functions has something unexpected
+UNREADABLE = "unreadable"
 GENERIC_MODES = {0: "Off", 1: "On"}
 TRIGGER_MODES = {
     0: "Off",
@@ -39,6 +41,16 @@ BYPASS_MODES = {
 UPDATE_TIME = 3  # Seconds after performing an action to refresh state
 
 
+def mode_name(modes: dict[int, str], value: int) -> str:
+    """Return the name of a mode. One without a name is shown by its number."""
+    return modes.get(value, f"Unknown ({value})")
+
+
+def alert_name(value: int) -> str:
+    """Return the name of an alert flag. An unknown value is not known to be safe."""
+    return GENERIC_MODES.get(value, "On")
+
+
 def get_sensor_ids(device) -> set[int]:
     """Determine available sensors from the states."""
     sensor_ids = set()
@@ -51,9 +63,34 @@ def get_sensor_ids(device) -> set[int]:
     return sensor_ids
 
 
+def read_sensor(state: AferoState) -> list[AferoState]:
+    """Split what the panel reports of a sensor into separate states."""
+    top_level_key, values = list(state.value.items())[0]
+    if state.functionClass == "sensor-state":
+        found = {
+            "battery-level": values["batteryLevel"],
+            "tampered": alert_name(values["tampered"]),
+            "triggered": alert_name(values["triggered"]),
+            "available": not bool(values["missing"]),
+        }
+    else:
+        found = {
+            "chirpMode": mode_name(GENERIC_MODES, values["chirpMode"]),
+            "triggerType": mode_name(TRIGGER_MODES, values["triggerType"]),
+            "bypassType": mode_name(BYPASS_MODES, values["bypassType"]),
+            "top-level-key": top_level_key,
+        }
+    return [AferoState(functionClass=name, value=found[name]) for name in found]
+
+
 def get_valid_states(afero_states: list, sensor_id: int) -> list:
-    """Find states associated with the specific sensor."""
+    """Find states associated with the specific sensor.
+
+    What cannot be read is returned as an ``UNREADABLE`` state. Only the sensor it
+    belongs to has to deal with it, the others on the panel are fine.
+    """
     valid_states: list = []
+    unreadable: list = []
     for state in afero_states:
         if (
             state.functionClass not in ["sensor-state", "sensor-config"]
@@ -64,66 +101,17 @@ def get_valid_states(afero_states: list, sensor_id: int) -> list:
         state_sensor_id = int(state_sensor_split[1])
         if state_sensor_id != sensor_id:
             continue
-        top_level_key = list(state.value.keys())[0]
-        if state.functionClass == "sensor-state":
-            valid_states.append(
+        try:
+            valid_states.extend(read_sensor(state))
+        except Exception as err:  # noqa: BLE001
+            unreadable.append(
                 AferoState(
-                    functionClass="battery-level",
-                    functionInstance=None,
-                    value=state.value[top_level_key]["batteryLevel"],
+                    functionClass=UNREADABLE,
+                    functionInstance=state.functionClass,
+                    value=repr(err),
                 )
             )
-            valid_states.append(
-                AferoState(
-                    functionClass="tampered",
-                    functionInstance=None,
-                    value=GENERIC_MODES[state.value[top_level_key]["tampered"]],
-                )
-            )
-            valid_states.append(
-                AferoState(
-                    functionClass="triggered",
-                    functionInstance=None,
-                    value=GENERIC_MODES[state.value[top_level_key]["triggered"]],
-                )
-            )
-            valid_states.append(
-                AferoState(
-                    functionClass="available",
-                    functionInstance=None,
-                    value=not bool(state.value[top_level_key]["missing"]),
-                )
-            )
-        else:
-            valid_states.append(
-                AferoState(
-                    functionClass="chirpMode",
-                    functionInstance=None,
-                    value=GENERIC_MODES[state.value[top_level_key]["chirpMode"]],
-                )
-            )
-            valid_states.append(
-                AferoState(
-                    functionClass="triggerType",
-                    functionInstance=None,
-                    value=TRIGGER_MODES[state.value[top_level_key]["triggerType"]],
-                )
-            )
-            valid_states.append(
-                AferoState(
-                    functionClass="bypassType",
-                    functionInstance=None,
-                    value=BYPASS_MODES[state.value[top_level_key]["bypassType"]],
-                )
-            )
-            valid_states.append(
-                AferoState(
-                    functionClass="top-level-key",
-                    functionInstance=None,
-                    value=top_level_key,
-                )
-            )
-    return valid_states
+    return valid_states + unreadable
 
 
 def get_model_type(states: list[AferoState], sensor_id: int) -> str:
@@ -135,10 +123,12 @@ def get_model_type(states: list[AferoState], sensor_id: int) -> str:
         state_sensor_id = int(state_sensor_split[1])
         if state_sensor_id != sensor_id:
             continue
-        top_level_key = list(state.value.keys())[0]
-        return KNOWN_SENSOR_MODELS.get(
-            int(state.value[top_level_key]["deviceType"]), "Unknown"
-        )
+        try:
+            top_level_key = list(state.value.keys())[0]
+            device_type = int(state.value[top_level_key]["deviceType"])
+        except Exception:  # noqa: BLE001
+            break
+        return KNOWN_SENSOR_MODELS.get(device_type, "Unknown")
     return "Unknown"
 
 

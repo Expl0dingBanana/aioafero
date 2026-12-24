@@ -60,7 +60,9 @@ On the **primary controller** (non-split class):
 
 * Register a callback in ``DEVICE_SPLIT_CALLBACKS`` that returns
   :class:`~aioafero.v1.controllers.callback.CallbackResponse` with
-  ``split_devices=[...]`` and ``remove_original=...``.
+  ``split_devices=[...]`` and ``remove_original=...``. If it raises, the parts of
+  that device are unavailable until it can be split again. The other devices are
+  not affected.
 
 On the **split model**:
 

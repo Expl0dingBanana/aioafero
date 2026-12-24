@@ -230,7 +230,7 @@ async def test_apply_status_change_partial_fields(conclave_bridge):
 @pytest.mark.asyncio
 async def test_apply_status_change_no_actionable_fields(conclave_bridge):
     bridge, _, generate = conclave_bridge
-    payload = {"id": "8ad8cc7b5c18ce2a", "status": {"linked": True}}
+    payload = {"id": "e48cbfb3-a185-44d0-bdc9-ebae51f4cf75", "status": {"linked": True}}
     assert await events.apply_status_change(bridge, payload) is False
     generate.assert_not_called()
 

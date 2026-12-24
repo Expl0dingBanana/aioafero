@@ -6,7 +6,7 @@
     "device_class": "portable-air-conditioner",
     "default_name": "Smart Mobile Air Conditioner",
     "default_image": "portable_air_conditioner_icon",
-    "friendly_name": "Steve AC",
+    "friendly_name": "Office AC",
     "capabilities": [
       {
         "functionClass": "available",

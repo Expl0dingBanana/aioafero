@@ -521,3 +521,25 @@ async def test_process_resource_lifecycle_delete_skips_unrelated_parent(
     )
     assert a21_light.id in mocked_controller
     assert a21_light.device_id in mocked_controller._known_parents
+
+
+async def test_states_missing_at_discovery(mocked_controller):
+    """What shows up later is added to the device."""
+    bridge = mocked_controller._bridge
+    raw = utils.create_hs_raw_from_dump("light-a21.json")
+    complete = raw[0]["state"]["values"]
+    raw[0]["state"]["values"] = [
+        state
+        for state in complete
+        if state["functionClass"] not in ("wifi-rssi", "wifi-mac-address")
+    ]
+    await bridge.events.generate_events_from_data(raw)
+    await bridge.async_block_until_done()
+    (device,) = mocked_controller
+    assert "wifi-rssi" not in device.sensors
+    assert device.device_information.wifi_mac is None
+    raw[0]["state"]["values"] = complete
+    await bridge.events.generate_events_from_data(raw)
+    await bridge.async_block_until_done()
+    assert device.sensors["wifi-rssi"].value == -50
+    assert device.device_information.wifi_mac == "b31d2f3f-86f6-4e7e-b91b-4fbc161d410d"

@@ -2,6 +2,51 @@
 Changelog
 =========
 
+Version 9.6.1
+=============
+
+ * Fix thermostat alerts (``filter-replacement``, ``max-temp-exceeded`` and
+   ``min-temp-exceeded``) keeping the value they had when the device was
+   discovered. Polls and Conclave pushes now update them.
+ * Something that a device does not report when it is discovered, such as its
+   brightness or a sensor, is added to the model once it is reported. Before,
+   updates of that device could stop there with an error until a restart.
+ * Fix fans that report a speed of zero (``fan-speed-6-000``). The update raised
+   ``ValueError``, and such a fan was missing if it did so when discovered.
+ * Fix every device disappearing when a security sensor has a ``bypassType`` the
+   library does not know, such as ``3`` on a motion sensor
+   (`Hubspace-Homeassistant#207 <https://github.com/jdeath/Hubspace-Homeassistant/issues/207>`__).
+   The select shows ``Unknown (3)`` and has it as an option until it changes.
+   Changing another setting of the sensor keeps the value.
+ * Setting a security sensor to a value it does not have logs a warning that lists
+   the available values, instead of raising ``KeyError``. Nothing is sent either
+   while the panel does not report the settings of that sensor.
+ * An unknown ``tampered`` or ``triggered`` value of a security sensor counts as an
+   alert.
+ * Thermostat and portable AC target temperatures are rounded to one decimal on
+   updates too, not only when the device is found (``26.7`` became
+   ``26.66665649414062``).
+ * Fix setting the target temperature of a portable AC in ``heat`` mode. It changed
+   the cooling setpoint, and ``target_temperature_heating`` was ignored.
+ * A device that cannot be split into its parts no longer stops the discovery of
+   the others, or the polling of states until a restart. The error is logged once,
+   and the parts are unavailable until the device can be split again.
+ * One security sensor with unexpected data no longer affects the others on the
+   panel. If its state cannot be read it is unavailable until it can be. If only its
+   settings cannot be read, its alerts still work.
+ * A device that cannot be loaded because of an unexpected value is tried again
+   when there is new data, at the latest at the next discovery. It stayed missing
+   until a restart.
+ * An update that fails halfway announces what did change. Subscribers kept the old
+   values until those changed again.
+ * Loading and updating log one error that names the device, instead of
+   ``Task exception was never retrieved``.
+ * A callback that raises no longer keeps an update from the other subscribers of
+   that device. The error is logged, for async callbacks too.
+ * ``anonymize_devices`` blanks Bluetooth keys (``abc-receiver-keys`` and
+   ``abc-transmitter-key``), PINs and the device ids inside states. Remove these
+   from dumps made with an earlier version before you share them.
+
 Version 9.6.0
 =============
 

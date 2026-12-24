@@ -3,6 +3,7 @@
 import asyncio
 from collections.abc import Callable
 import contextlib
+from dataclasses import replace
 import datetime as dt
 from enum import Enum
 from inspect import iscoroutinefunction
@@ -13,7 +14,7 @@ from typing import TYPE_CHECKING, Any, NotRequired, TypedDict
 from aiohttp.client_exceptions import ClientError
 from aiohttp.web_exceptions import HTTPForbidden, HTTPTooManyRequests
 
-from aioafero.device import AferoDevice, get_afero_device
+from aioafero.device import AferoDevice, AferoState, get_afero_device
 from aioafero.errors import InvalidAuth
 from aioafero.types import EventType
 from aioafero.v1.models import ResourceTypes
@@ -96,6 +97,8 @@ class EventStream:
         self._polling_interval: int = polling_interval
         self._discovery_interval: int = discovery_interval
         self._multiple_device_finder: dict[str, callable] = {}
+        # Splits that failed the last time, by name and device id
+        self._split_failures: set[tuple[str, str]] = set()
         self._version_poll_time: dt.datetime | None = None
         self._version_poll_enabled: bool = poll_version
         self._first_poll_completed: bool = False
@@ -375,7 +378,27 @@ class EventStream:
         """Split Afero devices into multiple devices where required."""
         for name, multi_dev_callable in self._multiple_device_finder.items():
             for dev in devices[:]:
-                split_devs: CallbackResponse = multi_dev_callable(dev)
+                try:
+                    split_devs: CallbackResponse = multi_dev_callable(dev)
+                except Exception as err:  # noqa: BLE001
+                    # Not every poll has to log a traceback
+                    log = (
+                        self._logger.debug
+                        if (name, dev.id) in self._split_failures
+                        else self._logger.exception
+                    )
+                    self._split_failures.add((name, dev.id))
+                    log(
+                        "Unable to split %s [%s] with %s: %r. Please open a bug report",
+                        dev.friendly_name,
+                        dev.id,
+                        name,
+                        err,
+                    )
+                    # Without its parts in the list, they would be deleted
+                    split_devs = CallbackResponse(self._known_parts(dev.id))
+                else:
+                    self._split_failures.discard((name, dev.id))
                 if split_devs.remove_original:
                     with contextlib.suppress(KeyError):
                         devices.remove(dev)
@@ -393,6 +416,22 @@ class EventStream:
         self._logger.debug("Total number of devices (post split): %s", len(devices))
         return devices
 
+    def _known_parts(self, device_id: str) -> list[AferoDevice]:
+        """Return the parts a device had when it was split before, as unavailable.
+
+        Their states are not known. With the last ones, a change made since then would
+        be undone.
+        """
+        return [
+            replace(
+                self._bridge.get_afero_device(part_id),
+                states=[AferoState(functionClass="available", value=False)],
+            )
+            for part_id in sorted(self._bridge.tracked_devices)
+            if part_id != device_id
+            and self._bridge.resolve_metadevice_id(part_id) == device_id
+        ]
+
     async def generate_events_from_update(self, dev: AferoDevice) -> None:
         """Fan out a patched **parent** metadevice through splits and the queue.
 
@@ -409,11 +448,12 @@ class EventStream:
             len(devices),
         )
         seen: set[str] = set()
+        was_split = all(failed != dev.id for _, failed in self._split_failures)
         for device in devices:
             if device.id in seen:
                 continue
             seen.add(device.id)
-            if device.split_identifier:
+            if device.split_identifier and was_split:
                 refresh_split_clone_states(dev, device)
                 self._bridge.add_afero_dev(device, device.id)
             self._event_queue.put_nowait(

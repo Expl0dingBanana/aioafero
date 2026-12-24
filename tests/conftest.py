@@ -11,6 +11,7 @@ import securelogging
 from aioafero import AferoDevice
 from aioafero.v1 import AferoBridgeV1
 from aioafero.v1.auth import TokenData
+from tests.v1 import dump_tools
 from tests.v1.utils import create_hs_raw_from_device
 
 
@@ -46,6 +47,13 @@ _patch_aioresponses_for_aiohttp_314()
 def reset_logging_secrets():
     securelogging._called_from_test = True
     securelogging.reset_secrets()
+
+
+@pytest.fixture
+def no_waiting(mocker):
+    """Do not sleep while a bridge waits for its event queue, or for a panel."""
+    mocker.patch("asyncio.sleep", dump_tools.quick_sleep)
+    mocker.patch("aioafero.v1.controllers.security_system.UPDATE_TIME", 0)
 
 
 @pytest_asyncio.fixture(scope="function")

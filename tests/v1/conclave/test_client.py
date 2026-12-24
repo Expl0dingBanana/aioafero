@@ -34,7 +34,7 @@ async def test_connection_open_login_and_dispatch_loop(conclave_bridge):
                     "sessionId": 0,
                     "event": "attr_change",
                     "data": {
-                        "id": "8ad8cc7b5c18ce2a",
+                        "id": "e48cbfb3-a185-44d0-bdc9-ebae51f4cf75",
                         "attribute": {"id": 1, "data": "01", "value": "1"},
                     },
                 }
@@ -45,7 +45,7 @@ async def test_connection_open_login_and_dispatch_loop(conclave_bridge):
                 "private": {
                     "event": "status_change",
                     "data": {
-                        "id": "8ad8cc7b5c18ce2a",
+                        "id": "e48cbfb3-a185-44d0-bdc9-ebae51f4cf75",
                         "status": {"available": False, "visible": False},
                     },
                 }
@@ -94,7 +94,7 @@ async def test_connection_open_login_and_dispatch_loop(conclave_bridge):
 
     # status_change in our scripted stream targeted an unknown device for the
     # mocked bridge, so just confirm the attr_change actually patched state.
-    device = bridge.get_afero_device("8ad8cc7b5c18ce2a")
+    device = bridge.get_afero_device("e48cbfb3-a185-44d0-bdc9-ebae51f4cf75")
     fcs = {s.functionClass: s.value for s in device.states}
     assert fcs["power"] == "on"
     assert fcs.get("available") is False
