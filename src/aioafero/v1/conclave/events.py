@@ -15,7 +15,12 @@ from aioafero.util import normalize_afero_last_update_time_ms
 from aioafero.v1.controllers.event import AferoEvent
 
 from .protocol import PUBLIC_INVALIDATE_EVENT, PrivateEventHandler, PublicEventHandler
-from .semantics import build_attribute_index, coerce_rest_state_value, resolve_binding
+from .semantics import (
+    SemanticBinding,
+    build_attribute_index,
+    coerce_rest_state_value,
+    resolve_binding,
+)
 
 if TYPE_CHECKING:  # pragma: no cover
     from aioafero.v1 import AferoBridgeV1
@@ -52,6 +57,8 @@ def translate_attr_change(
             device.id,
         )
         return None
+    if binding.function_class == "color-sequence-v2":
+        value = _keep_unknown_fields(_cached_value(device, binding), value)
     if (
         temperature_unit == TemperatureUnit.FAHRENHEIT
         and binding.function_class == "temperature"
@@ -67,6 +74,42 @@ def translate_attr_change(
             attribute.get("updatedTimestamp")
         ),
     )
+
+
+def _cached_value(device: AferoDevice, binding: SemanticBinding) -> Any:
+    """Return the value that a device has for a function, or None."""
+    function = (binding.function_class, binding.function_instance)
+    return next(
+        (
+            state.value
+            for state in device.states
+            if (state.functionClass, state.functionInstance) == function
+        ),
+        None,
+    )
+
+
+def _keep_unknown_fields(cached: Any, pushed: Any) -> Any:
+    """Return a pushed value, with the fields that only the cached one has.
+
+    REST can have fields that are not in the raw attribute. Without them the next
+    write would remove them from the device.
+    """
+    if isinstance(cached, dict) and isinstance(pushed, dict):
+        return cached | {
+            key: _keep_unknown_fields(cached.get(key), value)
+            for key, value in pushed.items()
+        }
+    if (
+        isinstance(cached, list)
+        and isinstance(pushed, list)
+        and len(cached) == len(pushed)
+    ):
+        return [
+            _keep_unknown_fields(old, new)
+            for old, new in zip(cached, pushed, strict=True)
+        ]
+    return pushed
 
 
 def translate_status_change(status: Mapping[str, Any]) -> list[AferoState]:

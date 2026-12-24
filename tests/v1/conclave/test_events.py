@@ -1047,6 +1047,52 @@ async def test_color_sequence_v2_push_updates_cached_state(mocked_bridge):
 
 
 @pytest.mark.asyncio
+async def test_color_sequence_v2_push_keeps_unknown_fields(mocked_bridge):
+    """REST can know more than the raw attribute, and a write sends all of it."""
+    strip, light = await _seed_rgbic_strip(mocked_bridge)
+    cached = mocked_bridge.get_afero_device(strip.id)
+    (state,) = [
+        state
+        for state in cached.states
+        if (state.functionClass, state.functionInstance)
+        == ("color-sequence-v2", "custom-2")
+    ]
+    body = state.value["color-sequence-v2"]
+    body["foo"] = 1
+    body["frameBuffer"]["bar"] = 2
+    body["frameBuffer"]["framebuffer"][0]["baz"] = 3
+
+    payload = _attr_payload(strip, 352, _EDITED_352, _EDITED_352)
+    assert await events.apply_attr_change(mocked_bridge, payload) is True
+    await mocked_bridge.async_block_until_done()
+    slot = light.color_sequence_v2["custom-2"]
+    assert slot.motion_speed == 77
+    sent = slot.api_value["color-sequence-v2"]
+    assert sent["foo"] == 1
+    assert sent["frameBuffer"]["bar"] == 2
+    assert sent["frameBuffer"]["framebuffer"][0]["baz"] == 3
+    assert "baz" not in sent["frameBuffer"]["framebuffer"][1]
+
+
+@pytest.mark.parametrize(
+    ("cached", "expected"),
+    [
+        # Which segment a field belongs to is not known when there are more or less
+        ({"frames": [{"r": 1, "baz": 3}]}, {"frames": [{"r": 2}, {"r": 2}]}),
+        (None, {"frames": [{"r": 2}, {"r": 2}]}),
+        ("not an object", {"frames": [{"r": 2}, {"r": 2}]}),
+        (
+            {"foo": 1, "frames": [{"r": 1}, {"r": 1, "baz": 3}]},
+            {"foo": 1, "frames": [{"r": 2}, {"r": 2, "baz": 3}]},
+        ),
+    ],
+)
+def test_keep_unknown_fields(cached, expected):
+    pushed = {"frames": [{"r": 2}, {"r": 2}]}
+    assert events._keep_unknown_fields(cached, pushed) == expected
+
+
+@pytest.mark.asyncio
 async def test_color_sequence_v2_undecodable_push_keeps_cache(mocked_bridge):
     strip, light = await _seed_rgbic_strip(mocked_bridge)
     before = light.color_sequence_v2["custom-1"]

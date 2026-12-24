@@ -126,7 +126,8 @@ values are skipped so they cannot replace the last valid cached color.
 ``AL-TP-RGBICTW-1``) arrive as a hex string of the raw bytes and are decoded into
 the REST object by :mod:`aioafero.v1.conclave.color_sequence`; a payload it
 cannot decode (not hex, bad length, or a non-zero header byte 2, whose meaning
-is unknown) is skipped and the next REST poll reconciles the slot.
+is unknown) is skipped and the next REST poll reconciles the slot. Fields that only the
+REST object has are kept, so that a write does not remove them.
 ``status_change`` updates
 ``available``, ``visible``, and ``direct`` only — not ``linked``, ``connected``, or
 ``rssi``.
