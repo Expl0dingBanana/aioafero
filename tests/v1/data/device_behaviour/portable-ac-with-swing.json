@@ -1,0 +1,161 @@
+{
+  "devices": {
+    "c31e1854-87de-47a7-ac62-f1cefe3ecba4": {
+      "metadevice": "c31e1854-87de-47a7-ac62-f1cefe3ecba4",
+      "available": true,
+      "device_information": {
+        "device_class": "portable-air-conditioner",
+        "default_image": "portable_air_conditioner_icon",
+        "default_name": "Smart Mobile Air Conditioner",
+        "manufacturer": "Bodner / Blyss / GoodHome",
+        "model": "Mobile AC 12K BTU",
+        "name": "AirCon",
+        "parent_id": "ccb1e5c0-7715-4a3e-a36a-2010c8d9e223",
+        "wifi_mac": "e5e61ec8-301c-4818-968c-1d12d76bc2af",
+        "ble_mac": "7001bd1a-33ab-462e-8a3c-8e0b8947eafd",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -38,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {
+        "error|condenser-temp-sensor-failed": {
+          "current_value": "normal",
+          "is_on": false
+        },
+        "error|evaporator-temp-sensor-failed": {
+          "current_value": "normal",
+          "is_on": false
+        },
+        "error|room-temp-sensor-failed": {
+          "current_value": "normal",
+          "is_on": false
+        },
+        "error|water-tray-full-cool-dehumidify": {
+          "current_value": "normal",
+          "is_on": false
+        },
+        "error|water-tray-full-heat": {
+          "current_value": "normal",
+          "is_on": false
+        }
+      }
+    }
+  },
+  "portable_acs": {
+    "c31e1854-87de-47a7-ac62-f1cefe3ecba4": {
+      "metadevice": "c31e1854-87de-47a7-ac62-f1cefe3ecba4",
+      "current_temperature": {
+        "function_class": "temperature",
+        "function_instance": "current-temp",
+        "temperature": 21.0
+      },
+      "fan_running": null,
+      "fan_mode": null,
+      "hvac_action": null,
+      "hvac_mode": {
+        "function_class": "mode",
+        "function_instance": null,
+        "mode": "cool",
+        "previous_mode": "cool",
+        "supported_modes": ["cool", "dehumidify", "fan", "heat"],
+        "modes": ["cool", "dehumidify", "fan", "heat"]
+      },
+      "target_temperature_heating": {
+        "function_class": "temperature",
+        "function_instance": "heating-target",
+        "value": 31.0,
+        "min": 16.0,
+        "max": 31.0,
+        "step": 1.0
+      },
+      "target_temperature_cooling": {
+        "function_class": "temperature",
+        "function_instance": "cooling-target",
+        "value": 21.0,
+        "min": 16.0,
+        "max": 31.0,
+        "step": 1.0
+      },
+      "target_temperature_auto_heating": null,
+      "target_temperature_auto_cooling": null,
+      "available": true,
+      "device_information": {
+        "device_class": "portable-air-conditioner",
+        "default_image": "portable_air_conditioner_icon",
+        "default_name": "Smart Mobile Air Conditioner",
+        "manufacturer": "Bodner / Blyss / GoodHome",
+        "model": "Mobile AC 12K BTU",
+        "name": "AirCon",
+        "parent_id": "ccb1e5c0-7715-4a3e-a36a-2010c8d9e223",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "portable-air-conditioner",
+      "numbers": {},
+      "selects": {
+        "air-swing|None": {
+          "selected": "on",
+          "selects": ["off", "on"],
+          "name": "Swing"
+        },
+        "fan-speed|ac-fan-speed": {
+          "selected": "fan-speed-3-033",
+          "selects": ["fan-speed-3-033", "fan-speed-3-066", "fan-speed-3-100"],
+          "name": "Fan Speed"
+        },
+        "sleep|None": {
+          "selected": "off",
+          "selects": ["off", "on"],
+          "name": "Sleep Mode"
+        }
+      },
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  },
+  "switches": {
+    "c31e1854-87de-47a7-ac62-f1cefe3ecba4-portable-ac-power": {
+      "metadevice": "c31e1854-87de-47a7-ac62-f1cefe3ecba4",
+      "available": true,
+      "device_information": {
+        "device_class": "switch",
+        "default_image": "portable_air_conditioner_icon",
+        "default_name": "Smart Mobile Air Conditioner",
+        "manufacturer": "Bodner / Blyss / GoodHome",
+        "model": "Mobile AC 12K BTU",
+        "name": "AirCon - power",
+        "parent_id": "ccb1e5c0-7715-4a3e-a36a-2010c8d9e223",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": {
+        "parent_id": "c31e1854-87de-47a7-ac62-f1cefe3ecba4",
+        "identifier": "portable-ac",
+        "instance": "power"
+      },
+      "type": "switch",
+      "on": {
+        "None": {
+          "function_class": "power",
+          "function_instance": null,
+          "on": false
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  }
+}

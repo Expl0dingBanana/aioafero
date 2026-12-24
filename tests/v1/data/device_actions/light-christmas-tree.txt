@@ -1,0 +1,58 @@
+cloud a8a7815b-f60c-4f0a-8c9a-103724195c2f available=false
+  devices a8a7815b-f60c-4f0a-8c9a-103724195c2f available: true -> false
+  lights a8a7815b-f60c-4f0a-8c9a-103724195c2f available: true -> false
+cloud a8a7815b-f60c-4f0a-8c9a-103724195c2f abc-state="transmitter-and-receiver-initialized"
+  nothing
+cloud a8a7815b-f60c-4f0a-8c9a-103724195c2f abc-state="receiver-key-mismatch"
+  nothing
+cloud a8a7815b-f60c-4f0a-8c9a-103724195c2f abc-state="transmitter-initialized-receiver-key-mismatch"
+  nothing
+cloud a8a7815b-f60c-4f0a-8c9a-103724195c2f abc-state="receiver-initialized"
+  nothing
+cloud a8a7815b-f60c-4f0a-8c9a-103724195c2f abc-state="transmitter-initialized"
+  nothing
+cloud a8a7815b-f60c-4f0a-8c9a-103724195c2f color-sequence|preset="slow-fade-mcu"
+  lights a8a7815b-f60c-4f0a-8c9a-103724195c2f effect effect: "steady-warm-white-mcu" -> "slow-fade-mcu"
+cloud a8a7815b-f60c-4f0a-8c9a-103724195c2f color-sequence|preset="demo-mcu"
+  lights a8a7815b-f60c-4f0a-8c9a-103724195c2f effect effect: "steady-warm-white-mcu" -> "demo-mcu"
+cloud a8a7815b-f60c-4f0a-8c9a-103724195c2f color-sequence|preset="slow-fade-warm-white-mcu"
+  lights a8a7815b-f60c-4f0a-8c9a-103724195c2f effect effect: "steady-warm-white-mcu" -> "slow-fade-warm-white-mcu"
+cloud a8a7815b-f60c-4f0a-8c9a-103724195c2f color-sequence|preset="steady-multi-mcu"
+  lights a8a7815b-f60c-4f0a-8c9a-103724195c2f effect effect: "steady-warm-white-mcu" -> "steady-multi-mcu"
+cloud a8a7815b-f60c-4f0a-8c9a-103724195c2f color-sequence|preset="slow-fade-multi-mcu"
+  lights a8a7815b-f60c-4f0a-8c9a-103724195c2f effect effect: "steady-warm-white-mcu" -> "slow-fade-multi-mcu"
+cloud a8a7815b-f60c-4f0a-8c9a-103724195c2f color-sequence|preset="twinkle-warm-white-mcu"
+  lights a8a7815b-f60c-4f0a-8c9a-103724195c2f effect effect: "steady-warm-white-mcu" -> "twinkle-warm-white-mcu"
+cloud a8a7815b-f60c-4f0a-8c9a-103724195c2f color-sequence|preset="slow-color-variable-mcu"
+  lights a8a7815b-f60c-4f0a-8c9a-103724195c2f effect effect: "steady-warm-white-mcu" -> "slow-color-variable-mcu"
+cloud a8a7815b-f60c-4f0a-8c9a-103724195c2f color-sequence|preset="slow-flip-mcu"
+  lights a8a7815b-f60c-4f0a-8c9a-103724195c2f effect effect: "steady-warm-white-mcu" -> "slow-flip-mcu"
+cloud a8a7815b-f60c-4f0a-8c9a-103724195c2f brightness-presets="medium"
+  lights a8a7815b-f60c-4f0a-8c9a-103724195c2f dimming brightness: 100 -> 66
+cloud a8a7815b-f60c-4f0a-8c9a-103724195c2f brightness-presets="low"
+  lights a8a7815b-f60c-4f0a-8c9a-103724195c2f dimming brightness: 100 -> 33
+cloud a8a7815b-f60c-4f0a-8c9a-103724195c2f power-on-timer-mcu=1080
+  nothing
+cloud a8a7815b-f60c-4f0a-8c9a-103724195c2f power="off"
+  lights a8a7815b-f60c-4f0a-8c9a-103724195c2f on on: true -> false
+cloud a8a7815b-f60c-4f0a-8c9a-103724195c2f restore-values="not-restored"
+  nothing
+cloud a8a7815b-f60c-4f0a-8c9a-103724195c2f restore-values="restored"
+  nothing
+cloud a8a7815b-f60c-4f0a-8c9a-103724195c2f schedule-pause|active="on"
+  nothing
+cloud a8a7815b-f60c-4f0a-8c9a-103724195c2f power-off-timer-mcu=360
+  nothing
+cloud a8a7815b-f60c-4f0a-8c9a-103724195c2f power-off-timer=1440
+  nothing
+call lights a8a7815b-f60c-4f0a-8c9a-103724195c2f turn_on()
+  nothing
+call lights a8a7815b-f60c-4f0a-8c9a-103724195c2f turn_off()
+  sent put a8a7815b-f60c-4f0a-8c9a-103724195c2f/state power="off"
+  lights a8a7815b-f60c-4f0a-8c9a-103724195c2f on on: true -> false
+call lights a8a7815b-f60c-4f0a-8c9a-103724195c2f set_brightness(brightness=42)
+  sent put a8a7815b-f60c-4f0a-8c9a-103724195c2f/state brightness-presets="medium"
+  lights a8a7815b-f60c-4f0a-8c9a-103724195c2f dimming brightness: 100 -> 66
+call lights a8a7815b-f60c-4f0a-8c9a-103724195c2f set_effect(effect='demo-mcu')
+  sent put a8a7815b-f60c-4f0a-8c9a-103724195c2f/state color-sequence|preset="demo-mcu"
+  lights a8a7815b-f60c-4f0a-8c9a-103724195c2f effect effect: "steady-warm-white-mcu" -> "demo-mcu"

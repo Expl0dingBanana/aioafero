@@ -1,0 +1,125 @@
+{
+  "devices": {
+    "b8e4fe3c-1342-4476-af6b-91d897ff94af": {
+      "metadevice": "b8e4fe3c-1342-4476-af6b-91d897ff94af",
+      "available": true,
+      "device_information": {
+        "device_class": "humidifier",
+        "default_image": "voke-6-gallon-humidifier-icon",
+        "default_name": "Smart Humidifier",
+        "manufacturer": "Vissani",
+        "model": "VK-8529",
+        "name": "Humid",
+        "parent_id": "c3a35e0c-366a-467a-a8b1-e457b5a1196e",
+        "wifi_mac": "10b3a1b1-0de0-433b-91ac-47775470a12d",
+        "ble_mac": "83d975fe-e2dd-4594-90b3-6f1731e2a1b9",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -37,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {
+        "error|humidifier-filter-replacement-needed": {
+          "current_value": "normal",
+          "is_on": false
+        },
+        "error|low-water-alert": {
+          "current_value": "normal",
+          "is_on": false
+        },
+        "error|tank-cleaning-needed": {
+          "current_value": "normal",
+          "is_on": false
+        },
+        "error|water-tank-lifted": {
+          "current_value": "normal",
+          "is_on": false
+        }
+      }
+    }
+  },
+  "humidifiers": {
+    "b8e4fe3c-1342-4476-af6b-91d897ff94af": {
+      "metadevice": "b8e4fe3c-1342-4476-af6b-91d897ff94af",
+      "available": true,
+      "device_information": {
+        "device_class": "humidifier",
+        "default_image": "voke-6-gallon-humidifier-icon",
+        "default_name": "Smart Humidifier",
+        "manufacturer": "Vissani",
+        "model": "VK-8529",
+        "name": "Humid",
+        "parent_id": "c3a35e0c-366a-467a-a8b1-e457b5a1196e",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "humidifier",
+      "on": {
+        "function_class": "power",
+        "function_instance": null,
+        "on": true
+      },
+      "mode": {
+        "function_class": "mode",
+        "function_instance": "humidifier-mode",
+        "mode": "manual",
+        "modes": ["auto", "manual", "plant-care", "sleep", "wellness"]
+      },
+      "current_humidity": 58,
+      "target_humidity": {
+        "function_class": "humidity",
+        "function_instance": "auto-target",
+        "value": 60,
+        "min": 30,
+        "max": 80,
+        "step": 5,
+        "name": "Target Humidity",
+        "unit": "%"
+      },
+      "numbers": {},
+      "selects": {
+        "atomization-level|humidifier": {
+          "selected": "level-2",
+          "selects": ["level-1", "level-2", "level-3"],
+          "name": "Mist Level"
+        },
+        "dark-mode|None": {
+          "selected": "off",
+          "selects": ["off", "on"],
+          "name": "Dark Mode"
+        },
+        "humidity|plant-care-target": {
+          "selected": "adaptables",
+          "selects": [
+            "adaptables",
+            "cacti-succulents",
+            "sub-tropical",
+            "tropical"
+          ],
+          "name": "Plant Care Target"
+        },
+        "humidity|wellness-target": {
+          "selected": "wellness-sleep",
+          "selects": [
+            "cold-flu",
+            "congestion-cough",
+            "skin-hydration",
+            "wellness-sleep"
+          ],
+          "name": "Wellness Target"
+        }
+      },
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  }
+}

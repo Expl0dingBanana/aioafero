@@ -1,0 +1,109 @@
+{
+  "dehumidifiers": {
+    "5240e1d0-958e-4861-a9cd-d273943a0d64": {
+      "metadevice": "5240e1d0-958e-4861-a9cd-d273943a0d64",
+      "available": true,
+      "device_information": {
+        "device_class": "dehumidifier",
+        "default_image": "midea-dehumidifier-with-pump-icon",
+        "default_name": "Smart Dehumidifier",
+        "manufacturer": "TBD",
+        "model": "VAD50PS1AWTS",
+        "name": "Server Closet Dehumidifier",
+        "parent_id": "bf6ddaa4-0bd1-48fb-812f-e5408f222057",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "dehumidifier",
+      "on": {
+        "function_class": "power",
+        "function_instance": null,
+        "on": true
+      },
+      "mode": {
+        "function_class": "mode",
+        "function_instance": "dehumidifier-mode",
+        "mode": "set",
+        "modes": ["comfort", "continuous", "dryer", "set"]
+      },
+      "current_humidity": 48,
+      "target_humidity": {
+        "function_class": "humidity",
+        "function_instance": "target",
+        "value": 40,
+        "min": 35,
+        "max": 85,
+        "step": 5,
+        "name": "Target Humidity",
+        "unit": "%"
+      },
+      "numbers": {},
+      "selects": {
+        "fan-speed|dehumidifier-fan-speed": {
+          "selected": "fan-speed-2-100",
+          "selects": ["fan-speed-2-050", "fan-speed-2-100"],
+          "name": "Fan Speed"
+        },
+        "pump|None": {
+          "selected": "on",
+          "selects": ["off", "on"],
+          "name": "Pump"
+        }
+      },
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  },
+  "devices": {
+    "5240e1d0-958e-4861-a9cd-d273943a0d64": {
+      "metadevice": "5240e1d0-958e-4861-a9cd-d273943a0d64",
+      "available": true,
+      "device_information": {
+        "device_class": "dehumidifier",
+        "default_image": "midea-dehumidifier-with-pump-icon",
+        "default_name": "Smart Dehumidifier",
+        "manufacturer": "TBD",
+        "model": "VAD50PS1AWTS",
+        "name": "Server Closet Dehumidifier",
+        "parent_id": "bf6ddaa4-0bd1-48fb-812f-e5408f222057",
+        "wifi_mac": "0c9265ee-f46f-4feb-bd28-7832e44ca69c",
+        "ble_mac": "cde7ae16-5c05-4efe-b0fd-b6f6266d41d9",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -70,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {
+        "error|check-filter": {
+          "current_value": "normal",
+          "is_on": false
+        },
+        "error|eeprom": {
+          "current_value": "normal",
+          "is_on": false
+        },
+        "error|evaporator-temperature-sensor-failed": {
+          "current_value": "normal",
+          "is_on": false
+        },
+        "error|indoor-temperature-sensor-failed": {
+          "current_value": "normal",
+          "is_on": false
+        },
+        "error|water-tray-full": {
+          "current_value": "normal",
+          "is_on": false
+        }
+      }
+    }
+  }
+}

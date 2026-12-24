@@ -1,0 +1,146 @@
+{
+  "devices": {
+    "8d0414d6-a7f7-4bdb-99d5-d866318ff559": {
+      "metadevice": "8d0414d6-a7f7-4bdb-99d5-d866318ff559",
+      "available": true,
+      "device_information": {
+        "device_class": "portable-air-conditioner",
+        "default_image": "portable_air_conditioner_icon",
+        "default_name": "Smart Mobile Air Conditioner",
+        "manufacturer": "Home Comfort",
+        "model": "Smart Mobile Air Conditioner",
+        "name": "Garage AC",
+        "parent_id": "6c62e3d6-858f-4920-b04f-85367d325ec8",
+        "wifi_mac": "f28e4194-b69a-4470-a603-17a89e77c62a",
+        "ble_mac": "ec356af8-0389-423e-8825-4248e3ccf043",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -68,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {
+        "error|indoor-coil-temperature-sensor-failed": {
+          "current_value": "normal",
+          "is_on": false
+        },
+        "error|indoor-temperature-sensor-failed": {
+          "current_value": "normal",
+          "is_on": false
+        },
+        "error|water-tray-full": {
+          "current_value": "normal",
+          "is_on": false
+        }
+      }
+    }
+  },
+  "portable_acs": {
+    "8d0414d6-a7f7-4bdb-99d5-d866318ff559": {
+      "metadevice": "8d0414d6-a7f7-4bdb-99d5-d866318ff559",
+      "current_temperature": {
+        "function_class": "temperature",
+        "function_instance": "current-temp",
+        "temperature": 35
+      },
+      "fan_running": null,
+      "fan_mode": null,
+      "hvac_action": null,
+      "hvac_mode": {
+        "function_class": "mode",
+        "function_instance": null,
+        "mode": "auto-cool",
+        "previous_mode": "auto-cool",
+        "supported_modes": ["auto-cool", "cool", "dehumidify", "fan"],
+        "modes": ["auto-cool", "cool", "dehumidify", "fan"]
+      },
+      "target_temperature_heating": null,
+      "target_temperature_cooling": {
+        "function_class": "temperature",
+        "function_instance": "cooling-target",
+        "value": 22,
+        "min": 16,
+        "max": 30,
+        "step": 0.5
+      },
+      "target_temperature_auto_heating": null,
+      "target_temperature_auto_cooling": null,
+      "available": true,
+      "device_information": {
+        "device_class": "portable-air-conditioner",
+        "default_image": "portable_air_conditioner_icon",
+        "default_name": "Smart Mobile Air Conditioner",
+        "manufacturer": "Home Comfort",
+        "model": "Smart Mobile Air Conditioner",
+        "name": "Garage AC",
+        "parent_id": "6c62e3d6-858f-4920-b04f-85367d325ec8",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "portable-air-conditioner",
+      "numbers": {},
+      "selects": {
+        "eco-mode|None": {
+          "selected": "off",
+          "selects": ["off", "on"],
+          "name": "Eco Mode"
+        },
+        "fan-speed|ac-fan-speed": {
+          "selected": "fan-speed-auto",
+          "selects": ["fan-speed-2-050", "fan-speed-2-100", "fan-speed-auto"],
+          "name": "Fan Speed"
+        },
+        "sleep|None": {
+          "selected": "off",
+          "selects": ["off", "on"],
+          "name": "Sleep Mode"
+        }
+      },
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  },
+  "switches": {
+    "8d0414d6-a7f7-4bdb-99d5-d866318ff559-portable-ac-power": {
+      "metadevice": "8d0414d6-a7f7-4bdb-99d5-d866318ff559",
+      "available": true,
+      "device_information": {
+        "device_class": "switch",
+        "default_image": "portable_air_conditioner_icon",
+        "default_name": "Smart Mobile Air Conditioner",
+        "manufacturer": "Home Comfort",
+        "model": "Smart Mobile Air Conditioner",
+        "name": "Garage AC - power",
+        "parent_id": "6c62e3d6-858f-4920-b04f-85367d325ec8",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": {
+        "parent_id": "8d0414d6-a7f7-4bdb-99d5-d866318ff559",
+        "identifier": "portable-ac",
+        "instance": "power"
+      },
+      "type": "switch",
+      "on": {
+        "None": {
+          "function_class": "power",
+          "function_instance": null,
+          "on": false
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  }
+}

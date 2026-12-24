@@ -1,0 +1,32 @@
+cloud eacfca4b-4f4b-4ee2-aa64-e1052fa9cea7 available=false
+  devices eacfca4b-4f4b-4ee2-aa64-e1052fa9cea7 available: true -> false
+cloud eacfca4b-4f4b-4ee2-aa64-e1052fa9cea7 error|mcu-communication-failure="alerting"
+  devices eacfca4b-4f4b-4ee2-aa64-e1052fa9cea7 binary_sensors error|mcu-communication-failure current_value: "normal" -> "alerting"
+  devices eacfca4b-4f4b-4ee2-aa64-e1052fa9cea7 binary_sensors error|mcu-communication-failure is_on: false -> true
+cloud eacfca4b-4f4b-4ee2-aa64-e1052fa9cea7 mode="refrigerator"
+  nothing
+cloud eacfca4b-4f4b-4ee2-aa64-e1052fa9cea7 error|fridge-high-temperature-alert="normal"
+  devices eacfca4b-4f4b-4ee2-aa64-e1052fa9cea7 binary_sensors error|fridge-high-temperature-alert current_value: "alerting" -> "normal"
+  devices eacfca4b-4f4b-4ee2-aa64-e1052fa9cea7 binary_sensors error|fridge-high-temperature-alert is_on: true -> false
+cloud eacfca4b-4f4b-4ee2-aa64-e1052fa9cea7 super-cold-completed|freezer="on"
+  nothing
+cloud eacfca4b-4f4b-4ee2-aa64-e1052fa9cea7 temperature-units="celsius"
+  nothing
+cloud eacfca4b-4f4b-4ee2-aa64-e1052fa9cea7 temperature|fridge-target=1
+  nothing
+cloud eacfca4b-4f4b-4ee2-aa64-e1052fa9cea7 temperature|fridge-target=10
+  nothing
+cloud eacfca4b-4f4b-4ee2-aa64-e1052fa9cea7 super-cold|super-cold="on"
+  nothing
+cloud eacfca4b-4f4b-4ee2-aa64-e1052fa9cea7 error|freezer-high-temperature-alert="alerting"
+  devices eacfca4b-4f4b-4ee2-aa64-e1052fa9cea7 binary_sensors error|freezer-high-temperature-alert current_value: "normal" -> "alerting"
+  devices eacfca4b-4f4b-4ee2-aa64-e1052fa9cea7 binary_sensors error|freezer-high-temperature-alert is_on: false -> true
+cloud eacfca4b-4f4b-4ee2-aa64-e1052fa9cea7 error|temperature-sensor-failure="alerting"
+  devices eacfca4b-4f4b-4ee2-aa64-e1052fa9cea7 binary_sensors error|temperature-sensor-failure current_value: "normal" -> "alerting"
+  devices eacfca4b-4f4b-4ee2-aa64-e1052fa9cea7 binary_sensors error|temperature-sensor-failure is_on: false -> true
+cloud eacfca4b-4f4b-4ee2-aa64-e1052fa9cea7 temperature|freezer-target=-24
+  nothing
+cloud eacfca4b-4f4b-4ee2-aa64-e1052fa9cea7 temperature|freezer-target=-12
+  nothing
+cloud eacfca4b-4f4b-4ee2-aa64-e1052fa9cea7 super-cold-completed|refrigerator="on"
+  nothing

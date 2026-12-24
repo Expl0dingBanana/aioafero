@@ -68,6 +68,28 @@ Requires ``uv sync --extra test`` so ``tox`` is on your PATH. Build fails on Sph
 warnings (``-W``). See :doc:`contributing` for doc layout, when to edit user-guide pages,
 and a direct ``sphinx-build`` workflow for local preview.
 
+Device behaviour
+----------------
+
+``tests/v1/test_device_behaviour.py`` runs every dump in ``tests/v1/device_dumps/``
+through the real bridge and checks what callers see: the resources after
+discovery, each number, select, sensor and binary sensor after a poll and after a
+Conclave push, and the HTTP request sent by each number and select write.
+
+The expected results are committed in ``tests/v1/data/device_behaviour/``, one file
+per dump. ``tests/v1/test_device_actions.py`` covers what the devices are for. It reports every
+other state of every function in a dump, once in a poll and once as a push, takes each device offline, and calls
+the methods of each controller (power, brightness, color, lock, mode, ...).
+``tests/v1/data/device_actions/`` lists what each step sends and changes.
+
+After adding a dump, or changing behaviour on purpose, regenerate them and
+review the diff. Every changed line is a change callers can see:
+
+.. code-block:: bash
+
+   uv run python -m tests.v1.device_behaviour --write
+   uv run python -m tests.v1.device_actions --write
+
 Tox environments
 ----------------
 

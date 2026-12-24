@@ -1,0 +1,133 @@
+{
+  "devices": {
+    "feb5d9db-0562-478b-aaa0-00c889f0a758": {
+      "metadevice": "feb5d9db-0562-478b-aaa0-00c889f0a758",
+      "available": true,
+      "device_information": {
+        "device_class": "light",
+        "default_image": "smart-dimmer-icon",
+        "default_name": "Dimmer",
+        "manufacturer": null,
+        "model": "HPDA311CWB",
+        "name": "friendly-device-0",
+        "parent_id": "e5289c00-f943-4fba-9b52-1ba17f5064b2",
+        "wifi_mac": "00ea0783-77c3-48c7-936d-558fc6fa07bc",
+        "ble_mac": "16a00712-1f5b-4c5b-9695-f28e177bb1b1",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -49,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    }
+  },
+  "lights": {
+    "e2739f39-8698-4eb2-9bc9-049030df3d08": {
+      "metadevice": "e2739f39-8698-4eb2-9bc9-049030df3d08",
+      "available": true,
+      "device_information": {
+        "device_class": "light",
+        "default_image": "smart-dimmer-icon",
+        "default_name": "Dimmer",
+        "manufacturer": null,
+        "model": "HPDA311CWB",
+        "name": "friendly-device-1",
+        "parent_id": "e5289c00-f943-4fba-9b52-1ba17f5064b2",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "light",
+      "on": {
+        "function_class": "power",
+        "function_instance": null,
+        "on": false
+      },
+      "color": null,
+      "color_mode": null,
+      "color_modes": [],
+      "color_mode_hints": null,
+      "color_temperature": null,
+      "dimming": {
+        "function_class": "brightness",
+        "function_instance": null,
+        "brightness": 100,
+        "supported": [
+          1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+          21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
+          38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
+          55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71,
+          72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88,
+          89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100
+        ]
+      },
+      "effect": null,
+      "supports_white": false,
+      "channels": {},
+      "color_sequence_v2": {},
+      "color_individual": null,
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    },
+    "feb5d9db-0562-478b-aaa0-00c889f0a758": {
+      "metadevice": "feb5d9db-0562-478b-aaa0-00c889f0a758",
+      "available": true,
+      "device_information": {
+        "device_class": "light",
+        "default_image": "smart-dimmer-icon",
+        "default_name": "Dimmer",
+        "manufacturer": null,
+        "model": "HPDA311CWB",
+        "name": "friendly-device-0",
+        "parent_id": "e5289c00-f943-4fba-9b52-1ba17f5064b2",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "light",
+      "on": {
+        "function_class": "power",
+        "function_instance": null,
+        "on": false
+      },
+      "color": null,
+      "color_mode": null,
+      "color_modes": [],
+      "color_mode_hints": null,
+      "color_temperature": null,
+      "dimming": {
+        "function_class": "brightness",
+        "function_instance": null,
+        "brightness": 100,
+        "supported": [
+          1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+          21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
+          38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
+          55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71,
+          72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88,
+          89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100
+        ]
+      },
+      "effect": null,
+      "supports_white": false,
+      "channels": {},
+      "color_sequence_v2": {},
+      "color_individual": null,
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  }
+}

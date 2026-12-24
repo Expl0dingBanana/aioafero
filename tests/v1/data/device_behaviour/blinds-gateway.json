@@ -1,0 +1,64 @@
+{
+  "blinds_gateways": {
+    "2f513922-1b10-401a-8b6e-9a010de5766d": {
+      "metadevice": "2f513922-1b10-401a-8b6e-9a010de5766d",
+      "available": true,
+      "device_information": {
+        "device_class": "blinds-gateway",
+        "default_image": "blinds-gateway-icon",
+        "default_name": "Smart Blinds Gateway",
+        "manufacturer": "Home Decorators Collection",
+        "model": "UMR3472RNLLF",
+        "name": "Smart Blinds Gateway ",
+        "parent_id": "0376e94f-8a60-4e1b-a582-3e17a47fa98c",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "blinds-gateway",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-setup-state": {
+          "value": "connected",
+          "unit": null
+        },
+        "wifi-steady-state": {
+          "value": "connected",
+          "unit": null
+        }
+      },
+      "binary_sensors": {}
+    }
+  },
+  "devices": {
+    "2f513922-1b10-401a-8b6e-9a010de5766d": {
+      "metadevice": "2f513922-1b10-401a-8b6e-9a010de5766d",
+      "available": true,
+      "device_information": {
+        "device_class": "blinds-gateway",
+        "default_image": "blinds-gateway-icon",
+        "default_name": "Smart Blinds Gateway",
+        "manufacturer": "Home Decorators Collection",
+        "model": "UMR3472RNLLF",
+        "name": "Smart Blinds Gateway ",
+        "parent_id": "0376e94f-8a60-4e1b-a582-3e17a47fa98c",
+        "wifi_mac": "91e2eae2-4811-4d23-9a47-def072072c05",
+        "ble_mac": "5c923714-634c-41d1-bb5a-44b821864d95",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -39,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    }
+  }
+}

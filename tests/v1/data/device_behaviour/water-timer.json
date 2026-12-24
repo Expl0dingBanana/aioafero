@@ -1,0 +1,111 @@
+{
+  "devices": {
+    "60eb18c9-8510-4bcd-be3f-493dfb351268": {
+      "metadevice": "60eb18c9-8510-4bcd-be3f-493dfb351268",
+      "available": true,
+      "device_information": {
+        "device_class": "water-timer",
+        "default_image": "2-spigot-watering-timer-icon",
+        "default_name": "Watering Timer",
+        "manufacturer": "Husky",
+        "model": "Watering Timer",
+        "name": "friendly-device-0",
+        "parent_id": "86114564-7acd-4542-9be9-8fd798a22b06",
+        "wifi_mac": "d974c636-03db-444a-a547-312e3b63d8bd",
+        "ble_mac": "81ac21a1-10c1-4b28-9549-60affd42e9a2",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "battery-level": {
+          "value": 100,
+          "unit": "%"
+        }
+      },
+      "binary_sensors": {}
+    }
+  },
+  "valves": {
+    "60eb18c9-8510-4bcd-be3f-493dfb351268": {
+      "metadevice": "60eb18c9-8510-4bcd-be3f-493dfb351268",
+      "available": true,
+      "device_information": {
+        "device_class": "water-timer",
+        "default_image": "2-spigot-watering-timer-icon",
+        "default_name": "Watering Timer",
+        "manufacturer": "Husky",
+        "model": "Watering Timer",
+        "name": "friendly-device-0",
+        "parent_id": "86114564-7acd-4542-9be9-8fd798a22b06",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "water-timer",
+      "open": {
+        "None": {
+          "function_class": "power",
+          "function_instance": null,
+          "open": false
+        },
+        "spigot-1": {
+          "function_class": "toggle",
+          "function_instance": "spigot-1",
+          "open": false
+        },
+        "spigot-2": {
+          "function_class": "toggle",
+          "function_instance": "spigot-2",
+          "open": true
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    },
+    "c2943f90-d2e6-48c7-a636-a86bd317ec36": {
+      "metadevice": "c2943f90-d2e6-48c7-a636-a86bd317ec36",
+      "available": true,
+      "device_information": {
+        "device_class": "water-timer",
+        "default_image": "2-spigot-watering-timer-icon",
+        "default_name": "Watering Timer",
+        "manufacturer": "Husky",
+        "model": "Watering Timer",
+        "name": "friendly-device-1",
+        "parent_id": "86114564-7acd-4542-9be9-8fd798a22b06",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "water-timer",
+      "open": {
+        "None": {
+          "function_class": "power",
+          "function_instance": null,
+          "open": false
+        },
+        "spigot-1": {
+          "function_class": "toggle",
+          "function_instance": "spigot-1",
+          "open": false
+        },
+        "spigot-2": {
+          "function_class": "toggle",
+          "function_instance": "spigot-2",
+          "open": true
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  }
+}

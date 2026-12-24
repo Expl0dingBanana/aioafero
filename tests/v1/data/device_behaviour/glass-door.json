@@ -1,0 +1,66 @@
+{
+  "devices": {
+    "89d12e53-2c38-46b3-af2a-ced1ccc04c39": {
+      "metadevice": "89d12e53-2c38-46b3-af2a-ced1ccc04c39",
+      "available": true,
+      "device_information": {
+        "device_class": "switch",
+        "default_image": "glass-door-icon",
+        "default_name": "Smart Door",
+        "manufacturer": "Feather River Doors",
+        "model": "Smart Door",
+        "name": "Front Door",
+        "parent_id": "61ff8f9c-0176-4a77-a73a-b74195d4ca5c",
+        "wifi_mac": "82008abe-0a22-4818-a8c1-046d9531a3c1",
+        "ble_mac": "6443f66c-b092-4894-89a1-24339244c588",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "battery-level": {
+          "value": 100,
+          "unit": "%"
+        },
+        "wifi-rssi": {
+          "value": -20,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    }
+  },
+  "switches": {
+    "89d12e53-2c38-46b3-af2a-ced1ccc04c39": {
+      "metadevice": "89d12e53-2c38-46b3-af2a-ced1ccc04c39",
+      "available": true,
+      "device_information": {
+        "device_class": "switch",
+        "default_image": "glass-door-icon",
+        "default_name": "Smart Door",
+        "manufacturer": "Feather River Doors",
+        "model": "Smart Door",
+        "name": "Front Door",
+        "parent_id": "61ff8f9c-0176-4a77-a73a-b74195d4ca5c",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "switch",
+      "on": {
+        "None": {
+          "function_class": "power",
+          "function_instance": null,
+          "on": false
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  }
+}

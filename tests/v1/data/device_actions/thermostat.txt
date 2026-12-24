@@ -1,0 +1,145 @@
+cloud cc770a99-25da-4888-8a09-2a569da5be08 available=false
+  devices cc770a99-25da-4888-8a09-2a569da5be08 available: true -> false
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 available: true -> false
+cloud cc770a99-25da-4888-8a09-2a569da5be08 temperature|safety-mode-min-temp=13
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 safety_min_temp value: 4 -> 13
+cloud cc770a99-25da-4888-8a09-2a569da5be08 temperature-units="fahrenheit"
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 temperature|safety-mode-max-temp=29.5
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 safety_max_temp value: 36 -> 29.5
+cloud cc770a99-25da-4888-8a09-2a569da5be08 temperature|safety-mode-max-temp=37
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 safety_max_temp value: 36 -> 37
+cloud cc770a99-25da-4888-8a09-2a569da5be08 mode="off"
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 hvac_mode mode: "heat" -> "off"
+cloud cc770a99-25da-4888-8a09-2a569da5be08 mode="auto"
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 hvac_mode mode: "heat" -> "auto"
+cloud cc770a99-25da-4888-8a09-2a569da5be08 mode="fan"
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 hvac_mode mode: "heat" -> "fan"
+cloud cc770a99-25da-4888-8a09-2a569da5be08 mode="cool"
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 hvac_mode mode: "heat" -> "cool"
+cloud cc770a99-25da-4888-8a09-2a569da5be08 fan-mode="on"
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 fan_mode mode: "auto" -> "on"
+cloud cc770a99-25da-4888-8a09-2a569da5be08 fan-mode="intermittent"
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 fan_mode mode: "auto" -> "intermittent"
+cloud cc770a99-25da-4888-8a09-2a569da5be08 temperature|auto-heating-target=4
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 target_temperature_auto_heating value: 18.5 -> 4
+cloud cc770a99-25da-4888-8a09-2a569da5be08 temperature|auto-heating-target=32
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 target_temperature_auto_heating value: 18.5 -> 32
+cloud cc770a99-25da-4888-8a09-2a569da5be08 temperature|auto-cooling-target=10
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 target_temperature_auto_cooling value: 26.5 -> 10
+cloud cc770a99-25da-4888-8a09-2a569da5be08 temperature|auto-cooling-target=37
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 target_temperature_auto_cooling value: 26.5 -> 37
+cloud cc770a99-25da-4888-8a09-2a569da5be08 current-system-state="heating"
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 hvac_action: "off" -> "heating"
+cloud cc770a99-25da-4888-8a09-2a569da5be08 current-system-state="cooling"
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 hvac_action: "off" -> "cooling"
+cloud cc770a99-25da-4888-8a09-2a569da5be08 calendar-limit=1
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 calendar-limit=12
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 safety-cool-mode="on"
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 safety-heat-mode="off"
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 system-type="2-stage-heating-conventional-electric"
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 system-type="1-compressor-heat-pump-1-aux-on-heat-gas-aux"
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 system-type="2-compressors-or-2-speed-compressor-heat-pump-on-cool-no-aux"
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 system-type="1-compressor-heat-pump-1-aux-on-heat-boiler-aux"
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 system-type="2-stage-heating-conventional-boiler"
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 system-type="1-compressor-heat-pump-1-aux-on-cool-electric-aux"
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 system-type="2-compressors-or-2-speed-compressor-heat-pump-1-aux-on-cool-gas-aux"
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 system-type="1-compressor-heat-pump-1-aux-on-cool-gas-aux"
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 temperature|temperature-calibration=-3
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 temperature|temperature-calibration=3
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 move-to-preset="preset-3"
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 move-to-preset="preset-6"
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 move-to-preset="preset-5"
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 move-to-preset="preset-1"
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 move-to-preset="preset-2"
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 power-type="two-power-supply"
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 filter-replacement="replacement-needed"
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 binary_sensors filter-replacement|None current_value: "not-needed" -> "replacement-needed"
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 binary_sensors filter-replacement|None is_on: false -> true
+cloud cc770a99-25da-4888-8a09-2a569da5be08 temperature|heating-target=4
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 target_temperature_heating value: 18 -> 4
+cloud cc770a99-25da-4888-8a09-2a569da5be08 temperature|heating-target=32
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 target_temperature_heating value: 18 -> 32
+cloud cc770a99-25da-4888-8a09-2a569da5be08 display-brightness=0
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 display-brightness=10
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 min-temp-exceeded="alerting"
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 binary_sensors min-temp-exceeded|None current_value: "normal" -> "alerting"
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 binary_sensors min-temp-exceeded|None is_on: false -> true
+cloud cc770a99-25da-4888-8a09-2a569da5be08 temperature|current-temp=0
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 current_temperature temperature: 18.3 -> 0
+cloud cc770a99-25da-4888-8a09-2a569da5be08 temperature|current-temp=37
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 current_temperature temperature: 18.3 -> 37
+cloud cc770a99-25da-4888-8a09-2a569da5be08 fan-runtime-in-intermittent-mode=1
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 fan-runtime-in-intermittent-mode=60
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 temperature|cooling-target=10
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 target_temperature_cooling value: 26.5 -> 10
+cloud cc770a99-25da-4888-8a09-2a569da5be08 temperature|cooling-target=37
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 target_temperature_cooling value: 26.5 -> 37
+cloud cc770a99-25da-4888-8a09-2a569da5be08 run-mode="hold"
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 run-mode="vacation"
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 run-mode="permanent-hold"
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 current-fan-state="on"
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 fan_running: false -> true
+cloud cc770a99-25da-4888-8a09-2a569da5be08 timer=1440
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 last-event="vacation-mode-exited"
+  nothing
+cloud cc770a99-25da-4888-8a09-2a569da5be08 max-temp-exceeded="alerting"
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 binary_sensors max-temp-exceeded|None current_value: "normal" -> "alerting"
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 binary_sensors max-temp-exceeded|None is_on: false -> true
+call thermostats cc770a99-25da-4888-8a09-2a569da5be08 set_state(hvac_mode='fan')
+  sent put cc770a99-25da-4888-8a09-2a569da5be08/state mode="fan"
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 hvac_mode mode: "heat" -> "fan"
+call thermostats cc770a99-25da-4888-8a09-2a569da5be08 set_state(hvac_mode='heat')
+  nothing
+call thermostats cc770a99-25da-4888-8a09-2a569da5be08 set_state(hvac_mode='off')
+  sent put cc770a99-25da-4888-8a09-2a569da5be08/state mode="off"
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 hvac_mode mode: "heat" -> "off"
+call thermostats cc770a99-25da-4888-8a09-2a569da5be08 set_state(target_temperature=21)
+  sent put cc770a99-25da-4888-8a09-2a569da5be08/state temperature|heating-target=21
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 target_temperature_heating value: 18 -> 21
+call thermostats cc770a99-25da-4888-8a09-2a569da5be08 set_fan_mode(fan_mode='auto')
+  sent put cc770a99-25da-4888-8a09-2a569da5be08/state mode="fan"
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 hvac_mode mode: "heat" -> "fan"
+call thermostats cc770a99-25da-4888-8a09-2a569da5be08 set_fan_mode(fan_mode='intermittent')
+  sent put cc770a99-25da-4888-8a09-2a569da5be08/state fan-mode="intermittent"
+  sent put cc770a99-25da-4888-8a09-2a569da5be08/state mode="fan"
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 fan_mode mode: "auto" -> "intermittent"
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 hvac_mode mode: "heat" -> "fan"
+call thermostats cc770a99-25da-4888-8a09-2a569da5be08 set_fan_mode(fan_mode='on')
+  sent put cc770a99-25da-4888-8a09-2a569da5be08/state fan-mode="on"
+  sent put cc770a99-25da-4888-8a09-2a569da5be08/state mode="fan"
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 fan_mode mode: "auto" -> "on"
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 hvac_mode mode: "heat" -> "fan"
+call thermostats cc770a99-25da-4888-8a09-2a569da5be08 set_temperature_range(temp_low=18, temp_high=25)
+  sent put cc770a99-25da-4888-8a09-2a569da5be08/state temperature|auto-heating-target=18
+  sent put cc770a99-25da-4888-8a09-2a569da5be08/state temperature|auto-cooling-target=25
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 target_temperature_auto_cooling value: 26.5 -> 25
+  thermostats cc770a99-25da-4888-8a09-2a569da5be08 target_temperature_auto_heating value: 18.5 -> 18

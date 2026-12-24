@@ -1,0 +1,62 @@
+cloud 5413fdac-abf6-466e-bebe-3f5d322f2ead available=true
+  devices 5413fdac-abf6-466e-bebe-3f5d322f2ead available: false -> true
+  lights 5413fdac-abf6-466e-bebe-3f5d322f2ead available: false -> true
+cloud 5413fdac-abf6-466e-bebe-3f5d322f2ead color-mode="sequence"
+  lights 5413fdac-abf6-466e-bebe-3f5d322f2ead color_mode mode: "white" -> "sequence"
+cloud 5413fdac-abf6-466e-bebe-3f5d322f2ead color-mode="color"
+  lights 5413fdac-abf6-466e-bebe-3f5d322f2ead color_mode mode: "white" -> "color"
+cloud 5413fdac-abf6-466e-bebe-3f5d322f2ead speed|color-sequence=-10
+  lights 5413fdac-abf6-466e-bebe-3f5d322f2ead numbers speed|color-sequence value: 0 -> -10
+cloud 5413fdac-abf6-466e-bebe-3f5d322f2ead speed|color-sequence=10
+  lights 5413fdac-abf6-466e-bebe-3f5d322f2ead numbers speed|color-sequence value: 0 -> 10
+cloud 5413fdac-abf6-466e-bebe-3f5d322f2ead brightness=1
+  lights 5413fdac-abf6-466e-bebe-3f5d322f2ead dimming brightness: 100 -> 1
+cloud 5413fdac-abf6-466e-bebe-3f5d322f2ead restore-values="not-restored"
+  nothing
+cloud 5413fdac-abf6-466e-bebe-3f5d322f2ead restore-values="restored"
+  nothing
+cloud 5413fdac-abf6-466e-bebe-3f5d322f2ead power="off"
+  lights 5413fdac-abf6-466e-bebe-3f5d322f2ead on on: true -> false
+cloud 5413fdac-abf6-466e-bebe-3f5d322f2ead color-rgb={"color-rgb": {"b": 30, "g": 20, "r": 10}}
+  lights 5413fdac-abf6-466e-bebe-3f5d322f2ead color blue: 255 -> 30
+  lights 5413fdac-abf6-466e-bebe-3f5d322f2ead color green: 0 -> 20
+  lights 5413fdac-abf6-466e-bebe-3f5d322f2ead color red: 255 -> 10
+cloud 5413fdac-abf6-466e-bebe-3f5d322f2ead color-sequence|preset="jump-3"
+  lights 5413fdac-abf6-466e-bebe-3f5d322f2ead effect effect: "fade-3" -> "jump-3"
+cloud 5413fdac-abf6-466e-bebe-3f5d322f2ead color-sequence|preset="jump-7"
+  lights 5413fdac-abf6-466e-bebe-3f5d322f2ead effect effect: "fade-3" -> "jump-7"
+cloud 5413fdac-abf6-466e-bebe-3f5d322f2ead color-sequence|preset="custom"
+  nothing
+cloud 5413fdac-abf6-466e-bebe-3f5d322f2ead color-sequence|preset="fade-7"
+  lights 5413fdac-abf6-466e-bebe-3f5d322f2ead effect effect: "fade-3" -> "fade-7"
+cloud 5413fdac-abf6-466e-bebe-3f5d322f2ead color-sequence|preset="flash"
+  lights 5413fdac-abf6-466e-bebe-3f5d322f2ead effect effect: "fade-3" -> "flash"
+call lights 5413fdac-abf6-466e-bebe-3f5d322f2ead turn_on()
+  nothing
+call lights 5413fdac-abf6-466e-bebe-3f5d322f2ead turn_off()
+  sent put 5413fdac-abf6-466e-bebe-3f5d322f2ead/state power="off"
+  lights 5413fdac-abf6-466e-bebe-3f5d322f2ead on on: true -> false
+call lights 5413fdac-abf6-466e-bebe-3f5d322f2ead set_brightness(brightness=42)
+  sent put 5413fdac-abf6-466e-bebe-3f5d322f2ead/state brightness=42
+  lights 5413fdac-abf6-466e-bebe-3f5d322f2ead dimming brightness: 100 -> 42
+call lights 5413fdac-abf6-466e-bebe-3f5d322f2ead set_rgb(red=10, green=20, blue=30)
+  sent put 5413fdac-abf6-466e-bebe-3f5d322f2ead/state color-rgb={"color-rgb": {"b": 30, "g": 20, "r": 10}}
+  sent put 5413fdac-abf6-466e-bebe-3f5d322f2ead/state color-mode="color"
+  lights 5413fdac-abf6-466e-bebe-3f5d322f2ead color blue: 255 -> 30
+  lights 5413fdac-abf6-466e-bebe-3f5d322f2ead color green: 0 -> 20
+  lights 5413fdac-abf6-466e-bebe-3f5d322f2ead color red: 255 -> 10
+  lights 5413fdac-abf6-466e-bebe-3f5d322f2ead color_mode mode: "white" -> "color"
+call lights 5413fdac-abf6-466e-bebe-3f5d322f2ead set_white(brightness=42)
+  sent put 5413fdac-abf6-466e-bebe-3f5d322f2ead/state power="on"
+  sent put 5413fdac-abf6-466e-bebe-3f5d322f2ead/state color-mode="white"
+  sent put 5413fdac-abf6-466e-bebe-3f5d322f2ead/state brightness=42
+  lights 5413fdac-abf6-466e-bebe-3f5d322f2ead dimming brightness: 100 -> 42
+call lights 5413fdac-abf6-466e-bebe-3f5d322f2ead set_effect(effect='christmas')
+  sent put 5413fdac-abf6-466e-bebe-3f5d322f2ead/state color-mode="sequence"
+  sent put 5413fdac-abf6-466e-bebe-3f5d322f2ead/state color-sequence|preset="custom"
+  sent put 5413fdac-abf6-466e-bebe-3f5d322f2ead/state color-sequence|custom="christmas"
+  lights 5413fdac-abf6-466e-bebe-3f5d322f2ead color_mode mode: "white" -> "sequence"
+  lights 5413fdac-abf6-466e-bebe-3f5d322f2ead effect effect: "fade-3" -> "christmas"
+call lights 5413fdac-abf6-466e-bebe-3f5d322f2ead set_effect(effect='fade-3')
+  sent put 5413fdac-abf6-466e-bebe-3f5d322f2ead/state color-mode="sequence"
+  lights 5413fdac-abf6-466e-bebe-3f5d322f2ead color_mode mode: "white" -> "sequence"

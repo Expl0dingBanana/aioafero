@@ -1,0 +1,143 @@
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 available=false
+  devices 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 available: true -> false
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 available: true -> false
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 abc-state="transmitter-initialized-receiver-key-mismatch"
+  nothing
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 abc-state="transmitter-and-receiver-initialized"
+  nothing
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 abc-state="receiver-key-mismatch"
+  nothing
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 abc-state="receiver-initialized"
+  nothing
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 abc-state="transmitter-initialized"
+  nothing
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 schedule-pause|active="on"
+  nothing
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 vacation-mode-group="group-e"
+  nothing
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 vacation-mode-group="group-d"
+  nothing
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 vacation-mode-group="group-c"
+  nothing
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 vacation-mode-group="group-b"
+  nothing
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 vacation-mode-group="group-a"
+  nothing
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 vacation-mode-group="opt-out"
+  nothing
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 vacation-mode-enable="on"
+  nothing
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color-sequence|custom="diwali-fade"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 effect effect: "cinco-de-mayo-fade" -> "diwali-fade"
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color-sequence|custom="hanukkah-fade"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 effect effect: "cinco-de-mayo-fade" -> "hanukkah-fade"
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color-sequence|custom="st-patricks-day-fade"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 effect effect: "cinco-de-mayo-fade" -> "st-patricks-day-fade"
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color-sequence|custom="easter-fade"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 effect effect: "cinco-de-mayo-fade" -> "easter-fade"
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color-sequence|custom="halloween-fade"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 effect effect: "cinco-de-mayo-fade" -> "halloween-fade"
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color-sequence|custom="sound-to-sleep"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 effect effect: "cinco-de-mayo-fade" -> "sound-to-sleep"
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color-sequence|custom="valentines-day"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 effect effect: "cinco-de-mayo-fade" -> "valentines-day"
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color-sequence|custom="moonlight"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 effect effect: "cinco-de-mayo-fade" -> "moonlight"
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 warm-dimming="enabled"
+  nothing
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 power-off-timer=1440
+  nothing
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 speed|color-sequence=-10
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 numbers speed|color-sequence value: 10 -> -10
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 brightness|color=1
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 channels color brightness: 100 -> 1
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 brightness|white=1
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 channels white brightness: 100 -> 1
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 toggle|color="off"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 channels color on: true -> false
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 toggle|white="off"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 channels white on: true -> false
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color-sequence|preset="jump-3"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 effect effect: "cinco-de-mayo-fade" -> "jump-3"
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color-sequence|preset="jump-7"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 effect effect: "cinco-de-mayo-fade" -> "jump-7"
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color-sequence|preset="fade-3"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 effect effect: "cinco-de-mayo-fade" -> "fade-3"
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color-sequence|preset="fade-7"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 effect effect: "cinco-de-mayo-fade" -> "fade-7"
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color-sequence|preset="flash"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 effect effect: "cinco-de-mayo-fade" -> "flash"
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color-mode="circadian-rhythm"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color_mode mode: "mixed" -> "circadian-rhythm"
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color-mode="sequence"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color_mode mode: "mixed" -> "sequence"
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color-mode="white"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color_mode mode: "mixed" -> "white"
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color-mode="color"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color_mode mode: "mixed" -> "color"
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color-rgb={"color-rgb": {"b": 30, "g": 20, "r": 10}}
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color blue: 0 -> 30
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color green: 11 -> 20
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color red: 255 -> 10
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color-temperature=6500
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color_temperature temperature: 2200 -> 6500
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 brightness|primary=1
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 dimming brightness: 100 -> 1
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 power|primary="off"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 on on: true -> false
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 restore-values="not-restored"
+  nothing
+cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 restore-values="restored"
+  nothing
+call lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 turn_on()
+  nothing
+call lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 turn_off()
+  sent put 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6/state power|primary="off"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 on on: true -> false
+call lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 set_brightness(brightness=42)
+  sent put 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6/state brightness|primary=42
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 dimming brightness: 100 -> 42
+call lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 set_color_temperature(temperature=2200)
+  nothing
+call lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 set_color_temperature(temperature=6500)
+  sent put 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6/state color-temperature="6500"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color_temperature temperature: 2200 -> 6500
+call lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 set_rgb(red=10, green=20, blue=30)
+  sent put 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6/state color-rgb={"color-rgb": {"b": 30, "g": 20, "r": 10}}
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color blue: 0 -> 30
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color green: 11 -> 20
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color red: 255 -> 10
+call lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 set_white(brightness=42)
+  sent put 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6/state brightness|white=42
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 channels white brightness: 100 -> 42
+call lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 set_effect(effect='chill')
+  sent put 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6/state color-mode="sequence"
+  sent put 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6/state color-sequence|preset="custom"
+  sent put 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6/state color-sequence|custom="chill"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color_mode mode: "mixed" -> "sequence"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 effect effect: "cinco-de-mayo-fade" -> "chill"
+call lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 set_effect(effect='fade-3')
+  sent put 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6/state color-mode="sequence"
+  sent put 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6/state color-sequence|preset="fade-3"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color_mode mode: "mixed" -> "sequence"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 effect effect: "cinco-de-mayo-fade" -> "fade-3"
+call lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 set_state(on=True, channel='color')
+  nothing
+call lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 set_state(on=False, channel='color')
+  sent put 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6/state toggle|color="off"
+  sent put 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6/state color-mode="white"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 channels color on: true -> false
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color_mode mode: "mixed" -> "white"
+call lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 set_state(on=True, brightness=42, channel='color')
+  sent put 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6/state brightness|color=42
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 channels color brightness: 100 -> 42
+call lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 set_state(on=True, channel='white')
+  nothing
+call lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 set_state(on=False, channel='white')
+  sent put 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6/state toggle|white="off"
+  sent put 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6/state color-mode="color"
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 channels white on: true -> false
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 color_mode mode: "mixed" -> "color"
+call lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 set_state(on=True, brightness=42, channel='white')
+  sent put 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6/state brightness|white=42
+  lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 channels white brightness: 100 -> 42

@@ -1,0 +1,196 @@
+cloud 1f31be19-b9b9-4ca8-8a22-20d0015ec2dd available=false
+  devices 1f31be19-b9b9-4ca8-8a22-20d0015ec2dd available: true -> false
+  security_systems_keypads 1f31be19-b9b9-4ca8-8a22-20d0015ec2dd available: true -> false
+cloud 1f31be19-b9b9-4ca8-8a22-20d0015ec2dd volume|buzzer-volume="volume-01"
+  security_systems_keypads 1f31be19-b9b9-4ca8-8a22-20d0015ec2dd selects volume|buzzer-volume selected: "volume-02" -> "volume-01"
+cloud 1f31be19-b9b9-4ca8-8a22-20d0015ec2dd volume|buzzer-volume="volume-00"
+  security_systems_keypads 1f31be19-b9b9-4ca8-8a22-20d0015ec2dd selects volume|buzzer-volume selected: "volume-02" -> "volume-00"
+cloud 1f31be19-b9b9-4ca8-8a22-20d0015ec2dd volume|buzzer-volume="volume-04"
+  security_systems_keypads 1f31be19-b9b9-4ca8-8a22-20d0015ec2dd selects volume|buzzer-volume selected: "volume-02" -> "volume-04"
+cloud 1f31be19-b9b9-4ca8-8a22-20d0015ec2dd volume|buzzer-volume="volume-03"
+  security_systems_keypads 1f31be19-b9b9-4ca8-8a22-20d0015ec2dd selects volume|buzzer-volume selected: "volume-02" -> "volume-03"
+cloud 1f31be19-b9b9-4ca8-8a22-20d0015ec2dd tamper-detection="tampered"
+  security_systems_keypads 1f31be19-b9b9-4ca8-8a22-20d0015ec2dd binary_sensors tamper-detection|None current_value: "not-tampered" -> "tampered"
+  security_systems_keypads 1f31be19-b9b9-4ca8-8a22-20d0015ec2dd binary_sensors tamper-detection|None is_on: false -> true
+cloud 1f31be19-b9b9-4ca8-8a22-20d0015ec2dd battery-level=0
+  devices 1f31be19-b9b9-4ca8-8a22-20d0015ec2dd sensors battery-level value: 90 -> 0
+cloud 1f31be19-b9b9-4ca8-8a22-20d0015ec2dd battery-level=100
+  devices 1f31be19-b9b9-4ca8-8a22-20d0015ec2dd sensors battery-level value: 90 -> 100
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc available=false
+  devices 7f4e4c01-e799-45c5-9b1a-385433a78edc available: true -> false
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc available: true -> false
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc song-id|alarm="preset-13"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects song-id|alarm selected: "preset-01" -> "preset-13"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc song-id|alarm="preset-02"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects song-id|alarm selected: "preset-01" -> "preset-02"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc song-id|alarm="preset-12"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects song-id|alarm selected: "preset-01" -> "preset-12"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc song-id|alarm="preset-07"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects song-id|alarm selected: "preset-01" -> "preset-07"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc song-id|alarm="preset-06"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects song-id|alarm selected: "preset-01" -> "preset-06"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc song-id|alarm="preset-05"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects song-id|alarm selected: "preset-01" -> "preset-05"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc song-id|alarm="preset-09"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects song-id|alarm selected: "preset-01" -> "preset-09"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc song-id|alarm="preset-10"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects song-id|alarm selected: "preset-01" -> "preset-10"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc volume|exit-delay-stay="volume-03"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects volume|exit-delay-stay selected: "volume-01" -> "volume-03"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc volume|exit-delay-stay="volume-00"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects volume|exit-delay-stay selected: "volume-01" -> "volume-00"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc volume|exit-delay-stay="volume-04"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects volume|exit-delay-stay selected: "volume-01" -> "volume-04"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc volume|exit-delay-stay="volume-02"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects volume|exit-delay-stay selected: "volume-01" -> "volume-02"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc song-id|beep="preset-02"
+  nothing
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc song-id|beep="preset-09"
+  nothing
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc song-id|beep="preset-10"
+  nothing
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc song-id|beep="preset-11"
+  nothing
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc song-id|beep="preset-04"
+  nothing
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc song-id|beep="preset-05"
+  nothing
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc song-id|beep="preset-06"
+  nothing
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc song-id|beep="preset-13"
+  nothing
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc arm-exit-delay|away=0
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc numbers arm-exit-delay|away value: 30 -> 0
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc arm-exit-delay|away=300
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc numbers arm-exit-delay|away value: 30 -> 300
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc siren-alarm-timeout=0
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc numbers siren-alarm-timeout|None value: 180 -> 0
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc siren-alarm-timeout=600
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc numbers siren-alarm-timeout|None value: 180 -> 600
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc volume|chime="volume-03"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects volume|chime selected: "volume-01" -> "volume-03"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc volume|chime="volume-02"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects volume|chime selected: "volume-01" -> "volume-02"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc volume|chime="volume-04"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects volume|chime selected: "volume-01" -> "volume-04"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc volume|chime="volume-00"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects volume|chime selected: "volume-01" -> "volume-00"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc battery-level=0
+  devices 7f4e4c01-e799-45c5-9b1a-385433a78edc sensors battery-level value: 5 -> 0
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc battery-level=100
+  devices 7f4e4c01-e799-45c5-9b1a-385433a78edc sensors battery-level value: 5 -> 100
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc arm-exit-delay|stay=300
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc numbers arm-exit-delay|stay value: 0 -> 300
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc dark-mode="on"
+  nothing
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc volume|exit-delay-away="volume-02"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects volume|exit-delay-away selected: "volume-01" -> "volume-02"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc volume|exit-delay-away="volume-00"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects volume|exit-delay-away selected: "volume-01" -> "volume-00"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc volume|exit-delay-away="volume-03"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects volume|exit-delay-away selected: "volume-01" -> "volume-03"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc volume|exit-delay-away="volume-04"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects volume|exit-delay-away selected: "volume-01" -> "volume-04"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc temporary-bypass-time=10
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc numbers temporary-bypass-time|None value: 60 -> 10
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc temporary-bypass-time=300
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc numbers temporary-bypass-time|None value: 60 -> 300
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc alarm-state="arm-away"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc alarm_state mode: "disarmed" -> "arm-away"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc alarm-state="learning"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc alarm_state mode: "disarmed" -> "learning"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc alarm-state="alarming"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc alarm_state mode: "disarmed" -> "alarming"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc alarm-state="alarming-sos"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc alarm_state mode: "disarmed" -> "alarming-sos"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc alarm-state="arm-stay"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc alarm_state mode: "disarmed" -> "arm-stay"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc alarm-state="arm-started-stay"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc alarm_state mode: "disarmed" -> "arm-started-stay"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc alarm-state="triggered"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc alarm_state mode: "disarmed" -> "triggered"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc alarm-state="arm-started-away"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc alarm_state mode: "disarmed" -> "arm-started-away"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc disarm-entry-delay=1
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc numbers disarm-entry-delay|None value: 60 -> 1
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc disarm-entry-delay=300
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc numbers disarm-entry-delay|None value: 60 -> 300
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc song-id|chime="preset-01"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects song-id|chime selected: "preset-02" -> "preset-01"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc song-id|chime="preset-10"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects song-id|chime selected: "preset-02" -> "preset-10"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc song-id|chime="preset-12"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects song-id|chime selected: "preset-02" -> "preset-12"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc song-id|chime="preset-04"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects song-id|chime selected: "preset-02" -> "preset-04"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc song-id|chime="preset-13"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects song-id|chime selected: "preset-02" -> "preset-13"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc song-id|chime="preset-03"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects song-id|chime selected: "preset-02" -> "preset-03"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc song-id|chime="preset-05"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects song-id|chime selected: "preset-02" -> "preset-05"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc song-id|chime="preset-07"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects song-id|chime selected: "preset-02" -> "preset-07"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc volume|siren="volume-02"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects volume|siren selected: "volume-04" -> "volume-02"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc volume|siren="volume-01"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects volume|siren selected: "volume-04" -> "volume-01"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc volume|siren="volume-03"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects volume|siren selected: "volume-04" -> "volume-03"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc volume|siren="volume-00"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects volume|siren selected: "volume-04" -> "volume-00"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc history-event="sensor-returned"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc sensors history-event value: "sensor-triggered" -> "sensor-returned"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc history-event="sensor-added-door-window"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc sensors history-event value: "sensor-triggered" -> "sensor-added-door-window"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc history-event="sensor-missing"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc sensors history-event value: "sensor-triggered" -> "sensor-missing"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc history-event="sensor-added-motion"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc sensors history-event value: "sensor-triggered" -> "sensor-added-motion"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc history-event="sensor-removed-door-window"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc sensors history-event value: "sensor-triggered" -> "sensor-removed-door-window"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc history-event="sensor-tampered"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc sensors history-event value: "sensor-triggered" -> "sensor-tampered"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc history-event="arming-failure"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc sensors history-event value: "sensor-triggered" -> "arming-failure"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc history-event="keyfob-added"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc sensors history-event value: "sensor-triggered" -> "keyfob-added"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc volume|entry-delay="volume-00"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects volume|entry-delay selected: "volume-01" -> "volume-00"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc volume|entry-delay="volume-04"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects volume|entry-delay selected: "volume-01" -> "volume-04"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc volume|entry-delay="volume-03"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects volume|entry-delay selected: "volume-01" -> "volume-03"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc volume|entry-delay="volume-02"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects volume|entry-delay selected: "volume-01" -> "volume-02"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc disarmed-by="pin-2"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc sensors disarmed-by value: "pin-1" -> "pin-2"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc disarmed-by="pin-8"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc sensors disarmed-by value: "pin-1" -> "pin-8"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc disarmed-by="pin-4"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc sensors disarmed-by value: "pin-1" -> "pin-4"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc disarmed-by="pin-9"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc sensors disarmed-by value: "pin-1" -> "pin-9"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc disarmed-by="pin-10"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc sensors disarmed-by value: "pin-1" -> "pin-10"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc disarmed-by="pin-3"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc sensors disarmed-by value: "pin-1" -> "pin-3"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc disarmed-by="pin-6"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc sensors disarmed-by value: "pin-1" -> "pin-6"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc disarmed-by="pin-5"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc sensors disarmed-by value: "pin-1" -> "pin-5"
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc battery-powered="battery-powered"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc binary_sensors battery-powered|None current_value: "wall-powered" -> "battery-powered"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc binary_sensors battery-powered|None is_on: false -> true
+cloud 7f4e4c01-e799-45c5-9b1a-385433a78edc bypass-allowed="allowed"
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc selects bypass-allowed|None selected: "now-allowed" -> "allowed"
+call security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc arm_home()
+  raised SecuritySystemError: Sensors are open or unavailable: Helms Deep - Sensor 2 (Triggered)
+call security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc arm_away()
+  raised SecuritySystemError: Sensors are open or unavailable: Helms Deep - Sensor 2 (Triggered)
+call security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc alarm_trigger()
+  sent put 7f4e4c01-e799-45c5-9b1a-385433a78edc/state siren-action={"security-siren-action": {"command": 5, "resultCode": 0}}
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc siren_action command: null -> 5
+  security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc siren_action result_code: null -> 0
+call security_systems 7f4e4c01-e799-45c5-9b1a-385433a78edc disarm(disarm_pin=1234)
+  sent put 7f4e4c01-e799-45c5-9b1a-385433a78edc/state disarm="1234"

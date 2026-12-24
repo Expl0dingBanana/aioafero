@@ -1,0 +1,87 @@
+{
+  "devices": {
+    "698e8a63-e8cb-4335-ba6b-83ca69d378f2": {
+      "metadevice": "698e8a63-e8cb-4335-ba6b-83ca69d378f2",
+      "available": true,
+      "device_information": {
+        "device_class": "door-lock",
+        "default_image": "keypad-deadbolt-lock-icon",
+        "default_name": "Keypad Deadbolt Lock",
+        "manufacturer": null,
+        "model": "Keypad Deadbolt Lock",
+        "name": "friendly-device-0",
+        "parent_id": "6de98325-9355-47e6-be21-c893757f6898",
+        "wifi_mac": "6f6882f2-b35f-451f-bab1-4feafe33dbb3",
+        "ble_mac": "1392f7cb-e23a-470e-b803-6be2e48ce5c0",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "battery-level": {
+          "value": 80,
+          "unit": "%"
+        }
+      },
+      "binary_sensors": {}
+    }
+  },
+  "locks": {
+    "6659e78e-bafc-410b-86af-2d77d97e72a4": {
+      "metadevice": "6659e78e-bafc-410b-86af-2d77d97e72a4",
+      "available": true,
+      "device_information": {
+        "device_class": "door-lock",
+        "default_image": "keypad-deadbolt-lock-icon",
+        "default_name": "Keypad Deadbolt Lock",
+        "manufacturer": null,
+        "model": "Keypad Deadbolt Lock",
+        "name": "friendly-device-1",
+        "parent_id": "6de98325-9355-47e6-be21-c893757f6898",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "door-lock",
+      "position": {
+        "function_class": "lock-control",
+        "function_instance": null,
+        "position": "locked"
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    },
+    "698e8a63-e8cb-4335-ba6b-83ca69d378f2": {
+      "metadevice": "698e8a63-e8cb-4335-ba6b-83ca69d378f2",
+      "available": true,
+      "device_information": {
+        "device_class": "door-lock",
+        "default_image": "keypad-deadbolt-lock-icon",
+        "default_name": "Keypad Deadbolt Lock",
+        "manufacturer": null,
+        "model": "Keypad Deadbolt Lock",
+        "name": "friendly-device-0",
+        "parent_id": "6de98325-9355-47e6-be21-c893757f6898",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "door-lock",
+      "position": {
+        "function_class": "lock-control",
+        "function_instance": null,
+        "position": "locked"
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  }
+}

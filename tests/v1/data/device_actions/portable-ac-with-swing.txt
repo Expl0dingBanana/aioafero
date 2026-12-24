@@ -1,0 +1,65 @@
+cloud c31e1854-87de-47a7-ac62-f1cefe3ecba4 available=false
+  devices c31e1854-87de-47a7-ac62-f1cefe3ecba4 available: true -> false
+  portable_acs c31e1854-87de-47a7-ac62-f1cefe3ecba4 available: true -> false
+  switches c31e1854-87de-47a7-ac62-f1cefe3ecba4-portable-ac-power available: true -> false
+cloud c31e1854-87de-47a7-ac62-f1cefe3ecba4 timer=1440
+  nothing
+cloud c31e1854-87de-47a7-ac62-f1cefe3ecba4 error|evaporator-temp-sensor-failed="alerting"
+  devices c31e1854-87de-47a7-ac62-f1cefe3ecba4 binary_sensors error|evaporator-temp-sensor-failed current_value: "normal" -> "alerting"
+  devices c31e1854-87de-47a7-ac62-f1cefe3ecba4 binary_sensors error|evaporator-temp-sensor-failed is_on: false -> true
+cloud c31e1854-87de-47a7-ac62-f1cefe3ecba4 temperature|cooling-target=16
+  portable_acs c31e1854-87de-47a7-ac62-f1cefe3ecba4 target_temperature_cooling value: 21 -> 16
+cloud c31e1854-87de-47a7-ac62-f1cefe3ecba4 temperature|cooling-target=31
+  portable_acs c31e1854-87de-47a7-ac62-f1cefe3ecba4 target_temperature_cooling value: 21 -> 31
+cloud c31e1854-87de-47a7-ac62-f1cefe3ecba4 air-swing="off"
+  portable_acs c31e1854-87de-47a7-ac62-f1cefe3ecba4 selects air-swing|None selected: "on" -> "off"
+cloud c31e1854-87de-47a7-ac62-f1cefe3ecba4 sleep="on"
+  portable_acs c31e1854-87de-47a7-ac62-f1cefe3ecba4 selects sleep|None selected: "off" -> "on"
+cloud c31e1854-87de-47a7-ac62-f1cefe3ecba4 temperature|heating-target=16
+  portable_acs c31e1854-87de-47a7-ac62-f1cefe3ecba4 target_temperature_heating value: 31 -> 16
+cloud c31e1854-87de-47a7-ac62-f1cefe3ecba4 fan-speed|ac-fan-speed="fan-speed-3-100"
+  portable_acs c31e1854-87de-47a7-ac62-f1cefe3ecba4 selects fan-speed|ac-fan-speed selected: "fan-speed-3-033" -> "fan-speed-3-100"
+cloud c31e1854-87de-47a7-ac62-f1cefe3ecba4 fan-speed|ac-fan-speed="fan-speed-3-066"
+  portable_acs c31e1854-87de-47a7-ac62-f1cefe3ecba4 selects fan-speed|ac-fan-speed selected: "fan-speed-3-033" -> "fan-speed-3-066"
+cloud c31e1854-87de-47a7-ac62-f1cefe3ecba4 error|water-tray-full-heat="alerting"
+  devices c31e1854-87de-47a7-ac62-f1cefe3ecba4 binary_sensors error|water-tray-full-heat current_value: "normal" -> "alerting"
+  devices c31e1854-87de-47a7-ac62-f1cefe3ecba4 binary_sensors error|water-tray-full-heat is_on: false -> true
+cloud c31e1854-87de-47a7-ac62-f1cefe3ecba4 error|condenser-temp-sensor-failed="alerting"
+  devices c31e1854-87de-47a7-ac62-f1cefe3ecba4 binary_sensors error|condenser-temp-sensor-failed current_value: "normal" -> "alerting"
+  devices c31e1854-87de-47a7-ac62-f1cefe3ecba4 binary_sensors error|condenser-temp-sensor-failed is_on: false -> true
+cloud c31e1854-87de-47a7-ac62-f1cefe3ecba4 error|water-tray-full-cool-dehumidify="alerting"
+  devices c31e1854-87de-47a7-ac62-f1cefe3ecba4 binary_sensors error|water-tray-full-cool-dehumidify current_value: "normal" -> "alerting"
+  devices c31e1854-87de-47a7-ac62-f1cefe3ecba4 binary_sensors error|water-tray-full-cool-dehumidify is_on: false -> true
+cloud c31e1854-87de-47a7-ac62-f1cefe3ecba4 mode="fan"
+  portable_acs c31e1854-87de-47a7-ac62-f1cefe3ecba4 hvac_mode mode: "cool" -> "fan"
+cloud c31e1854-87de-47a7-ac62-f1cefe3ecba4 mode="dehumidify"
+  portable_acs c31e1854-87de-47a7-ac62-f1cefe3ecba4 hvac_mode mode: "cool" -> "dehumidify"
+cloud c31e1854-87de-47a7-ac62-f1cefe3ecba4 mode="heat"
+  portable_acs c31e1854-87de-47a7-ac62-f1cefe3ecba4 hvac_mode mode: "cool" -> "heat"
+cloud c31e1854-87de-47a7-ac62-f1cefe3ecba4 error|room-temp-sensor-failed="alerting"
+  devices c31e1854-87de-47a7-ac62-f1cefe3ecba4 binary_sensors error|room-temp-sensor-failed current_value: "normal" -> "alerting"
+  devices c31e1854-87de-47a7-ac62-f1cefe3ecba4 binary_sensors error|room-temp-sensor-failed is_on: false -> true
+cloud c31e1854-87de-47a7-ac62-f1cefe3ecba4 power="on"
+  switches c31e1854-87de-47a7-ac62-f1cefe3ecba4-portable-ac-power on None on: false -> true
+cloud c31e1854-87de-47a7-ac62-f1cefe3ecba4 temperature|current-temp=0
+  portable_acs c31e1854-87de-47a7-ac62-f1cefe3ecba4 current_temperature temperature: 21 -> 0
+cloud c31e1854-87de-47a7-ac62-f1cefe3ecba4 temperature|current-temp=50
+  portable_acs c31e1854-87de-47a7-ac62-f1cefe3ecba4 current_temperature temperature: 21 -> 50
+call portable_acs c31e1854-87de-47a7-ac62-f1cefe3ecba4 set_state(hvac_mode='cool')
+  nothing
+call portable_acs c31e1854-87de-47a7-ac62-f1cefe3ecba4 set_state(hvac_mode='dehumidify')
+  sent put c31e1854-87de-47a7-ac62-f1cefe3ecba4/state mode="dehumidify"
+  portable_acs c31e1854-87de-47a7-ac62-f1cefe3ecba4 hvac_mode mode: "cool" -> "dehumidify"
+call portable_acs c31e1854-87de-47a7-ac62-f1cefe3ecba4 set_state(hvac_mode='fan')
+  sent put c31e1854-87de-47a7-ac62-f1cefe3ecba4/state mode="fan"
+  portable_acs c31e1854-87de-47a7-ac62-f1cefe3ecba4 hvac_mode mode: "cool" -> "fan"
+call portable_acs c31e1854-87de-47a7-ac62-f1cefe3ecba4 set_state(hvac_mode='heat')
+  sent put c31e1854-87de-47a7-ac62-f1cefe3ecba4/state mode="heat"
+  portable_acs c31e1854-87de-47a7-ac62-f1cefe3ecba4 hvac_mode mode: "cool" -> "heat"
+call portable_acs c31e1854-87de-47a7-ac62-f1cefe3ecba4 set_state(target_temperature=21)
+  nothing
+call switches c31e1854-87de-47a7-ac62-f1cefe3ecba4-portable-ac-power turn_on(instance=None)
+  sent put c31e1854-87de-47a7-ac62-f1cefe3ecba4/state power="on"
+  switches c31e1854-87de-47a7-ac62-f1cefe3ecba4-portable-ac-power on None on: false -> true
+call switches c31e1854-87de-47a7-ac62-f1cefe3ecba4-portable-ac-power turn_off(instance=None)
+  nothing

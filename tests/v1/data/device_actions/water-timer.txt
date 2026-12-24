@@ -1,0 +1,95 @@
+cloud 60eb18c9-8510-4bcd-be3f-493dfb351268 available=false
+  devices 60eb18c9-8510-4bcd-be3f-493dfb351268 available: true -> false
+  valves 60eb18c9-8510-4bcd-be3f-493dfb351268 available: true -> false
+cloud 60eb18c9-8510-4bcd-be3f-493dfb351268 max-on-time|spigot-2=360
+  nothing
+cloud 60eb18c9-8510-4bcd-be3f-493dfb351268 timer|spigot-1=360
+  nothing
+cloud 60eb18c9-8510-4bcd-be3f-493dfb351268 battery-level=0
+  devices 60eb18c9-8510-4bcd-be3f-493dfb351268 sensors battery-level value: 100 -> 0
+cloud 60eb18c9-8510-4bcd-be3f-493dfb351268 schedule-pause|active="on"
+  nothing
+cloud 60eb18c9-8510-4bcd-be3f-493dfb351268 max-on-time|spigot-1=1
+  nothing
+cloud 60eb18c9-8510-4bcd-be3f-493dfb351268 max-on-time|spigot-1=360
+  nothing
+cloud 60eb18c9-8510-4bcd-be3f-493dfb351268 toggle|spigot-1="on"
+  valves 60eb18c9-8510-4bcd-be3f-493dfb351268 open spigot-1 open: false -> true
+cloud 60eb18c9-8510-4bcd-be3f-493dfb351268 toggle|spigot-1="on", pushed
+  valves 60eb18c9-8510-4bcd-be3f-493dfb351268 open spigot-1 open: false -> true
+  valves c2943f90-d2e6-48c7-a636-a86bd317ec36 open spigot-1 open: false -> true
+cloud 60eb18c9-8510-4bcd-be3f-493dfb351268 power="on"
+  valves 60eb18c9-8510-4bcd-be3f-493dfb351268 open None open: false -> true
+cloud 60eb18c9-8510-4bcd-be3f-493dfb351268 power="on", pushed
+  valves 60eb18c9-8510-4bcd-be3f-493dfb351268 open None open: false -> true
+  valves c2943f90-d2e6-48c7-a636-a86bd317ec36 open None open: false -> true
+cloud 60eb18c9-8510-4bcd-be3f-493dfb351268 toggle|spigot-2="off"
+  valves 60eb18c9-8510-4bcd-be3f-493dfb351268 open spigot-2 open: true -> false
+cloud 60eb18c9-8510-4bcd-be3f-493dfb351268 toggle|spigot-2="off", pushed
+  valves 60eb18c9-8510-4bcd-be3f-493dfb351268 open spigot-2 open: true -> false
+  valves c2943f90-d2e6-48c7-a636-a86bd317ec36 open spigot-2 open: true -> false
+cloud 60eb18c9-8510-4bcd-be3f-493dfb351268 timer|spigot-2=360
+  nothing
+cloud c2943f90-d2e6-48c7-a636-a86bd317ec36 available=false
+  valves c2943f90-d2e6-48c7-a636-a86bd317ec36 available: true -> false
+cloud c2943f90-d2e6-48c7-a636-a86bd317ec36 max-on-time|spigot-2=360
+  nothing
+cloud c2943f90-d2e6-48c7-a636-a86bd317ec36 timer|spigot-1=360
+  nothing
+cloud c2943f90-d2e6-48c7-a636-a86bd317ec36 battery-level=0
+  nothing
+cloud c2943f90-d2e6-48c7-a636-a86bd317ec36 battery-level=0, pushed
+  devices 60eb18c9-8510-4bcd-be3f-493dfb351268 sensors battery-level value: 100 -> 0
+cloud c2943f90-d2e6-48c7-a636-a86bd317ec36 schedule-pause|active="on"
+  nothing
+cloud c2943f90-d2e6-48c7-a636-a86bd317ec36 max-on-time|spigot-1=1
+  nothing
+cloud c2943f90-d2e6-48c7-a636-a86bd317ec36 max-on-time|spigot-1=360
+  nothing
+cloud c2943f90-d2e6-48c7-a636-a86bd317ec36 toggle|spigot-1="on"
+  valves c2943f90-d2e6-48c7-a636-a86bd317ec36 open spigot-1 open: false -> true
+cloud c2943f90-d2e6-48c7-a636-a86bd317ec36 toggle|spigot-1="on", pushed
+  valves 60eb18c9-8510-4bcd-be3f-493dfb351268 open spigot-1 open: false -> true
+  valves c2943f90-d2e6-48c7-a636-a86bd317ec36 open spigot-1 open: false -> true
+cloud c2943f90-d2e6-48c7-a636-a86bd317ec36 power="on"
+  valves c2943f90-d2e6-48c7-a636-a86bd317ec36 open None open: false -> true
+cloud c2943f90-d2e6-48c7-a636-a86bd317ec36 power="on", pushed
+  valves 60eb18c9-8510-4bcd-be3f-493dfb351268 open None open: false -> true
+  valves c2943f90-d2e6-48c7-a636-a86bd317ec36 open None open: false -> true
+cloud c2943f90-d2e6-48c7-a636-a86bd317ec36 toggle|spigot-2="off"
+  valves c2943f90-d2e6-48c7-a636-a86bd317ec36 open spigot-2 open: true -> false
+cloud c2943f90-d2e6-48c7-a636-a86bd317ec36 toggle|spigot-2="off", pushed
+  valves 60eb18c9-8510-4bcd-be3f-493dfb351268 open spigot-2 open: true -> false
+  valves c2943f90-d2e6-48c7-a636-a86bd317ec36 open spigot-2 open: true -> false
+cloud c2943f90-d2e6-48c7-a636-a86bd317ec36 timer|spigot-2=360
+  nothing
+call valves 60eb18c9-8510-4bcd-be3f-493dfb351268 turn_on(instance='spigot-1')
+  sent put 60eb18c9-8510-4bcd-be3f-493dfb351268/state toggle|spigot-1="on"
+  valves 60eb18c9-8510-4bcd-be3f-493dfb351268 open spigot-1 open: false -> true
+call valves 60eb18c9-8510-4bcd-be3f-493dfb351268 turn_off(instance='spigot-1')
+  nothing
+call valves 60eb18c9-8510-4bcd-be3f-493dfb351268 turn_on(instance=None)
+  sent put 60eb18c9-8510-4bcd-be3f-493dfb351268/state power="on"
+  valves 60eb18c9-8510-4bcd-be3f-493dfb351268 open None open: false -> true
+call valves 60eb18c9-8510-4bcd-be3f-493dfb351268 turn_off(instance=None)
+  nothing
+call valves 60eb18c9-8510-4bcd-be3f-493dfb351268 turn_on(instance='spigot-2')
+  nothing
+call valves 60eb18c9-8510-4bcd-be3f-493dfb351268 turn_off(instance='spigot-2')
+  sent put 60eb18c9-8510-4bcd-be3f-493dfb351268/state toggle|spigot-2="off"
+  valves 60eb18c9-8510-4bcd-be3f-493dfb351268 open spigot-2 open: true -> false
+call valves c2943f90-d2e6-48c7-a636-a86bd317ec36 turn_on(instance='spigot-1')
+  sent put c2943f90-d2e6-48c7-a636-a86bd317ec36/state toggle|spigot-1="on"
+  valves c2943f90-d2e6-48c7-a636-a86bd317ec36 open spigot-1 open: false -> true
+call valves c2943f90-d2e6-48c7-a636-a86bd317ec36 turn_off(instance='spigot-1')
+  nothing
+call valves c2943f90-d2e6-48c7-a636-a86bd317ec36 turn_on(instance=None)
+  sent put c2943f90-d2e6-48c7-a636-a86bd317ec36/state power="on"
+  valves c2943f90-d2e6-48c7-a636-a86bd317ec36 open None open: false -> true
+call valves c2943f90-d2e6-48c7-a636-a86bd317ec36 turn_off(instance=None)
+  nothing
+call valves c2943f90-d2e6-48c7-a636-a86bd317ec36 turn_on(instance='spigot-2')
+  nothing
+call valves c2943f90-d2e6-48c7-a636-a86bd317ec36 turn_off(instance='spigot-2')
+  sent put c2943f90-d2e6-48c7-a636-a86bd317ec36/state toggle|spigot-2="off"
+  valves c2943f90-d2e6-48c7-a636-a86bd317ec36 open spigot-2 open: true -> false

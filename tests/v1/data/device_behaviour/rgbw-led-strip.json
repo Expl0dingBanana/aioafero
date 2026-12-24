@@ -1,0 +1,110 @@
+{
+  "devices": {
+    "5413fdac-abf6-466e-bebe-3f5d322f2ead": {
+      "metadevice": "5413fdac-abf6-466e-bebe-3f5d322f2ead",
+      "available": false,
+      "device_information": {
+        "device_class": "light",
+        "default_image": "color-3000k-tape-light-icon",
+        "default_name": "Strip Light",
+        "manufacturer": "Ecosmart",
+        "model": "AL-TP-RGBW-16FT",
+        "name": "friendly-device-6",
+        "parent_id": "fbc82ec8-fff1-4469-a158-18ffb61082d4",
+        "wifi_mac": "358212eb-e33e-4fd1-8fca-6363fc365880",
+        "ble_mac": "a19c68c5-6482-4fbe-a314-440cb3248dd1",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -66,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    }
+  },
+  "lights": {
+    "5413fdac-abf6-466e-bebe-3f5d322f2ead": {
+      "metadevice": "5413fdac-abf6-466e-bebe-3f5d322f2ead",
+      "available": false,
+      "device_information": {
+        "device_class": "light",
+        "default_image": "color-3000k-tape-light-icon",
+        "default_name": "Strip Light",
+        "manufacturer": "Ecosmart",
+        "model": "AL-TP-RGBW-16FT",
+        "name": "friendly-device-6",
+        "parent_id": "fbc82ec8-fff1-4469-a158-18ffb61082d4",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "light",
+      "on": {
+        "function_class": "power",
+        "function_instance": null,
+        "on": true
+      },
+      "color": {
+        "function_class": "color-rgb",
+        "function_instance": null,
+        "red": 255,
+        "green": 0,
+        "blue": 255
+      },
+      "color_mode": {
+        "function_class": "color-mode",
+        "function_instance": null,
+        "mode": "white"
+      },
+      "color_modes": ["sequence", "white", "color"],
+      "color_mode_hints": null,
+      "color_temperature": null,
+      "dimming": {
+        "function_class": "brightness",
+        "function_instance": null,
+        "brightness": 100,
+        "supported": [
+          1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+          21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
+          38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
+          55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71,
+          72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88,
+          89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100
+        ]
+      },
+      "effect": {
+        "function_class": "color-sequence",
+        "function_instance": "preset",
+        "effect": "fade-3",
+        "effects": {
+          "custom": ["christmas", "july-4th", "rainbow", "valentines-day"],
+          "preset": ["fade-3", "fade-7", "flash", "jump-3", "jump-7"]
+        }
+      },
+      "supports_white": true,
+      "channels": {},
+      "color_sequence_v2": {},
+      "color_individual": null,
+      "numbers": {
+        "speed|color-sequence": {
+          "value": 0,
+          "min": -10,
+          "max": 10,
+          "step": 1,
+          "name": "Effect Speed",
+          "unit": "speed"
+        }
+      },
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  }
+}

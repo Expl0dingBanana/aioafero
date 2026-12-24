@@ -1,0 +1,33 @@
+cloud 0e1ea26e-c7b5-43c7-94b7-1e036d8ddc97 available=false
+  devices 0e1ea26e-c7b5-43c7-94b7-1e036d8ddc97 available: true -> false
+  switches 0e1ea26e-c7b5-43c7-94b7-1e036d8ddc97 available: true -> false
+cloud 0e1ea26e-c7b5-43c7-94b7-1e036d8ddc97 dark-mode="on"
+  nothing
+cloud 0e1ea26e-c7b5-43c7-94b7-1e036d8ddc97 power="off"
+  switches 0e1ea26e-c7b5-43c7-94b7-1e036d8ddc97 on None on: true -> false
+cloud 0e1ea26e-c7b5-43c7-94b7-1e036d8ddc97 power="off", pushed
+  switches 0e1ea26e-c7b5-43c7-94b7-1e036d8ddc97 on None on: true -> false
+  switches e22f19d9-f367-485e-b368-5096b10ef359 on None on: true -> false
+cloud 0e1ea26e-c7b5-43c7-94b7-1e036d8ddc97 timer=1440
+  nothing
+cloud e22f19d9-f367-485e-b368-5096b10ef359 available=false
+  switches e22f19d9-f367-485e-b368-5096b10ef359 available: true -> false
+cloud e22f19d9-f367-485e-b368-5096b10ef359 dark-mode="on"
+  nothing
+cloud e22f19d9-f367-485e-b368-5096b10ef359 power="off"
+  switches e22f19d9-f367-485e-b368-5096b10ef359 on None on: true -> false
+cloud e22f19d9-f367-485e-b368-5096b10ef359 power="off", pushed
+  switches 0e1ea26e-c7b5-43c7-94b7-1e036d8ddc97 on None on: true -> false
+  switches e22f19d9-f367-485e-b368-5096b10ef359 on None on: true -> false
+cloud e22f19d9-f367-485e-b368-5096b10ef359 timer=1440
+  nothing
+call switches 0e1ea26e-c7b5-43c7-94b7-1e036d8ddc97 turn_on(instance=None)
+  nothing
+call switches 0e1ea26e-c7b5-43c7-94b7-1e036d8ddc97 turn_off(instance=None)
+  sent put 0e1ea26e-c7b5-43c7-94b7-1e036d8ddc97/state power="off"
+  switches 0e1ea26e-c7b5-43c7-94b7-1e036d8ddc97 on None on: true -> false
+call switches e22f19d9-f367-485e-b368-5096b10ef359 turn_on(instance=None)
+  nothing
+call switches e22f19d9-f367-485e-b368-5096b10ef359 turn_off(instance=None)
+  sent put e22f19d9-f367-485e-b368-5096b10ef359/state power="off"
+  switches e22f19d9-f367-485e-b368-5096b10ef359 on None on: true -> false

@@ -13,6 +13,13 @@ from .base import AferoBinarySensor, AferoSensor, BaseResourcesController, Numbe
 KNOWN_PRESETS = {"comfort-breeze"}
 
 
+def speed_percentage(speeds: list[str], speed: str) -> int:
+    """Return a speed as a percentage. ``speeds`` leaves out the one for stopped."""
+    if speed.endswith("-000"):
+        return 0
+    return ordered_list_item_to_percentage(speeds, speed)
+
+
 class FanController(BaseResourcesController[Fan]):
     """Fan devices on ``bridge.fans``."""
 
@@ -113,7 +120,7 @@ class FanController(BaseResourcesController[Fan]):
                     if not value["name"].endswith("-000"):
                         tmp_speed.add(value["name"])
                 speeds = sorted(tmp_speed)
-                percentage = ordered_list_item_to_percentage(speeds, state.value)
+                percentage = speed_percentage(speeds, state.value)
                 speed = features.SpeedFeature(
                     speed=percentage,
                     speeds=speeds,
@@ -186,9 +193,7 @@ class FanController(BaseResourcesController[Fan]):
                     cur_item.on.on = new_val
                     updated_keys.add("on")
             elif state.functionClass == "fan-speed":
-                new_val = ordered_list_item_to_percentage(
-                    cur_item.speed.speeds, state.value
-                )
+                new_val = speed_percentage(cur_item.speed.speeds, state.value)
                 if cur_item.speed.speed != new_val:
                     cur_item.speed.speed = new_val
                     updated_keys.add("speed")

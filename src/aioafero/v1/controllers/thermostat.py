@@ -125,6 +125,8 @@ class ThermostatController(ClimateController[Thermostat]):
                 if cur_item.hvac_action != state.value:
                     cur_item.hvac_action = state.value
                     updated_keys.add(state.functionClass)
+            elif update_key := await self.update_sensor(state, cur_item):
+                updated_keys.add(update_key)
         return updated_keys
 
     async def set_fan_mode(self, device_id: str, fan_mode: str) -> None:

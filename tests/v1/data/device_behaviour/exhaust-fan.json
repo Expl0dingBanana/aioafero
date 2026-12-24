@@ -1,0 +1,369 @@
+{
+  "devices": {
+    "44620d02-8b62-49ce-afe8-1ea8f15e0ec5": {
+      "metadevice": "44620d02-8b62-49ce-afe8-1ea8f15e0ec5",
+      "available": true,
+      "device_information": {
+        "device_class": "exhaust-fan",
+        "default_image": "exhaust-fan-icon",
+        "default_name": "Exhaust Fan",
+        "manufacturer": "Commercial Electric",
+        "model": "",
+        "name": "R3 Closet",
+        "parent_id": "7475607b-c3ea-4afe-a465-1c11c5c09985",
+        "wifi_mac": "085edfc8-f13b-461a-9451-4aabaca5c2f2",
+        "ble_mac": "ccc1db5e-fea8-4e43-895c-05dbd5cc1e44",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -65,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    }
+  },
+  "exhaust_fans": {
+    "44620d02-8b62-49ce-afe8-1ea8f15e0ec5": {
+      "metadevice": "44620d02-8b62-49ce-afe8-1ea8f15e0ec5",
+      "available": true,
+      "device_information": {
+        "device_class": "exhaust-fan",
+        "default_image": "exhaust-fan-icon",
+        "default_name": "Exhaust Fan",
+        "manufacturer": "Commercial Electric",
+        "model": "",
+        "name": "R3 Closet",
+        "parent_id": "7475607b-c3ea-4afe-a465-1c11c5c09985",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "exhaust-fan",
+      "numbers": {
+        "auto-off-timer|auto-off": {
+          "value": 1200,
+          "min": 60,
+          "max": 1800,
+          "step": 60,
+          "name": "Auto Off Timer",
+          "unit": "seconds"
+        }
+      },
+      "selects": {
+        "motion-action|exhaust-fan": {
+          "selected": "light",
+          "selects": ["both", "fan", "light"],
+          "name": "Motion Action"
+        },
+        "sensitivity|humidity-sensitivity": {
+          "selected": "3-medium",
+          "selects": [
+            "1-low",
+            "2-low-medium",
+            "3-medium",
+            "4-medium-high",
+            "5-high"
+          ],
+          "name": "Humidity Sensitivity"
+        }
+      },
+      "sensors": {},
+      "binary_sensors": {
+        "humidity-threshold-met|humidity-threshold-met": {
+          "current_value": "below-threshold",
+          "is_on": false
+        },
+        "motion-detection|motion-detection": {
+          "current_value": "motion-detected",
+          "is_on": true
+        }
+      }
+    }
+  },
+  "fans": {
+    "239cad23-b667-49a3-b11a-a077beb50e80": {
+      "metadevice": "239cad23-b667-49a3-b11a-a077beb50e80",
+      "available": true,
+      "device_information": {
+        "device_class": "fan",
+        "default_image": "exhaust-fan-icon",
+        "default_name": "Fan",
+        "manufacturer": "Commercial Electric",
+        "model": "",
+        "name": "Fan",
+        "parent_id": "7475607b-c3ea-4afe-a465-1c11c5c09985",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "fan",
+      "on": {
+        "function_class": "power",
+        "function_instance": "fan-power",
+        "on": false
+      },
+      "speed": {
+        "function_class": "fan-speed",
+        "function_instance": "exhaust-fan-speed",
+        "speed": 100,
+        "speeds": ["fan-speed-2-050", "fan-speed-2-100"]
+      },
+      "direction": null,
+      "preset": null,
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  },
+  "lights": {
+    "c6627fad-38a3-4643-928c-bb03c801f717": {
+      "metadevice": "c6627fad-38a3-4643-928c-bb03c801f717",
+      "available": true,
+      "device_information": {
+        "device_class": "light",
+        "default_image": "exhaust-fan-icon",
+        "default_name": "Light",
+        "manufacturer": "Commercial Electric",
+        "model": "",
+        "name": "Light",
+        "parent_id": "7475607b-c3ea-4afe-a465-1c11c5c09985",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "light",
+      "on": {
+        "function_class": "power",
+        "function_instance": "light-power",
+        "on": true
+      },
+      "color": {
+        "function_class": "color-rgb",
+        "function_instance": null,
+        "red": 255,
+        "green": 0,
+        "blue": 0
+      },
+      "color_mode": {
+        "function_class": "color-mode",
+        "function_instance": null,
+        "mode": "white"
+      },
+      "color_modes": ["night-light", "color", "white"],
+      "color_mode_hints": {
+        "night-light": ["no-brightness"]
+      },
+      "color_temperature": {
+        "function_class": "color-temperature",
+        "function_instance": null,
+        "temperature": 3500,
+        "supported": [
+          2700, 2800, 2900, 3000, 3100, 3200, 3300, 3400, 3500, 3600, 3700,
+          3800, 3900, 4000, 4100, 4200, 4300, 4400, 4500, 4600, 4700, 4800,
+          4900, 5000, 5100, 5200, 5300, 5400, 5500, 5600, 5700, 5800, 5900,
+          6000, 6100, 6200, 6300, 6400, 6500
+        ],
+        "prefix": ""
+      },
+      "dimming": {
+        "function_class": "brightness",
+        "function_instance": null,
+        "brightness": 50,
+        "supported": [
+          1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+          21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
+          38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
+          55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71,
+          72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88,
+          89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100
+        ]
+      },
+      "effect": null,
+      "supports_white": false,
+      "channels": {},
+      "color_sequence_v2": {},
+      "color_individual": null,
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  },
+  "switches": {
+    "44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-humidity-detection-enabled": {
+      "metadevice": "44620d02-8b62-49ce-afe8-1ea8f15e0ec5",
+      "available": true,
+      "device_information": {
+        "device_class": "switch",
+        "default_image": "exhaust-fan-icon",
+        "default_name": "Exhaust Fan",
+        "manufacturer": "Commercial Electric",
+        "model": "",
+        "name": "R3 Closet - humidity-detection-enabled",
+        "parent_id": "7475607b-c3ea-4afe-a465-1c11c5c09985",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": {
+        "parent_id": "44620d02-8b62-49ce-afe8-1ea8f15e0ec5",
+        "identifier": "exhaust-fan",
+        "instance": "humidity-detection-enabled"
+      },
+      "type": "switch",
+      "on": {
+        "humidity-detection-enabled": {
+          "function_class": "toggle",
+          "function_instance": "humidity-detection-enabled",
+          "on": false
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    },
+    "44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-humidity-sensor-led": {
+      "metadevice": "44620d02-8b62-49ce-afe8-1ea8f15e0ec5",
+      "available": true,
+      "device_information": {
+        "device_class": "switch",
+        "default_image": "exhaust-fan-icon",
+        "default_name": "Exhaust Fan",
+        "manufacturer": "Commercial Electric",
+        "model": "",
+        "name": "R3 Closet - humidity-sensor-led",
+        "parent_id": "7475607b-c3ea-4afe-a465-1c11c5c09985",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": {
+        "parent_id": "44620d02-8b62-49ce-afe8-1ea8f15e0ec5",
+        "identifier": "exhaust-fan",
+        "instance": "humidity-sensor-led"
+      },
+      "type": "switch",
+      "on": {
+        "humidity-sensor-led": {
+          "function_class": "toggle",
+          "function_instance": "humidity-sensor-led",
+          "on": false
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    },
+    "44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-motion-detection-enabled-exhaust-fan": {
+      "metadevice": "44620d02-8b62-49ce-afe8-1ea8f15e0ec5",
+      "available": true,
+      "device_information": {
+        "device_class": "switch",
+        "default_image": "exhaust-fan-icon",
+        "default_name": "Exhaust Fan",
+        "manufacturer": "Commercial Electric",
+        "model": "",
+        "name": "R3 Closet - motion-detection-enabled-exhaust-fan",
+        "parent_id": "7475607b-c3ea-4afe-a465-1c11c5c09985",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": {
+        "parent_id": "44620d02-8b62-49ce-afe8-1ea8f15e0ec5",
+        "identifier": "exhaust-fan",
+        "instance": "motion-detection-enabled-exhaust-fan"
+      },
+      "type": "switch",
+      "on": {
+        "motion-detection-enabled-exhaust-fan": {
+          "function_class": "toggle",
+          "function_instance": "motion-detection-enabled-exhaust-fan",
+          "on": true
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    },
+    "44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-motion-sensor-led": {
+      "metadevice": "44620d02-8b62-49ce-afe8-1ea8f15e0ec5",
+      "available": true,
+      "device_information": {
+        "device_class": "switch",
+        "default_image": "exhaust-fan-icon",
+        "default_name": "Exhaust Fan",
+        "manufacturer": "Commercial Electric",
+        "model": "",
+        "name": "R3 Closet - motion-sensor-led",
+        "parent_id": "7475607b-c3ea-4afe-a465-1c11c5c09985",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": {
+        "parent_id": "44620d02-8b62-49ce-afe8-1ea8f15e0ec5",
+        "identifier": "exhaust-fan",
+        "instance": "motion-sensor-led"
+      },
+      "type": "switch",
+      "on": {
+        "motion-sensor-led": {
+          "function_class": "toggle",
+          "function_instance": "motion-sensor-led",
+          "on": true
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    },
+    "44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-speaker-power": {
+      "metadevice": "44620d02-8b62-49ce-afe8-1ea8f15e0ec5",
+      "available": true,
+      "device_information": {
+        "device_class": "switch",
+        "default_image": "exhaust-fan-icon",
+        "default_name": "Exhaust Fan",
+        "manufacturer": "Commercial Electric",
+        "model": "",
+        "name": "R3 Closet - speaker-power",
+        "parent_id": "7475607b-c3ea-4afe-a465-1c11c5c09985",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": {
+        "parent_id": "44620d02-8b62-49ce-afe8-1ea8f15e0ec5",
+        "identifier": "exhaust-fan",
+        "instance": "speaker-power"
+      },
+      "type": "switch",
+      "on": {
+        "speaker-power": {
+          "function_class": "toggle",
+          "function_instance": "speaker-power",
+          "on": true
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  }
+}

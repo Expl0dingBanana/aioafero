@@ -1,0 +1,41 @@
+cloud ebda9f3b-05bc-4764-a9f7-e2d52f707130 available=false
+  devices ebda9f3b-05bc-4764-a9f7-e2d52f707130 available: true -> false
+  lights ebda9f3b-05bc-4764-a9f7-e2d52f707130 available: true -> false
+cloud ebda9f3b-05bc-4764-a9f7-e2d52f707130 power|gang-1="on"
+  lights ebda9f3b-05bc-4764-a9f7-e2d52f707130 on on: false -> true
+cloud ebda9f3b-05bc-4764-a9f7-e2d52f707130 fade-duration|gang-1-fade-off=60
+  nothing
+cloud ebda9f3b-05bc-4764-a9f7-e2d52f707130 brightness|gang-1=1
+  lights ebda9f3b-05bc-4764-a9f7-e2d52f707130 dimming brightness: 100 -> 1
+cloud ebda9f3b-05bc-4764-a9f7-e2d52f707130 timer|gang-1=1440
+  nothing
+cloud ebda9f3b-05bc-4764-a9f7-e2d52f707130 double-press-behavior|gang-1-on-brightness=0
+  nothing
+cloud ebda9f3b-05bc-4764-a9f7-e2d52f707130 trim|gang-1-high-trim=50
+  nothing
+cloud ebda9f3b-05bc-4764-a9f7-e2d52f707130 double-press-behavior|gang-1-off-brightness=0
+  nothing
+cloud ebda9f3b-05bc-4764-a9f7-e2d52f707130 double-press-behavior|gang-1-off-brightness=100
+  nothing
+cloud ebda9f3b-05bc-4764-a9f7-e2d52f707130 max-on-time|gang-1=1440
+  nothing
+cloud ebda9f3b-05bc-4764-a9f7-e2d52f707130 led-configuration="off"
+  nothing
+cloud ebda9f3b-05bc-4764-a9f7-e2d52f707130 led-configuration="on"
+  nothing
+cloud ebda9f3b-05bc-4764-a9f7-e2d52f707130 fade-duration|gang-1-fade-on=60
+  nothing
+cloud ebda9f3b-05bc-4764-a9f7-e2d52f707130 trim|gang-1-low-trim=0
+  nothing
+cloud ebda9f3b-05bc-4764-a9f7-e2d52f707130 trim|gang-1-low-trim=50
+  nothing
+call lights ebda9f3b-05bc-4764-a9f7-e2d52f707130 turn_on()
+  sent put ebda9f3b-05bc-4764-a9f7-e2d52f707130/state power|gang-1="on"
+  lights ebda9f3b-05bc-4764-a9f7-e2d52f707130 on on: false -> true
+call lights ebda9f3b-05bc-4764-a9f7-e2d52f707130 turn_off()
+  nothing
+call lights ebda9f3b-05bc-4764-a9f7-e2d52f707130 set_brightness(brightness=42)
+  sent put ebda9f3b-05bc-4764-a9f7-e2d52f707130/state power|gang-1="on"
+  sent put ebda9f3b-05bc-4764-a9f7-e2d52f707130/state brightness|gang-1=42
+  lights ebda9f3b-05bc-4764-a9f7-e2d52f707130 dimming brightness: 100 -> 42
+  lights ebda9f3b-05bc-4764-a9f7-e2d52f707130 on on: false -> true

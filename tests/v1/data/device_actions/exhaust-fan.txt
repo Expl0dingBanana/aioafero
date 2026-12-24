@@ -1,0 +1,146 @@
+cloud 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 available=false
+  devices 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 available: true -> false
+  exhaust_fans 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 available: true -> false
+  switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-humidity-detection-enabled available: true -> false
+  switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-humidity-sensor-led available: true -> false
+  switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-motion-detection-enabled-exhaust-fan available: true -> false
+  switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-motion-sensor-led available: true -> false
+  switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-speaker-power available: true -> false
+cloud 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 motion-detection|motion-detection="no-motion"
+  exhaust_fans 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 binary_sensors motion-detection|motion-detection current_value: "motion-detected" -> "no-motion"
+  exhaust_fans 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 binary_sensors motion-detection|motion-detection is_on: true -> false
+cloud 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 toggle|humidity-sensor-led="on"
+  switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-humidity-sensor-led on humidity-sensor-led on: false -> true
+cloud 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 toggle|motion-sensor-led="off"
+  switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-motion-sensor-led on motion-sensor-led on: true -> false
+cloud 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 auto-off-timer|auto-off=60
+  exhaust_fans 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 numbers auto-off-timer|auto-off value: 1200 -> 60
+cloud 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 auto-off-timer|auto-off=1800
+  exhaust_fans 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 numbers auto-off-timer|auto-off value: 1200 -> 1800
+cloud 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 toggle|humidity-detection-enabled="on"
+  switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-humidity-detection-enabled on humidity-detection-enabled on: false -> true
+cloud 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 humidity-threshold-met|humidity-threshold-met="above-threshold"
+  exhaust_fans 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 binary_sensors humidity-threshold-met|humidity-threshold-met current_value: "below-threshold" -> "above-threshold"
+  exhaust_fans 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 binary_sensors humidity-threshold-met|humidity-threshold-met is_on: false -> true
+cloud 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 motion-action|exhaust-fan="both"
+  exhaust_fans 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 selects motion-action|exhaust-fan selected: "light" -> "both"
+cloud 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 motion-action|exhaust-fan="fan"
+  exhaust_fans 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 selects motion-action|exhaust-fan selected: "light" -> "fan"
+cloud 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 sensitivity|humidity-sensitivity="5-high"
+  exhaust_fans 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 selects sensitivity|humidity-sensitivity selected: "3-medium" -> "5-high"
+cloud 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 sensitivity|humidity-sensitivity="4-medium-high"
+  exhaust_fans 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 selects sensitivity|humidity-sensitivity selected: "3-medium" -> "4-medium-high"
+cloud 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 sensitivity|humidity-sensitivity="2-low-medium"
+  exhaust_fans 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 selects sensitivity|humidity-sensitivity selected: "3-medium" -> "2-low-medium"
+cloud 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 sensitivity|humidity-sensitivity="1-low"
+  exhaust_fans 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 selects sensitivity|humidity-sensitivity selected: "3-medium" -> "1-low"
+cloud 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 toggle|speaker-power="off"
+  switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-speaker-power on speaker-power on: true -> false
+cloud 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 power|primary="off"
+  nothing
+cloud 44620d02-8b62-49ce-afe8-1ea8f15e0ec5 toggle|motion-detection-enabled-exhaust-fan="off"
+  switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-motion-detection-enabled-exhaust-fan on motion-detection-enabled-exhaust-fan on: true -> false
+cloud 239cad23-b667-49a3-b11a-a077beb50e80 available=false
+  fans 239cad23-b667-49a3-b11a-a077beb50e80 available: true -> false
+cloud 239cad23-b667-49a3-b11a-a077beb50e80 fan-runtime-below-threshold=1
+  nothing
+cloud 239cad23-b667-49a3-b11a-a077beb50e80 fan-runtime-below-threshold=30
+  nothing
+cloud 239cad23-b667-49a3-b11a-a077beb50e80 power|fan-power="on"
+  fans 239cad23-b667-49a3-b11a-a077beb50e80 on on: false -> true
+cloud 239cad23-b667-49a3-b11a-a077beb50e80 fan-speed|exhaust-fan-speed="fan-speed-2-050"
+  fans 239cad23-b667-49a3-b11a-a077beb50e80 speed speed: 100 -> 50
+cloud c6627fad-38a3-4643-928c-bb03c801f717 available=false
+  lights c6627fad-38a3-4643-928c-bb03c801f717 available: true -> false
+cloud c6627fad-38a3-4643-928c-bb03c801f717 brightness=1
+  lights c6627fad-38a3-4643-928c-bb03c801f717 dimming brightness: 50 -> 1
+cloud c6627fad-38a3-4643-928c-bb03c801f717 brightness=100
+  lights c6627fad-38a3-4643-928c-bb03c801f717 dimming brightness: 50 -> 100
+cloud c6627fad-38a3-4643-928c-bb03c801f717 color-mode="night-light"
+  lights c6627fad-38a3-4643-928c-bb03c801f717 color_mode mode: "white" -> "night-light"
+cloud c6627fad-38a3-4643-928c-bb03c801f717 color-mode="color"
+  lights c6627fad-38a3-4643-928c-bb03c801f717 color_mode mode: "white" -> "color"
+cloud c6627fad-38a3-4643-928c-bb03c801f717 power|light-power="off"
+  lights c6627fad-38a3-4643-928c-bb03c801f717 on on: true -> false
+cloud c6627fad-38a3-4643-928c-bb03c801f717 color-temperature=2700
+  lights c6627fad-38a3-4643-928c-bb03c801f717 color_temperature temperature: 3500 -> 2700
+cloud c6627fad-38a3-4643-928c-bb03c801f717 color-temperature=6500
+  lights c6627fad-38a3-4643-928c-bb03c801f717 color_temperature temperature: 3500 -> 6500
+cloud c6627fad-38a3-4643-928c-bb03c801f717 color-rgb={"color-rgb": {"b": 30, "g": 20, "r": 10}}
+  lights c6627fad-38a3-4643-928c-bb03c801f717 color blue: 0 -> 30
+  lights c6627fad-38a3-4643-928c-bb03c801f717 color green: 0 -> 20
+  lights c6627fad-38a3-4643-928c-bb03c801f717 color red: 255 -> 10
+call fans 239cad23-b667-49a3-b11a-a077beb50e80 turn_on()
+  sent put 239cad23-b667-49a3-b11a-a077beb50e80/state power|fan-power="on"
+  fans 239cad23-b667-49a3-b11a-a077beb50e80 on on: false -> true
+call fans 239cad23-b667-49a3-b11a-a077beb50e80 turn_off()
+  nothing
+call fans 239cad23-b667-49a3-b11a-a077beb50e80 set_speed(speed=0)
+  nothing
+call fans 239cad23-b667-49a3-b11a-a077beb50e80 set_speed(speed=34)
+  sent put 239cad23-b667-49a3-b11a-a077beb50e80/state power|fan-power="on"
+  sent put 239cad23-b667-49a3-b11a-a077beb50e80/state fan-speed|exhaust-fan-speed="fan-speed-2-050"
+  fans 239cad23-b667-49a3-b11a-a077beb50e80 on on: false -> true
+  fans 239cad23-b667-49a3-b11a-a077beb50e80 speed speed: 100 -> 50
+call fans 239cad23-b667-49a3-b11a-a077beb50e80 set_speed(speed=100)
+  sent put 239cad23-b667-49a3-b11a-a077beb50e80/state power|fan-power="on"
+  fans 239cad23-b667-49a3-b11a-a077beb50e80 on on: false -> true
+call fans 239cad23-b667-49a3-b11a-a077beb50e80 set_direction(forward=True)
+  nothing
+call fans 239cad23-b667-49a3-b11a-a077beb50e80 set_direction(forward=False)
+  nothing
+call fans 239cad23-b667-49a3-b11a-a077beb50e80 set_preset(preset=True)
+  sent put 239cad23-b667-49a3-b11a-a077beb50e80/state power|fan-power="on"
+  fans 239cad23-b667-49a3-b11a-a077beb50e80 on on: false -> true
+call fans 239cad23-b667-49a3-b11a-a077beb50e80 set_preset(preset=False)
+  sent put 239cad23-b667-49a3-b11a-a077beb50e80/state power|fan-power="on"
+  fans 239cad23-b667-49a3-b11a-a077beb50e80 on on: false -> true
+call lights c6627fad-38a3-4643-928c-bb03c801f717 turn_on()
+  nothing
+call lights c6627fad-38a3-4643-928c-bb03c801f717 turn_off()
+  sent put c6627fad-38a3-4643-928c-bb03c801f717/state power|light-power="off"
+  lights c6627fad-38a3-4643-928c-bb03c801f717 on on: true -> false
+call lights c6627fad-38a3-4643-928c-bb03c801f717 set_brightness(brightness=42)
+  sent put c6627fad-38a3-4643-928c-bb03c801f717/state brightness=42
+  lights c6627fad-38a3-4643-928c-bb03c801f717 dimming brightness: 50 -> 42
+call lights c6627fad-38a3-4643-928c-bb03c801f717 set_color_temperature(temperature=2700)
+  sent put c6627fad-38a3-4643-928c-bb03c801f717/state color-temperature="2700"
+  lights c6627fad-38a3-4643-928c-bb03c801f717 color_temperature temperature: 3500 -> 2700
+call lights c6627fad-38a3-4643-928c-bb03c801f717 set_color_temperature(temperature=6500)
+  sent put c6627fad-38a3-4643-928c-bb03c801f717/state color-temperature="6500"
+  lights c6627fad-38a3-4643-928c-bb03c801f717 color_temperature temperature: 3500 -> 6500
+call lights c6627fad-38a3-4643-928c-bb03c801f717 set_rgb(red=10, green=20, blue=30)
+  sent put c6627fad-38a3-4643-928c-bb03c801f717/state color-rgb={"color-rgb": {"b": 30, "g": 20, "r": 10}}
+  sent put c6627fad-38a3-4643-928c-bb03c801f717/state color-mode="color"
+  lights c6627fad-38a3-4643-928c-bb03c801f717 color blue: 0 -> 30
+  lights c6627fad-38a3-4643-928c-bb03c801f717 color green: 0 -> 20
+  lights c6627fad-38a3-4643-928c-bb03c801f717 color red: 255 -> 10
+  lights c6627fad-38a3-4643-928c-bb03c801f717 color_mode mode: "white" -> "color"
+call lights c6627fad-38a3-4643-928c-bb03c801f717 set_white(brightness=42)
+  sent put c6627fad-38a3-4643-928c-bb03c801f717/state brightness=42
+  lights c6627fad-38a3-4643-928c-bb03c801f717 dimming brightness: 50 -> 42
+call switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-humidity-detection-enabled turn_on(instance='humidity-detection-enabled')
+  sent put 44620d02-8b62-49ce-afe8-1ea8f15e0ec5/state toggle|humidity-detection-enabled="on"
+  switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-humidity-detection-enabled on humidity-detection-enabled on: false -> true
+call switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-humidity-detection-enabled turn_off(instance='humidity-detection-enabled')
+  nothing
+call switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-humidity-sensor-led turn_on(instance='humidity-sensor-led')
+  sent put 44620d02-8b62-49ce-afe8-1ea8f15e0ec5/state toggle|humidity-sensor-led="on"
+  switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-humidity-sensor-led on humidity-sensor-led on: false -> true
+call switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-humidity-sensor-led turn_off(instance='humidity-sensor-led')
+  nothing
+call switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-motion-detection-enabled-exhaust-fan turn_on(instance='motion-detection-enabled-exhaust-fan')
+  nothing
+call switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-motion-detection-enabled-exhaust-fan turn_off(instance='motion-detection-enabled-exhaust-fan')
+  sent put 44620d02-8b62-49ce-afe8-1ea8f15e0ec5/state toggle|motion-detection-enabled-exhaust-fan="off"
+  switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-motion-detection-enabled-exhaust-fan on motion-detection-enabled-exhaust-fan on: true -> false
+call switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-motion-sensor-led turn_on(instance='motion-sensor-led')
+  nothing
+call switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-motion-sensor-led turn_off(instance='motion-sensor-led')
+  sent put 44620d02-8b62-49ce-afe8-1ea8f15e0ec5/state toggle|motion-sensor-led="off"
+  switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-motion-sensor-led on motion-sensor-led on: true -> false
+call switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-speaker-power turn_on(instance='speaker-power')
+  nothing
+call switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-speaker-power turn_off(instance='speaker-power')
+  sent put 44620d02-8b62-49ce-afe8-1ea8f15e0ec5/state toggle|speaker-power="off"
+  switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-speaker-power on speaker-power on: true -> false

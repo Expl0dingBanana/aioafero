@@ -1,0 +1,20 @@
+cloud 89d12e53-2c38-46b3-af2a-ced1ccc04c39 available=false
+  devices 89d12e53-2c38-46b3-af2a-ced1ccc04c39 available: true -> false
+  switches 89d12e53-2c38-46b3-af2a-ced1ccc04c39 available: true -> false
+cloud 89d12e53-2c38-46b3-af2a-ced1ccc04c39 abc-state="receiver-key-mismatch"
+  nothing
+cloud 89d12e53-2c38-46b3-af2a-ced1ccc04c39 abc-state="receiver-initialized"
+  nothing
+cloud 89d12e53-2c38-46b3-af2a-ced1ccc04c39 abc-state="transmitter-initialized"
+  nothing
+cloud 89d12e53-2c38-46b3-af2a-ced1ccc04c39 power="on"
+  switches 89d12e53-2c38-46b3-af2a-ced1ccc04c39 on None on: false -> true
+cloud 89d12e53-2c38-46b3-af2a-ced1ccc04c39 timer=1440
+  nothing
+cloud 89d12e53-2c38-46b3-af2a-ced1ccc04c39 battery-level=0
+  devices 89d12e53-2c38-46b3-af2a-ced1ccc04c39 sensors battery-level value: 100 -> 0
+call switches 89d12e53-2c38-46b3-af2a-ced1ccc04c39 turn_on(instance=None)
+  sent put 89d12e53-2c38-46b3-af2a-ced1ccc04c39/state power="on"
+  switches 89d12e53-2c38-46b3-af2a-ced1ccc04c39 on None on: false -> true
+call switches 89d12e53-2c38-46b3-af2a-ced1ccc04c39 turn_off(instance=None)
+  nothing

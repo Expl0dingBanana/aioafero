@@ -2,6 +2,17 @@
 Changelog
 =========
 
+Version 9.7.0
+=============
+
+ * Fix thermostat alerts (``filter-replacement``, ``max-temp-exceeded`` and
+   ``min-temp-exceeded``) keeping the value they had when the device was
+   discovered. Polls and Conclave pushes now update them.
+ * A sensor that is missing when a device is discovered and reported later no
+   longer raises ``KeyError``, which dropped that update of the device.
+ * Fix fans that report a speed of zero (``fan-speed-6-000``). The update raised
+   ``ValueError``, and such a fan was missing if it did so when discovered.
+
 Version 9.6.0
 =============
 

@@ -1,0 +1,115 @@
+cloud a1b2c3d4-0000-4000-8000-00000000c0de available=false
+  devices a1b2c3d4-0000-4000-8000-00000000c0de available: true -> false
+  lights a1b2c3d4-0000-4000-8000-00000000c0de available: true -> false
+cloud a1b2c3d4-0000-4000-8000-00000000c0de restore-values="not-restored"
+  nothing
+cloud a1b2c3d4-0000-4000-8000-00000000c0de restore-values="restored"
+  nothing
+cloud a1b2c3d4-0000-4000-8000-00000000c0de color-rgb={"color-rgb": {"b": 30, "g": 20, "r": 10}}
+  lights a1b2c3d4-0000-4000-8000-00000000c0de color blue: 0 -> 30
+  lights a1b2c3d4-0000-4000-8000-00000000c0de color green: 255 -> 20
+  lights a1b2c3d4-0000-4000-8000-00000000c0de color red: 255 -> 10
+cloud a1b2c3d4-0000-4000-8000-00000000c0de color-temperature=2700
+  lights a1b2c3d4-0000-4000-8000-00000000c0de color_temperature temperature: 3000 -> 2700
+cloud a1b2c3d4-0000-4000-8000-00000000c0de color-temperature=6500
+  lights a1b2c3d4-0000-4000-8000-00000000c0de color_temperature temperature: 3000 -> 6500
+cloud a1b2c3d4-0000-4000-8000-00000000c0de color-individual|custom="custom-3"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de color_individual slot: "custom-1" -> "custom-3"
+cloud a1b2c3d4-0000-4000-8000-00000000c0de color-individual|custom="custom-2"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de color_individual slot: "custom-1" -> "custom-2"
+cloud a1b2c3d4-0000-4000-8000-00000000c0de color-sequence|custom="moonlight"
+  nothing
+cloud a1b2c3d4-0000-4000-8000-00000000c0de color-sequence|custom="getting-ready"
+  nothing
+cloud a1b2c3d4-0000-4000-8000-00000000c0de color-sequence|custom="nightlight"
+  nothing
+cloud a1b2c3d4-0000-4000-8000-00000000c0de color-sequence|custom="clarity"
+  nothing
+cloud a1b2c3d4-0000-4000-8000-00000000c0de color-sequence|custom="dinner-party"
+  nothing
+cloud a1b2c3d4-0000-4000-8000-00000000c0de color-sequence|custom="chill"
+  nothing
+cloud a1b2c3d4-0000-4000-8000-00000000c0de color-sequence|custom="sleep"
+  nothing
+cloud a1b2c3d4-0000-4000-8000-00000000c0de color-sequence|custom="wake-up"
+  nothing
+cloud a1b2c3d4-0000-4000-8000-00000000c0de color-sequence|preset="hanukkah"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de effect effect: "rainbow" -> "hanukkah"
+cloud a1b2c3d4-0000-4000-8000-00000000c0de color-sequence|preset="cross-faded"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de effect effect: "rainbow" -> "cross-faded"
+cloud a1b2c3d4-0000-4000-8000-00000000c0de color-sequence|preset="rainbow-roll"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de effect effect: "rainbow" -> "rainbow-roll"
+cloud a1b2c3d4-0000-4000-8000-00000000c0de color-sequence|preset="may-tricks"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de effect effect: "rainbow" -> "may-tricks"
+cloud a1b2c3d4-0000-4000-8000-00000000c0de color-sequence|preset="st-patricks-day"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de effect effect: "rainbow" -> "st-patricks-day"
+cloud a1b2c3d4-0000-4000-8000-00000000c0de color-sequence|preset="vote-of-confidence-six"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de effect effect: "rainbow" -> "vote-of-confidence-six"
+cloud a1b2c3d4-0000-4000-8000-00000000c0de color-sequence|preset="easter-eggs-six"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de effect effect: "rainbow" -> "easter-eggs-six"
+cloud a1b2c3d4-0000-4000-8000-00000000c0de color-sequence|preset="penguin-disco"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de effect effect: "rainbow" -> "penguin-disco"
+cloud a1b2c3d4-0000-4000-8000-00000000c0de power="off"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de on on: true -> false
+cloud a1b2c3d4-0000-4000-8000-00000000c0de speed|color-sequence=-10
+  lights a1b2c3d4-0000-4000-8000-00000000c0de numbers speed|color-sequence value: 0 -> -10
+cloud a1b2c3d4-0000-4000-8000-00000000c0de speed|color-sequence=10
+  lights a1b2c3d4-0000-4000-8000-00000000c0de numbers speed|color-sequence value: 0 -> 10
+cloud a1b2c3d4-0000-4000-8000-00000000c0de brightness=1
+  lights a1b2c3d4-0000-4000-8000-00000000c0de dimming brightness: 100 -> 1
+cloud a1b2c3d4-0000-4000-8000-00000000c0de color-mode="music-sync"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de color_mode mode: "white" -> "music-sync"
+cloud a1b2c3d4-0000-4000-8000-00000000c0de color-mode="individual"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de color_mode mode: "white" -> "individual"
+cloud a1b2c3d4-0000-4000-8000-00000000c0de color-mode="sequence"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de color_mode mode: "white" -> "sequence"
+cloud a1b2c3d4-0000-4000-8000-00000000c0de color-mode="color"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de color_mode mode: "white" -> "color"
+call lights a1b2c3d4-0000-4000-8000-00000000c0de turn_on()
+  nothing
+call lights a1b2c3d4-0000-4000-8000-00000000c0de turn_off()
+  sent put a1b2c3d4-0000-4000-8000-00000000c0de/state power="off"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de on on: true -> false
+call lights a1b2c3d4-0000-4000-8000-00000000c0de set_brightness(brightness=42)
+  sent put a1b2c3d4-0000-4000-8000-00000000c0de/state brightness=42
+  lights a1b2c3d4-0000-4000-8000-00000000c0de dimming brightness: 100 -> 42
+call lights a1b2c3d4-0000-4000-8000-00000000c0de set_color_temperature(temperature=2700)
+  sent put a1b2c3d4-0000-4000-8000-00000000c0de/state color-temperature="2700"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de color_temperature temperature: 3000 -> 2700
+call lights a1b2c3d4-0000-4000-8000-00000000c0de set_color_temperature(temperature=6500)
+  sent put a1b2c3d4-0000-4000-8000-00000000c0de/state color-temperature="6500"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de color_temperature temperature: 3000 -> 6500
+call lights a1b2c3d4-0000-4000-8000-00000000c0de set_rgb(red=10, green=20, blue=30)
+  sent put a1b2c3d4-0000-4000-8000-00000000c0de/state color-rgb={"color-rgb": {"b": 30, "g": 20, "r": 10}}
+  sent put a1b2c3d4-0000-4000-8000-00000000c0de/state color-mode="color"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de color blue: 0 -> 30
+  lights a1b2c3d4-0000-4000-8000-00000000c0de color green: 255 -> 20
+  lights a1b2c3d4-0000-4000-8000-00000000c0de color red: 255 -> 10
+  lights a1b2c3d4-0000-4000-8000-00000000c0de color_mode mode: "white" -> "color"
+call lights a1b2c3d4-0000-4000-8000-00000000c0de set_white(brightness=42)
+  sent put a1b2c3d4-0000-4000-8000-00000000c0de/state brightness=42
+  lights a1b2c3d4-0000-4000-8000-00000000c0de dimming brightness: 100 -> 42
+call lights a1b2c3d4-0000-4000-8000-00000000c0de set_effect(effect='chill')
+  sent put a1b2c3d4-0000-4000-8000-00000000c0de/state color-mode="sequence"
+  sent put a1b2c3d4-0000-4000-8000-00000000c0de/state color-sequence|preset="custom"
+  sent put a1b2c3d4-0000-4000-8000-00000000c0de/state color-sequence|custom="chill"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de color_mode mode: "white" -> "sequence"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de effect effect: "rainbow" -> "chill"
+call lights a1b2c3d4-0000-4000-8000-00000000c0de set_effect(effect='christmas')
+  sent put a1b2c3d4-0000-4000-8000-00000000c0de/state color-mode="sequence"
+  sent put a1b2c3d4-0000-4000-8000-00000000c0de/state color-sequence|preset="christmas"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de color_mode mode: "white" -> "sequence"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de effect effect: "rainbow" -> "christmas"
+call lights a1b2c3d4-0000-4000-8000-00000000c0de activate_color_sequence_v2(slot='custom-1')
+  sent put a1b2c3d4-0000-4000-8000-00000000c0de/state color-mode="individual"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de color_mode mode: "white" -> "individual"
+call lights a1b2c3d4-0000-4000-8000-00000000c0de activate_color_sequence_v2(slot='custom-2')
+  sent put a1b2c3d4-0000-4000-8000-00000000c0de/state color-mode="individual"
+  sent put a1b2c3d4-0000-4000-8000-00000000c0de/state color-individual|custom="custom-2"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de color_individual slot: "custom-1" -> "custom-2"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de color_mode mode: "white" -> "individual"
+call lights a1b2c3d4-0000-4000-8000-00000000c0de activate_color_sequence_v2(slot='custom-3')
+  sent put a1b2c3d4-0000-4000-8000-00000000c0de/state color-mode="individual"
+  sent put a1b2c3d4-0000-4000-8000-00000000c0de/state color-individual|custom="custom-3"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de color_individual slot: "custom-1" -> "custom-3"
+  lights a1b2c3d4-0000-4000-8000-00000000c0de color_mode mode: "white" -> "individual"

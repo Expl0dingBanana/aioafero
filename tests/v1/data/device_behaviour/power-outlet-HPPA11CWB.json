@@ -1,0 +1,91 @@
+{
+  "devices": {
+    "0e1ea26e-c7b5-43c7-94b7-1e036d8ddc97": {
+      "metadevice": "0e1ea26e-c7b5-43c7-94b7-1e036d8ddc97",
+      "available": true,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "10a-indoor-plug-icon",
+        "default_name": "Indoor Plug",
+        "manufacturer": null,
+        "model": "HPPA11CWB",
+        "name": "friendly-device-0",
+        "parent_id": "ac4bb544-84a5-4bf4-9adf-6a4a7d3404ce",
+        "wifi_mac": "7d4bb039-674f-4d25-91d2-289a0342aba1",
+        "ble_mac": "2ef6777d-637f-4089-a31a-5e7c03572c49",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -42,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    }
+  },
+  "switches": {
+    "0e1ea26e-c7b5-43c7-94b7-1e036d8ddc97": {
+      "metadevice": "0e1ea26e-c7b5-43c7-94b7-1e036d8ddc97",
+      "available": true,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "10a-indoor-plug-icon",
+        "default_name": "Indoor Plug",
+        "manufacturer": null,
+        "model": "HPPA11CWB",
+        "name": "friendly-device-0",
+        "parent_id": "ac4bb544-84a5-4bf4-9adf-6a4a7d3404ce",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "switch",
+      "on": {
+        "None": {
+          "function_class": "power",
+          "function_instance": null,
+          "on": true
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    },
+    "e22f19d9-f367-485e-b368-5096b10ef359": {
+      "metadevice": "e22f19d9-f367-485e-b368-5096b10ef359",
+      "available": true,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "10a-indoor-plug-icon",
+        "default_name": "Indoor Plug",
+        "manufacturer": null,
+        "model": "HPPA11CWB",
+        "name": "friendly-device-1",
+        "parent_id": "ac4bb544-84a5-4bf4-9adf-6a4a7d3404ce",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "switch",
+      "on": {
+        "None": {
+          "function_class": "power",
+          "function_instance": null,
+          "on": true
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  }
+}

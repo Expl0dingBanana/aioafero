@@ -1,0 +1,111 @@
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 available=false
+  devices c12e2c2c-c009-41bb-963f-d4f3a77d6928 available: true -> false
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 available: true -> false
+  switches c12e2c2c-c009-41bb-963f-d4f3a77d6928-light-light-sensor-enabled available: true -> false
+  switches c12e2c2c-c009-41bb-963f-d4f3a77d6928-light-motion-detection-enabled available: true -> false
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 brightness=1
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 dimming brightness: 50 -> 1
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 brightness=100
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 dimming brightness: 50 -> 100
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 motion-detection|motion-detection="no-motion"
+  nothing
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 sensitivity|light-sensor-sensitivity="level-4"
+  nothing
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 sensitivity|light-sensor-sensitivity="level-3"
+  nothing
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 sensitivity|light-sensor-sensitivity="level-1"
+  nothing
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 toggle|light-sensor-enabled="off"
+  switches c12e2c2c-c009-41bb-963f-d4f3a77d6928-light-light-sensor-enabled on light-sensor-enabled on: true -> false
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 sensitivity|motion-sensitivity="more"
+  nothing
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 sensitivity|motion-sensitivity="least"
+  nothing
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 toggle|motion-detection-enabled="off"
+  switches c12e2c2c-c009-41bb-963f-d4f3a77d6928-light-motion-detection-enabled on motion-detection-enabled on: true -> false
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 restore-values="partial-restore"
+  nothing
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 restore-values="restored"
+  nothing
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 auto-off-timer|auto-off=5
+  nothing
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 auto-off-timer|auto-off=1800
+  nothing
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 color-rgb={"color-rgb": {"b": 30, "g": 20, "r": 10}}
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 color blue: 31 -> 30
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 color green: 243 -> 20
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 color red: 255 -> 10
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 color-sequence|custom="valentines-day"
+  nothing
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 color-sequence|custom="july-4th"
+  nothing
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 color-sequence|custom="christmas"
+  nothing
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 color-sequence|preset="jump-3"
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 effect effect: "fade-3" -> "jump-3"
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 color-sequence|preset="jump-7"
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 effect effect: "fade-3" -> "jump-7"
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 color-sequence|preset="fade-7"
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 effect effect: "fade-3" -> "fade-7"
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 color-sequence|preset="flash"
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 effect effect: "fade-3" -> "flash"
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 color-sequence|preset="custom"
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 effect effect: "fade-3" -> "rainbow"
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 power="on"
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 on on: false -> true
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 speed|color-sequence=-10
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 numbers speed|color-sequence value: 0 -> -10
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 speed|color-sequence=10
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 numbers speed|color-sequence value: 0 -> 10
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 color-mode="sequence"
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 color_mode mode: "white" -> "sequence"
+cloud c12e2c2c-c009-41bb-963f-d4f3a77d6928 color-mode="color"
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 color_mode mode: "white" -> "color"
+call lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 turn_on()
+  sent put c12e2c2c-c009-41bb-963f-d4f3a77d6928/state power="on"
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 on on: false -> true
+call lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 turn_off()
+  nothing
+call lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 set_brightness(brightness=42)
+  sent put c12e2c2c-c009-41bb-963f-d4f3a77d6928/state power="on"
+  sent put c12e2c2c-c009-41bb-963f-d4f3a77d6928/state brightness=42
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 dimming brightness: 50 -> 42
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 on on: false -> true
+call lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 set_rgb(red=10, green=20, blue=30)
+  sent put c12e2c2c-c009-41bb-963f-d4f3a77d6928/state power="on"
+  sent put c12e2c2c-c009-41bb-963f-d4f3a77d6928/state color-rgb={"color-rgb": {"b": 30, "g": 20, "r": 10}}
+  sent put c12e2c2c-c009-41bb-963f-d4f3a77d6928/state color-mode="color"
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 color blue: 31 -> 30
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 color green: 243 -> 20
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 color red: 255 -> 10
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 color_mode mode: "white" -> "color"
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 on on: false -> true
+call lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 set_white(brightness=42)
+  sent put c12e2c2c-c009-41bb-963f-d4f3a77d6928/state power="on"
+  sent put c12e2c2c-c009-41bb-963f-d4f3a77d6928/state color-mode="white"
+  sent put c12e2c2c-c009-41bb-963f-d4f3a77d6928/state brightness=42
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 dimming brightness: 50 -> 42
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 on on: false -> true
+call lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 set_effect(effect='christmas')
+  sent put c12e2c2c-c009-41bb-963f-d4f3a77d6928/state power="on"
+  sent put c12e2c2c-c009-41bb-963f-d4f3a77d6928/state color-mode="sequence"
+  sent put c12e2c2c-c009-41bb-963f-d4f3a77d6928/state color-sequence|preset="custom"
+  sent put c12e2c2c-c009-41bb-963f-d4f3a77d6928/state color-sequence|custom="christmas"
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 color_mode mode: "white" -> "sequence"
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 effect effect: "fade-3" -> "christmas"
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 on on: false -> true
+call lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 set_effect(effect='fade-3')
+  sent put c12e2c2c-c009-41bb-963f-d4f3a77d6928/state power="on"
+  sent put c12e2c2c-c009-41bb-963f-d4f3a77d6928/state color-mode="sequence"
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 color_mode mode: "white" -> "sequence"
+  lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 on on: false -> true
+call switches c12e2c2c-c009-41bb-963f-d4f3a77d6928-light-light-sensor-enabled turn_on(instance='light-sensor-enabled')
+  nothing
+call switches c12e2c2c-c009-41bb-963f-d4f3a77d6928-light-light-sensor-enabled turn_off(instance='light-sensor-enabled')
+  sent put c12e2c2c-c009-41bb-963f-d4f3a77d6928/state toggle|light-sensor-enabled="off"
+  switches c12e2c2c-c009-41bb-963f-d4f3a77d6928-light-light-sensor-enabled on light-sensor-enabled on: true -> false
+call switches c12e2c2c-c009-41bb-963f-d4f3a77d6928-light-motion-detection-enabled turn_on(instance='motion-detection-enabled')
+  nothing
+call switches c12e2c2c-c009-41bb-963f-d4f3a77d6928-light-motion-detection-enabled turn_off(instance='motion-detection-enabled')
+  sent put c12e2c2c-c009-41bb-963f-d4f3a77d6928/state toggle|motion-detection-enabled="off"
+  switches c12e2c2c-c009-41bb-963f-d4f3a77d6928-light-motion-detection-enabled on motion-detection-enabled on: true -> false

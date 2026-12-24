@@ -1,0 +1,137 @@
+{
+  "devices": {
+    "cc770a99-25da-4888-8a09-2a569da5be08": {
+      "metadevice": "cc770a99-25da-4888-8a09-2a569da5be08",
+      "available": true,
+      "device_information": {
+        "device_class": "thermostat",
+        "default_image": "leedarson-thermostat-icon",
+        "default_name": "Smart Thermostat",
+        "manufacturer": "Commercial Electric",
+        "model": "Smart Thermostat",
+        "name": "Home heat",
+        "parent_id": "bfdc5e8f-f457-4491-86dd-63ee07a6ecf9",
+        "wifi_mac": "9834e9e6-b8e8-459b-8c85-cd6fd8eca9cb",
+        "ble_mac": "94e548e2-77d7-4770-b282-a8282b1ec442",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -32,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    }
+  },
+  "thermostats": {
+    "cc770a99-25da-4888-8a09-2a569da5be08": {
+      "metadevice": "cc770a99-25da-4888-8a09-2a569da5be08",
+      "current_temperature": {
+        "function_class": "temperature",
+        "function_instance": "current-temp",
+        "temperature": 18.3
+      },
+      "fan_running": false,
+      "fan_mode": {
+        "function_class": "fan-mode",
+        "function_instance": null,
+        "mode": "auto",
+        "modes": ["auto", "intermittent", "on"]
+      },
+      "hvac_action": "off",
+      "hvac_mode": {
+        "function_class": "mode",
+        "function_instance": null,
+        "mode": "heat",
+        "previous_mode": "heat",
+        "supported_modes": ["fan", "heat", "off"],
+        "modes": ["auto", "cool", "fan", "heat", "off"]
+      },
+      "target_temperature_heating": {
+        "function_class": "temperature",
+        "function_instance": "heating-target",
+        "value": 18,
+        "min": 4,
+        "max": 32,
+        "step": 0.5
+      },
+      "target_temperature_cooling": {
+        "function_class": "temperature",
+        "function_instance": "cooling-target",
+        "value": 26.5,
+        "min": 10,
+        "max": 37,
+        "step": 0.5
+      },
+      "target_temperature_auto_heating": {
+        "function_class": "temperature",
+        "function_instance": "auto-heating-target",
+        "value": 18.5,
+        "min": 4,
+        "max": 32,
+        "step": 0.5
+      },
+      "target_temperature_auto_cooling": {
+        "function_class": "temperature",
+        "function_instance": "auto-cooling-target",
+        "value": 26.5,
+        "min": 10,
+        "max": 37,
+        "step": 0.5
+      },
+      "available": true,
+      "device_information": {
+        "device_class": "thermostat",
+        "default_image": "leedarson-thermostat-icon",
+        "default_name": "Smart Thermostat",
+        "manufacturer": "Commercial Electric",
+        "model": "Smart Thermostat",
+        "name": "Home heat",
+        "parent_id": "bfdc5e8f-f457-4491-86dd-63ee07a6ecf9",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "thermostat",
+      "safety_max_temp": {
+        "function_class": "temperature",
+        "function_instance": "safety-mode-max-temp",
+        "value": 36,
+        "min": 29.5,
+        "max": 37,
+        "step": 0.5
+      },
+      "safety_min_temp": {
+        "function_class": "temperature",
+        "function_instance": "safety-mode-min-temp",
+        "value": 4,
+        "min": 4,
+        "max": 13,
+        "step": 0.5
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {
+        "filter-replacement|None": {
+          "current_value": "not-needed",
+          "is_on": false
+        },
+        "max-temp-exceeded|None": {
+          "current_value": "normal",
+          "is_on": false
+        },
+        "min-temp-exceeded|None": {
+          "current_value": "normal",
+          "is_on": false
+        }
+      }
+    }
+  }
+}

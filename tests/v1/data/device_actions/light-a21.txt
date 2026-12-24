@@ -1,0 +1,88 @@
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be available=false
+  devices dd883754-e9f2-4c48-b755-09bf6ce776be available: true -> false
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be available: true -> false
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be color-temperature=2200
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be color_temperature temperature: 4000 -> 2200
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be color-temperature=6500
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be color_temperature temperature: 4000 -> 6500
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be brightness=1
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be dimming brightness: 50 -> 1
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be brightness=100
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be dimming brightness: 50 -> 100
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be speed|color-sequence=-10
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be numbers speed|color-sequence value: 0 -> -10
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be speed|color-sequence=10
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be numbers speed|color-sequence value: 0 -> 10
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be color-sequence|preset="flash"
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be effect effect: "getting-ready" -> "flash"
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be color-sequence|preset="fade-3"
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be effect effect: "getting-ready" -> "fade-3"
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be color-sequence|preset="fade-7"
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be effect effect: "getting-ready" -> "fade-7"
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be color-sequence|preset="jump-3"
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be effect effect: "getting-ready" -> "jump-3"
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be color-sequence|preset="jump-7"
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be effect effect: "getting-ready" -> "jump-7"
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be color-rgb={"color-rgb": {"b": 30, "g": 20, "r": 10}}
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be color green: 255 -> 20
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be color red: 232 -> 10
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be power="off"
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be on on: true -> false
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be restore-values="restored"
+  nothing
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be restore-values="not-restored"
+  nothing
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be color-sequence|custom="sleep"
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be effect effect: "getting-ready" -> "sleep"
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be color-sequence|custom="july-4th"
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be effect effect: "getting-ready" -> "july-4th"
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be color-sequence|custom="clarity"
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be effect effect: "getting-ready" -> "clarity"
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be color-sequence|custom="focus"
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be effect effect: "getting-ready" -> "focus"
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be color-sequence|custom="wake-up"
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be effect effect: "getting-ready" -> "wake-up"
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be color-sequence|custom="rainbow"
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be effect effect: "getting-ready" -> "rainbow"
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be color-sequence|custom="chill"
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be effect effect: "getting-ready" -> "chill"
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be color-sequence|custom="dinner-party"
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be effect effect: "getting-ready" -> "dinner-party"
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be color-mode="sequence"
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be color_mode mode: "white" -> "sequence"
+cloud dd883754-e9f2-4c48-b755-09bf6ce776be color-mode="color"
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be color_mode mode: "white" -> "color"
+call lights dd883754-e9f2-4c48-b755-09bf6ce776be turn_on()
+  nothing
+call lights dd883754-e9f2-4c48-b755-09bf6ce776be turn_off()
+  sent put dd883754-e9f2-4c48-b755-09bf6ce776be/state power="off"
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be on on: true -> false
+call lights dd883754-e9f2-4c48-b755-09bf6ce776be set_brightness(brightness=42)
+  sent put dd883754-e9f2-4c48-b755-09bf6ce776be/state brightness=42
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be dimming brightness: 50 -> 42
+call lights dd883754-e9f2-4c48-b755-09bf6ce776be set_color_temperature(temperature=2200)
+  sent put dd883754-e9f2-4c48-b755-09bf6ce776be/state color-temperature="2200"
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be color_temperature temperature: 4000 -> 2200
+call lights dd883754-e9f2-4c48-b755-09bf6ce776be set_color_temperature(temperature=6500)
+  sent put dd883754-e9f2-4c48-b755-09bf6ce776be/state color-temperature="6500"
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be color_temperature temperature: 4000 -> 6500
+call lights dd883754-e9f2-4c48-b755-09bf6ce776be set_rgb(red=10, green=20, blue=30)
+  sent put dd883754-e9f2-4c48-b755-09bf6ce776be/state color-rgb={"color-rgb": {"b": 30, "g": 20, "r": 10}}
+  sent put dd883754-e9f2-4c48-b755-09bf6ce776be/state color-mode="color"
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be color green: 255 -> 20
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be color red: 232 -> 10
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be color_mode mode: "white" -> "color"
+call lights dd883754-e9f2-4c48-b755-09bf6ce776be set_white(brightness=42)
+  sent put dd883754-e9f2-4c48-b755-09bf6ce776be/state brightness=42
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be dimming brightness: 50 -> 42
+call lights dd883754-e9f2-4c48-b755-09bf6ce776be set_effect(effect='fade-3')
+  sent put dd883754-e9f2-4c48-b755-09bf6ce776be/state color-mode="sequence"
+  sent put dd883754-e9f2-4c48-b755-09bf6ce776be/state color-sequence|preset="fade-3"
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be color_mode mode: "white" -> "sequence"
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be effect effect: "getting-ready" -> "fade-3"
+call lights dd883754-e9f2-4c48-b755-09bf6ce776be set_effect(effect='chill')
+  sent put dd883754-e9f2-4c48-b755-09bf6ce776be/state color-mode="sequence"
+  sent put dd883754-e9f2-4c48-b755-09bf6ce776be/state color-sequence|preset="custom"
+  sent put dd883754-e9f2-4c48-b755-09bf6ce776be/state color-sequence|custom="chill"
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be color_mode mode: "white" -> "sequence"
+  lights dd883754-e9f2-4c48-b755-09bf6ce776be effect effect: "getting-ready" -> "chill"

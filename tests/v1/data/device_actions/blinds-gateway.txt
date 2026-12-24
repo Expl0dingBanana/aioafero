@@ -1,0 +1,75 @@
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d available=false
+  blinds_gateways 2f513922-1b10-401a-8b6e-9a010de5766d available: true -> false
+  devices 2f513922-1b10-401a-8b6e-9a010de5766d available: true -> false
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d stop-moving="failure"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d stop-moving="zone-6"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d stop-moving="zone-5"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d stop-moving="zone-4"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d stop-moving="zone-3"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d stop-moving="zone-2"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d stop-moving="zone-1"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d clear-all-limits="failure"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d clear-all-limits="zone-6"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d clear-all-limits="zone-5"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d clear-all-limits="zone-4"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d clear-all-limits="zone-3"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d clear-all-limits="zone-2"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d clear-all-limits="zone-1"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d confirm-limit="failure"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d confirm-limit="zone-6"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d confirm-limit="zone-5"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d confirm-limit="zone-4"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d confirm-limit="zone-3"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d confirm-limit="zone-2"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d confirm-limit="zone-1"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d toggle-motor-reverse="failure"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d toggle-motor-reverse="zone-6"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d toggle-motor-reverse="zone-5"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d toggle-motor-reverse="zone-4"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d toggle-motor-reverse="zone-3"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d toggle-motor-reverse="zone-2"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d toggle-motor-reverse="zone-1"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d pair-zone="failure"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d pair-zone="zone-6"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d pair-zone="zone-5"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d pair-zone="zone-4"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d pair-zone="zone-3"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d pair-zone="zone-2"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d pair-zone="zone-1"
+  nothing
+cloud 2f513922-1b10-401a-8b6e-9a010de5766d status-leds="off"
+  nothing

@@ -1,0 +1,59 @@
+cloud 5240e1d0-958e-4861-a9cd-d273943a0d64 available=false
+  dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 available: true -> false
+  devices 5240e1d0-958e-4861-a9cd-d273943a0d64 available: true -> false
+cloud 5240e1d0-958e-4861-a9cd-d273943a0d64 error|check-filter="alerting"
+  devices 5240e1d0-958e-4861-a9cd-d273943a0d64 binary_sensors error|check-filter current_value: "normal" -> "alerting"
+  devices 5240e1d0-958e-4861-a9cd-d273943a0d64 binary_sensors error|check-filter is_on: false -> true
+cloud 5240e1d0-958e-4861-a9cd-d273943a0d64 error|eeprom="alerting"
+  devices 5240e1d0-958e-4861-a9cd-d273943a0d64 binary_sensors error|eeprom current_value: "normal" -> "alerting"
+  devices 5240e1d0-958e-4861-a9cd-d273943a0d64 binary_sensors error|eeprom is_on: false -> true
+cloud 5240e1d0-958e-4861-a9cd-d273943a0d64 error|water-tray-full="alerting"
+  devices 5240e1d0-958e-4861-a9cd-d273943a0d64 binary_sensors error|water-tray-full current_value: "normal" -> "alerting"
+  devices 5240e1d0-958e-4861-a9cd-d273943a0d64 binary_sensors error|water-tray-full is_on: false -> true
+cloud 5240e1d0-958e-4861-a9cd-d273943a0d64 error|evaporator-temperature-sensor-failed="alerting"
+  devices 5240e1d0-958e-4861-a9cd-d273943a0d64 binary_sensors error|evaporator-temperature-sensor-failed current_value: "normal" -> "alerting"
+  devices 5240e1d0-958e-4861-a9cd-d273943a0d64 binary_sensors error|evaporator-temperature-sensor-failed is_on: false -> true
+cloud 5240e1d0-958e-4861-a9cd-d273943a0d64 error|indoor-temperature-sensor-failed="alerting"
+  devices 5240e1d0-958e-4861-a9cd-d273943a0d64 binary_sensors error|indoor-temperature-sensor-failed current_value: "normal" -> "alerting"
+  devices 5240e1d0-958e-4861-a9cd-d273943a0d64 binary_sensors error|indoor-temperature-sensor-failed is_on: false -> true
+cloud 5240e1d0-958e-4861-a9cd-d273943a0d64 humidity|current=0
+  dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 current_humidity: 48 -> 0
+cloud 5240e1d0-958e-4861-a9cd-d273943a0d64 humidity|current=100
+  dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 current_humidity: 48 -> 100
+cloud 5240e1d0-958e-4861-a9cd-d273943a0d64 humidity|target=35
+  dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 target_humidity value: 40 -> 35
+cloud 5240e1d0-958e-4861-a9cd-d273943a0d64 humidity|target=85
+  dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 target_humidity value: 40 -> 85
+cloud 5240e1d0-958e-4861-a9cd-d273943a0d64 pump="off"
+  dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 selects pump|None selected: "on" -> "off"
+cloud 5240e1d0-958e-4861-a9cd-d273943a0d64 timer=1440
+  nothing
+cloud 5240e1d0-958e-4861-a9cd-d273943a0d64 fan-speed|dehumidifier-fan-speed="fan-speed-2-050"
+  dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 selects fan-speed|dehumidifier-fan-speed selected: "fan-speed-2-100" -> "fan-speed-2-050"
+cloud 5240e1d0-958e-4861-a9cd-d273943a0d64 mode|dehumidifier-mode="comfort"
+  dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 mode mode: "set" -> "comfort"
+cloud 5240e1d0-958e-4861-a9cd-d273943a0d64 mode|dehumidifier-mode="dryer"
+  dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 mode mode: "set" -> "dryer"
+cloud 5240e1d0-958e-4861-a9cd-d273943a0d64 mode|dehumidifier-mode="continuous"
+  dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 mode mode: "set" -> "continuous"
+cloud 5240e1d0-958e-4861-a9cd-d273943a0d64 power="off"
+  dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 on on: true -> false
+call dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 turn_on()
+  nothing
+call dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 turn_off()
+  sent put 5240e1d0-958e-4861-a9cd-d273943a0d64/state power="off"
+  dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 on on: true -> false
+call dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 set_state(mode='comfort')
+  sent put 5240e1d0-958e-4861-a9cd-d273943a0d64/state mode|dehumidifier-mode="comfort"
+  dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 mode mode: "set" -> "comfort"
+call dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 set_state(mode='continuous')
+  sent put 5240e1d0-958e-4861-a9cd-d273943a0d64/state mode|dehumidifier-mode="continuous"
+  dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 mode mode: "set" -> "continuous"
+call dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 set_state(mode='dryer')
+  sent put 5240e1d0-958e-4861-a9cd-d273943a0d64/state mode|dehumidifier-mode="dryer"
+  dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 mode mode: "set" -> "dryer"
+call dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 set_state(mode='set')
+  nothing
+call dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 set_state(target_humidity=45)
+  sent put 5240e1d0-958e-4861-a9cd-d273943a0d64/state humidity|target=45
+  dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 target_humidity value: 40 -> 45

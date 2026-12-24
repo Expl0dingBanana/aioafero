@@ -1,0 +1,108 @@
+{
+  "devices": {
+    "a8a7815b-f60c-4f0a-8c9a-103724195c2f": {
+      "metadevice": "a8a7815b-f60c-4f0a-8c9a-103724195c2f",
+      "available": true,
+      "device_information": {
+        "device_class": "light",
+        "default_image": "ledup-grand-duchess-christmas-tree-icon",
+        "default_name": "Grand Duchess Christmas Tree",
+        "manufacturer": "Home Decorators Collection",
+        "model": "26LE31013, 26LE31014, 26LE31015, 26LE31016, 26LE31017, 26LE31018, 26LE31019, 26LE31020, 26LE31021",
+        "name": "Christmas Tree",
+        "parent_id": "cd2d6fa1-4a72-4129-8990-beec803e74fa",
+        "wifi_mac": "6f9634c6-cfa5-496e-995c-af355248d94a",
+        "ble_mac": "cf4bf4f0-fbfb-4423-abff-16301de00358",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -53,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    }
+  },
+  "lights": {
+    "a8a7815b-f60c-4f0a-8c9a-103724195c2f": {
+      "metadevice": "a8a7815b-f60c-4f0a-8c9a-103724195c2f",
+      "available": true,
+      "device_information": {
+        "device_class": "light",
+        "default_image": "ledup-grand-duchess-christmas-tree-icon",
+        "default_name": "Grand Duchess Christmas Tree",
+        "manufacturer": "Home Decorators Collection",
+        "model": "26LE31013, 26LE31014, 26LE31015, 26LE31016, 26LE31017, 26LE31018, 26LE31019, 26LE31020, 26LE31021",
+        "name": "Christmas Tree",
+        "parent_id": "cd2d6fa1-4a72-4129-8990-beec803e74fa",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "light",
+      "on": {
+        "function_class": "power",
+        "function_instance": null,
+        "on": true
+      },
+      "color": null,
+      "color_mode": {
+        "function_class": "color-mode",
+        "function_instance": null,
+        "mode": "sequence"
+      },
+      "color_modes": ["sequence"],
+      "color_mode_hints": null,
+      "color_temperature": null,
+      "dimming": {
+        "function_class": "brightness-presets",
+        "function_instance": null,
+        "brightness": 100,
+        "supported": [33, 66, 100],
+        "presets": {
+          "high": 100,
+          "low": 33,
+          "medium": 66
+        },
+        "ranges": {
+          "high": [67, 100],
+          "low": [1, 33],
+          "medium": [34, 66]
+        }
+      },
+      "effect": {
+        "function_class": "color-sequence",
+        "function_instance": "preset",
+        "effect": "steady-warm-white-mcu",
+        "effects": {
+          "preset": [
+            "demo-mcu",
+            "fast-flip-mcu",
+            "slow-color-variable-mcu",
+            "slow-fade-mcu",
+            "slow-fade-multi-mcu",
+            "slow-fade-warm-white-mcu",
+            "slow-flip-mcu",
+            "steady-multi-mcu",
+            "steady-warm-white-mcu",
+            "twinkle-warm-white-mcu"
+          ]
+        }
+      },
+      "supports_white": false,
+      "channels": {},
+      "color_sequence_v2": {},
+      "color_individual": null,
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  }
+}

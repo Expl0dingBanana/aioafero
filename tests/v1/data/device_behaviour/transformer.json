@@ -1,0 +1,86 @@
+{
+  "devices": {
+    "f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90": {
+      "metadevice": "f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90",
+      "available": true,
+      "device_information": {
+        "device_class": "landscape-transformer",
+        "default_image": "landscape-transformer-icon",
+        "default_name": "Transformer",
+        "manufacturer": "Hampton Bay",
+        "model": "HB-200-1215WIFIB",
+        "name": "friendly-device-6",
+        "parent_id": "1a6ac487-63bd-42a3-927d-66866eb641ac",
+        "wifi_mac": "e92c9189-9329-4d1f-bdca-2755b961dc09",
+        "ble_mac": "01e508b2-63f5-40b0-b6b6-04de31b3bf6a",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -51,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    }
+  },
+  "switches": {
+    "f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90": {
+      "metadevice": "f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90",
+      "available": true,
+      "device_information": {
+        "device_class": "landscape-transformer",
+        "default_image": "landscape-transformer-icon",
+        "default_name": "Transformer",
+        "manufacturer": "Hampton Bay",
+        "model": "HB-200-1215WIFIB",
+        "name": "friendly-device-6",
+        "parent_id": "1a6ac487-63bd-42a3-927d-66866eb641ac",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "switch",
+      "on": {
+        "None": {
+          "function_class": "power",
+          "function_instance": null,
+          "on": false
+        },
+        "zone-1": {
+          "function_class": "toggle",
+          "function_instance": "zone-1",
+          "on": false
+        },
+        "zone-2": {
+          "function_class": "toggle",
+          "function_instance": "zone-2",
+          "on": true
+        },
+        "zone-3": {
+          "function_class": "toggle",
+          "function_instance": "zone-3",
+          "on": false
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "output-voltage-switch": {
+          "value": 12,
+          "unit": "V"
+        },
+        "watts": {
+          "value": 0,
+          "unit": "W"
+        }
+      },
+      "binary_sensors": {}
+    }
+  }
+}

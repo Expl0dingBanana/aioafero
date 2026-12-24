@@ -1,0 +1,81 @@
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af available=false
+  devices b8e4fe3c-1342-4476-af6b-91d897ff94af available: true -> false
+  humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af available: true -> false
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af error|low-water-alert="alerting"
+  devices b8e4fe3c-1342-4476-af6b-91d897ff94af binary_sensors error|low-water-alert current_value: "normal" -> "alerting"
+  devices b8e4fe3c-1342-4476-af6b-91d897ff94af binary_sensors error|low-water-alert is_on: false -> true
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af error|humidifier-filter-replacement-needed="alerting"
+  devices b8e4fe3c-1342-4476-af6b-91d897ff94af binary_sensors error|humidifier-filter-replacement-needed current_value: "normal" -> "alerting"
+  devices b8e4fe3c-1342-4476-af6b-91d897ff94af binary_sensors error|humidifier-filter-replacement-needed is_on: false -> true
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af humidity|auto-target=30
+  humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af target_humidity value: 60 -> 30
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af humidity|auto-target=80
+  humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af target_humidity value: 60 -> 80
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af humidity|wellness-target="skin-hydration"
+  humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af selects humidity|wellness-target selected: "wellness-sleep" -> "skin-hydration"
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af humidity|wellness-target="cold-flu"
+  humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af selects humidity|wellness-target selected: "wellness-sleep" -> "cold-flu"
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af humidity|wellness-target="congestion-cough"
+  humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af selects humidity|wellness-target selected: "wellness-sleep" -> "congestion-cough"
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af error|water-tank-lifted="alerting"
+  devices b8e4fe3c-1342-4476-af6b-91d897ff94af binary_sensors error|water-tank-lifted current_value: "normal" -> "alerting"
+  devices b8e4fe3c-1342-4476-af6b-91d897ff94af binary_sensors error|water-tank-lifted is_on: false -> true
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af drying-mode="on"
+  nothing
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af humidity|current=0
+  humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af current_humidity: 58 -> 0
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af humidity|current=100
+  humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af current_humidity: 58 -> 100
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af power="off"
+  humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af on on: true -> false
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af error|tank-cleaning-needed="alerting"
+  devices b8e4fe3c-1342-4476-af6b-91d897ff94af binary_sensors error|tank-cleaning-needed current_value: "normal" -> "alerting"
+  devices b8e4fe3c-1342-4476-af6b-91d897ff94af binary_sensors error|tank-cleaning-needed is_on: false -> true
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af filter-reset="reset"
+  nothing
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af humidity|plant-care-target="cacti-succulents"
+  humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af selects humidity|plant-care-target selected: "adaptables" -> "cacti-succulents"
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af humidity|plant-care-target="sub-tropical"
+  humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af selects humidity|plant-care-target selected: "adaptables" -> "sub-tropical"
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af humidity|plant-care-target="tropical"
+  humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af selects humidity|plant-care-target selected: "adaptables" -> "tropical"
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af dark-mode="on"
+  humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af selects dark-mode|None selected: "off" -> "on"
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af mode|humidifier-mode="wellness"
+  humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af mode mode: "manual" -> "wellness"
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af mode|humidifier-mode="sleep"
+  humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af mode mode: "manual" -> "sleep"
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af mode|humidifier-mode="auto"
+  humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af mode mode: "manual" -> "auto"
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af mode|humidifier-mode="plant-care"
+  humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af mode mode: "manual" -> "plant-care"
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af power-off-timer=1440
+  nothing
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af atomization-level|humidifier="level-1"
+  humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af selects atomization-level|humidifier selected: "level-2" -> "level-1"
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af atomization-level|humidifier="level-3"
+  humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af selects atomization-level|humidifier selected: "level-2" -> "level-3"
+cloud b8e4fe3c-1342-4476-af6b-91d897ff94af indication|filter-drying-mode="active"
+  nothing
+call humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af turn_on()
+  nothing
+call humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af turn_off()
+  sent put b8e4fe3c-1342-4476-af6b-91d897ff94af/state power="off"
+  humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af on on: true -> false
+call humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af set_state(mode='auto')
+  sent put b8e4fe3c-1342-4476-af6b-91d897ff94af/state mode|humidifier-mode="auto"
+  humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af mode mode: "manual" -> "auto"
+call humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af set_state(mode='manual')
+  nothing
+call humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af set_state(mode='plant-care')
+  sent put b8e4fe3c-1342-4476-af6b-91d897ff94af/state mode|humidifier-mode="plant-care"
+  humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af mode mode: "manual" -> "plant-care"
+call humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af set_state(mode='sleep')
+  sent put b8e4fe3c-1342-4476-af6b-91d897ff94af/state mode|humidifier-mode="sleep"
+  humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af mode mode: "manual" -> "sleep"
+call humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af set_state(mode='wellness')
+  sent put b8e4fe3c-1342-4476-af6b-91d897ff94af/state mode|humidifier-mode="wellness"
+  humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af mode mode: "manual" -> "wellness"
+call humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af set_state(target_humidity=45)
+  sent put b8e4fe3c-1342-4476-af6b-91d897ff94af/state humidity|auto-target=45
+  humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af target_humidity value: 60 -> 45

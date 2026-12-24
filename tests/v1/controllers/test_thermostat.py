@@ -261,6 +261,46 @@ async def test_update_elem_no_prev_mode_change(mocked_controller):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("function_class", "value"),
+    [
+        ("filter-replacement", "replacement-needed"),
+        ("max-temp-exceeded", "alerting"),
+        ("min-temp-exceeded", "alerting"),
+    ],
+)
+async def test_poll_updates_alert(function_class, value, mocked_controller):
+    bridge = mocked_controller._bridge
+    device = utils.create_devices_from_data("thermostat.json")[0]
+    await bridge.generate_devices_from_data([device])
+    sensor = mocked_controller[thermostat_id].binary_sensors[f"{function_class}|None"]
+    assert not sensor.value
+    utils.modify_state(device, AferoState(functionClass=function_class, value=value))
+    await bridge.generate_devices_from_data([device])
+    assert sensor.value
+
+
+@pytest.mark.asyncio
+async def test_alert_missing_at_discovery(mocked_controller):
+    """An alert that shows up later does not block the other updates."""
+    bridge = mocked_controller._bridge
+    device = utils.create_devices_from_data("thermostat.json")[0]
+    complete = list(device.states)
+    device.states = [
+        state for state in complete if state.functionClass != "filter-replacement"
+    ]
+    await bridge.generate_devices_from_data([device])
+    thermostat = mocked_controller[thermostat_id]
+    device.states = complete
+    utils.modify_state(
+        device, AferoState(functionClass="max-temp-exceeded", value="alerting")
+    )
+    await bridge.generate_devices_from_data([device])
+    assert "filter-replacement|None" not in thermostat.binary_sensors
+    assert thermostat.binary_sensors["max-temp-exceeded|None"].value
+
+
+@pytest.mark.asyncio
 async def test_update_elem_no_updates(mocked_controller):
     await mocked_controller._bridge.events.generate_events_from_data(
         [utils.create_hs_raw_from_device(thermostat)]

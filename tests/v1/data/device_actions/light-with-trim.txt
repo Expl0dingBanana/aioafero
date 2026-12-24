@@ -1,0 +1,155 @@
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed available=true
+  devices d3e61c24-eca8-4f29-86b2-a8eec1d97fed available: false -> true
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main available: false -> true
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim available: false -> true
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed abc-state="transmitter-initialized-receiver-key-mismatch"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed abc-state="transmitter-and-receiver-initialized"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed abc-state="receiver-key-mismatch"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed abc-state="receiver-initialized"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed abc-state="transmitter-initialized"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed schedule-pause|active="on"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed vacation-mode-group="group-e"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed vacation-mode-group="group-d"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed vacation-mode-group="group-c"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed vacation-mode-group="group-b"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed vacation-mode-group="group-a"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed vacation-mode-group="opt-out"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed vacation-mode-enable="on"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed color-sequence|custom="diwali-fade"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed color-sequence|custom="cinco-de-mayo-fade"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed color-sequence|custom="hanukkah-fade"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed color-sequence|custom="st-patricks-day-fade"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed color-sequence|custom="easter-fade"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed color-sequence|custom="halloween-fade"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed color-sequence|custom="sound-to-sleep"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed color-sequence|custom="valentines-day"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed warm-dimming="enabled"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed reconstitution="hw-switching-disabled"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed reconstitution="disabled"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed restore-values="restored"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed restore-values="not-restored"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed power-off-timer=1440
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed brightness|global=1
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed power|global="off"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed color-mode|trim="sequence"
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim color_mode mode: "white" -> "sequence"
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed color-mode|trim="color"
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim color_mode mode: "white" -> "color"
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed color-rgb|trim={"color-rgb": {"b": 30, "g": 20, "r": 10}}
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim color blue: 0 -> 30
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim color green: 255 -> 20
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim color red: 255 -> 10
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed brightness|trim=1
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim dimming brightness: 100 -> 1
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed power|trim="on"
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim on on: false -> true
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed speed|color-sequence=-10
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed speed|color-sequence=10
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed color-sequence|preset="jump-3"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed color-sequence|preset="jump-7"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed color-sequence|preset="fade-3"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed color-sequence|preset="fade-7"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed color-sequence|preset="flash"
+  nothing
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed color-mode|main="circadian-rhythm"
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main color_mode mode: "white" -> "circadian-rhythm"
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed color-mode|main="sequence"
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main color_mode mode: "white" -> "sequence"
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed color-mode|main="color"
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main color_mode mode: "white" -> "color"
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed color-rgb|main={"color-rgb": {"b": 30, "g": 20, "r": 10}}
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main color blue: 0 -> 30
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main color green: 51 -> 20
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main color red: 255 -> 10
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed color-temperature|main=2700
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main color_temperature temperature: 3000 -> 2700
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed color-temperature|main=6500
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main color_temperature temperature: 3000 -> 6500
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed brightness|main=1
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main dimming brightness: 100 -> 1
+cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed power|main="off"
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main on on: true -> false
+call lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main turn_on()
+  nothing
+call lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main turn_off()
+  sent put d3e61c24-eca8-4f29-86b2-a8eec1d97fed/state power|main="off"
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main on on: true -> false
+call lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main set_brightness(brightness=42)
+  sent put d3e61c24-eca8-4f29-86b2-a8eec1d97fed/state brightness|main=42
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main dimming brightness: 100 -> 42
+call lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main set_color_temperature(temperature=2700)
+  sent put d3e61c24-eca8-4f29-86b2-a8eec1d97fed/state color-temperature|main="2700"
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main color_temperature temperature: 3000 -> 2700
+call lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main set_color_temperature(temperature=6500)
+  sent put d3e61c24-eca8-4f29-86b2-a8eec1d97fed/state color-temperature|main="6500"
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main color_temperature temperature: 3000 -> 6500
+call lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main set_rgb(red=10, green=20, blue=30)
+  sent put d3e61c24-eca8-4f29-86b2-a8eec1d97fed/state color-rgb|main={"color-rgb": {"b": 30, "g": 20, "r": 10}}
+  sent put d3e61c24-eca8-4f29-86b2-a8eec1d97fed/state color-mode|main="color"
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main color blue: 0 -> 30
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main color green: 51 -> 20
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main color red: 255 -> 10
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main color_mode mode: "white" -> "color"
+call lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main set_white(brightness=42)
+  sent put d3e61c24-eca8-4f29-86b2-a8eec1d97fed/state brightness|main=42
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main dimming brightness: 100 -> 42
+call lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim turn_on()
+  sent put d3e61c24-eca8-4f29-86b2-a8eec1d97fed/state power|trim="on"
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim on on: false -> true
+call lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim turn_off()
+  nothing
+call lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim set_brightness(brightness=42)
+  sent put d3e61c24-eca8-4f29-86b2-a8eec1d97fed/state power|trim="on"
+  sent put d3e61c24-eca8-4f29-86b2-a8eec1d97fed/state brightness|trim=42
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim dimming brightness: 100 -> 42
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim on on: false -> true
+call lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim set_rgb(red=10, green=20, blue=30)
+  sent put d3e61c24-eca8-4f29-86b2-a8eec1d97fed/state power|trim="on"
+  sent put d3e61c24-eca8-4f29-86b2-a8eec1d97fed/state color-rgb|trim={"color-rgb": {"b": 30, "g": 20, "r": 10}}
+  sent put d3e61c24-eca8-4f29-86b2-a8eec1d97fed/state color-mode|trim="color"
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim color blue: 0 -> 30
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim color green: 255 -> 20
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim color red: 255 -> 10
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim color_mode mode: "white" -> "color"
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim on on: false -> true
+call lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim set_white(brightness=42)
+  sent put d3e61c24-eca8-4f29-86b2-a8eec1d97fed/state power|trim="on"
+  sent put d3e61c24-eca8-4f29-86b2-a8eec1d97fed/state color-mode|trim="white"
+  sent put d3e61c24-eca8-4f29-86b2-a8eec1d97fed/state brightness|trim=42
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim dimming brightness: 100 -> 42
+  lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim on on: false -> true

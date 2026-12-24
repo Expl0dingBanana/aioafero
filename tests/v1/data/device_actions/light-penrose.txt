@@ -1,0 +1,130 @@
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 available=false
+  devices 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 available: true -> false
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 available: true -> false
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color-rgb={"color-rgb": {"b": 30, "g": 20, "r": 10}}
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color blue: 16 -> 30
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color green: 0 -> 20
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color red: 255 -> 10
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 abc-state="transmitter-initialized-receiver-key-mismatch"
+  nothing
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 abc-state="transmitter-and-receiver-initialized"
+  nothing
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 abc-state="receiver-key-mismatch"
+  nothing
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 abc-state="receiver-initialized"
+  nothing
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 abc-state="transmitter-initialized"
+  nothing
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 schedule-pause|active="on"
+  nothing
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 vacation-mode-group="group-e"
+  nothing
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 vacation-mode-group="group-d"
+  nothing
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 vacation-mode-group="group-c"
+  nothing
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 vacation-mode-group="group-b"
+  nothing
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 vacation-mode-group="group-a"
+  nothing
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 vacation-mode-group="opt-out"
+  nothing
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 vacation-mode-enable="on"
+  nothing
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color-sequence|custom="diwali-fade"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 effect effect: "rainbow" -> "diwali-fade"
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color-sequence|custom="cinco-de-mayo-fade"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 effect effect: "rainbow" -> "cinco-de-mayo-fade"
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color-sequence|custom="hanukkah-fade"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 effect effect: "rainbow" -> "hanukkah-fade"
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color-sequence|custom="st-patricks-day-fade"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 effect effect: "rainbow" -> "st-patricks-day-fade"
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color-sequence|custom="easter-fade"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 effect effect: "rainbow" -> "easter-fade"
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color-sequence|custom="halloween-fade"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 effect effect: "rainbow" -> "halloween-fade"
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color-sequence|custom="sound-to-sleep"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 effect effect: "rainbow" -> "sound-to-sleep"
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color-sequence|custom="valentines-day"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 effect effect: "rainbow" -> "valentines-day"
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 warm-dimming="enabled"
+  nothing
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 brightness-algorithm="quadratic"
+  nothing
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 brightness-algorithm="linear"
+  nothing
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 restore-values="not-restored"
+  nothing
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 restore-values="restored"
+  nothing
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 timer|main=1440
+  nothing
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 speed|color-sequence=-10
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 numbers speed|color-sequence value: 10 -> -10
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color-sequence|preset="jump-3"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 effect effect: "rainbow" -> "jump-3"
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color-sequence|preset="jump-7"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 effect effect: "rainbow" -> "jump-7"
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color-sequence|preset="fade-3"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 effect effect: "rainbow" -> "fade-3"
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color-sequence|preset="fade-7"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 effect effect: "rainbow" -> "fade-7"
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color-sequence|preset="flash"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 effect effect: "rainbow" -> "flash"
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color-mode="circadian-rhythm"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color_mode mode: "night-light" -> "circadian-rhythm"
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color-mode="sequence"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color_mode mode: "night-light" -> "sequence"
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color-mode="white"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color_mode mode: "night-light" -> "white"
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color-mode="color"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color_mode mode: "night-light" -> "color"
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color-temperature=2700
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color_temperature temperature: 3500 -> 2700
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color-temperature=6500
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color_temperature temperature: 3500 -> 6500
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 brightness=1
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 dimming brightness: 100 -> 1
+cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 power="off"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 on on: true -> false
+call lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 turn_on()
+  nothing
+call lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 turn_off()
+  sent put 8cf78a6c-98cd-4226-b5ff-47f3caf951d9/state power="off"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 on on: true -> false
+call lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 set_brightness(brightness=42)
+  sent put 8cf78a6c-98cd-4226-b5ff-47f3caf951d9/state brightness=42
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 dimming brightness: 100 -> 42
+call lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 set_color_temperature(temperature=2700)
+  sent put 8cf78a6c-98cd-4226-b5ff-47f3caf951d9/state color-mode="white"
+  sent put 8cf78a6c-98cd-4226-b5ff-47f3caf951d9/state color-temperature="2700"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color_mode mode: "night-light" -> "white"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color_temperature temperature: 3500 -> 2700
+call lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 set_color_temperature(temperature=6500)
+  sent put 8cf78a6c-98cd-4226-b5ff-47f3caf951d9/state color-mode="white"
+  sent put 8cf78a6c-98cd-4226-b5ff-47f3caf951d9/state color-temperature="6500"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color_mode mode: "night-light" -> "white"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color_temperature temperature: 3500 -> 6500
+call lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 set_rgb(red=10, green=20, blue=30)
+  sent put 8cf78a6c-98cd-4226-b5ff-47f3caf951d9/state color-rgb={"color-rgb": {"b": 30, "g": 20, "r": 10}}
+  sent put 8cf78a6c-98cd-4226-b5ff-47f3caf951d9/state color-mode="color"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color blue: 16 -> 30
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color green: 0 -> 20
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color red: 255 -> 10
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color_mode mode: "night-light" -> "color"
+call lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 set_white(brightness=42)
+  sent put 8cf78a6c-98cd-4226-b5ff-47f3caf951d9/state color-mode="white"
+  sent put 8cf78a6c-98cd-4226-b5ff-47f3caf951d9/state brightness=42
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color_mode mode: "night-light" -> "white"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 dimming brightness: 100 -> 42
+call lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 set_effect(effect='chill')
+  sent put 8cf78a6c-98cd-4226-b5ff-47f3caf951d9/state color-mode="sequence"
+  sent put 8cf78a6c-98cd-4226-b5ff-47f3caf951d9/state color-sequence|preset="custom"
+  sent put 8cf78a6c-98cd-4226-b5ff-47f3caf951d9/state color-sequence|custom="chill"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color_mode mode: "night-light" -> "sequence"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 effect effect: "rainbow" -> "chill"
+call lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 set_effect(effect='fade-3')
+  sent put 8cf78a6c-98cd-4226-b5ff-47f3caf951d9/state color-mode="sequence"
+  sent put 8cf78a6c-98cd-4226-b5ff-47f3caf951d9/state color-sequence|preset="fade-3"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 color_mode mode: "night-light" -> "sequence"
+  lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 effect effect: "rainbow" -> "fade-3"

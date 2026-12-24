@@ -1,0 +1,73 @@
+{
+  "blinds": {
+    "0f6c2326-d4db-483f-855a-13800b0a8291": {
+      "metadevice": "0f6c2326-d4db-483f-855a-13800b0a8291",
+      "available": true,
+      "device_information": {
+        "device_class": "blinds-zone",
+        "default_image": "blinds-zone-icon",
+        "default_name": "Zone 1",
+        "manufacturer": "Home Decorators Collection",
+        "model": "UMR3472RNLLF",
+        "name": "Office Blinds",
+        "parent_id": "0376e94f-8a60-4e1b-a582-3e17a47fa98c",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "blinds-zone",
+      "position": {
+        "function_class": "blinds-open",
+        "function_instance": "blinds-open-1",
+        "position": 100,
+        "min": 0,
+        "max": 100,
+        "step": 25
+      },
+      "commands": {
+        "clear-all-limits": ["clear"],
+        "confirm-limit": ["confirm"],
+        "move-coarse": ["down", "up"],
+        "move-fine": ["down", "up"],
+        "pair-zone": ["pair"],
+        "start-limit-mode": ["bottom", "top"],
+        "stop-moving": ["stop"],
+        "toggle-motor-reverse": ["toggle"]
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  },
+  "devices": {
+    "0f6c2326-d4db-483f-855a-13800b0a8291": {
+      "metadevice": "0f6c2326-d4db-483f-855a-13800b0a8291",
+      "available": true,
+      "device_information": {
+        "device_class": "blinds-zone",
+        "default_image": "blinds-zone-icon",
+        "default_name": "Zone 1",
+        "manufacturer": "Home Decorators Collection",
+        "model": "UMR3472RNLLF",
+        "name": "Office Blinds",
+        "parent_id": "0376e94f-8a60-4e1b-a582-3e17a47fa98c",
+        "wifi_mac": "9d2b4553-5b6d-4450-bf1d-add613d957d3",
+        "ble_mac": "5b0f86ef-d187-4679-b8b1-dc5bb0b35e12",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -39,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    }
+  }
+}

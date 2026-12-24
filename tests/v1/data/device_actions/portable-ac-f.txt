@@ -1,0 +1,60 @@
+cloud 67fc0e41-9e20-47b4-b015-cad08df65f7c available=false
+  devices 67fc0e41-9e20-47b4-b015-cad08df65f7c available: true -> false
+  portable_acs 67fc0e41-9e20-47b4-b015-cad08df65f7c available: true -> false
+  switches 67fc0e41-9e20-47b4-b015-cad08df65f7c-portable-ac-power available: true -> false
+cloud 67fc0e41-9e20-47b4-b015-cad08df65f7c error|water-tray-full="alerting"
+  devices 67fc0e41-9e20-47b4-b015-cad08df65f7c binary_sensors error|water-tray-full current_value: "normal" -> "alerting"
+  devices 67fc0e41-9e20-47b4-b015-cad08df65f7c binary_sensors error|water-tray-full is_on: false -> true
+cloud 67fc0e41-9e20-47b4-b015-cad08df65f7c error|indoor-coil-temperature-sensor-failed="alerting"
+  devices 67fc0e41-9e20-47b4-b015-cad08df65f7c binary_sensors error|indoor-coil-temperature-sensor-failed current_value: "normal" -> "alerting"
+  devices 67fc0e41-9e20-47b4-b015-cad08df65f7c binary_sensors error|indoor-coil-temperature-sensor-failed is_on: false -> true
+cloud 67fc0e41-9e20-47b4-b015-cad08df65f7c error|indoor-temperature-sensor-failed="alerting"
+  devices 67fc0e41-9e20-47b4-b015-cad08df65f7c binary_sensors error|indoor-temperature-sensor-failed current_value: "normal" -> "alerting"
+  devices 67fc0e41-9e20-47b4-b015-cad08df65f7c binary_sensors error|indoor-temperature-sensor-failed is_on: false -> true
+cloud 67fc0e41-9e20-47b4-b015-cad08df65f7c temperature-units="celsius"
+  nothing
+cloud 67fc0e41-9e20-47b4-b015-cad08df65f7c temperature|current-temp=-18
+  portable_acs 67fc0e41-9e20-47b4-b015-cad08df65f7c current_temperature temperature: 82 -> -18
+cloud 67fc0e41-9e20-47b4-b015-cad08df65f7c temperature|current-temp=53
+  portable_acs 67fc0e41-9e20-47b4-b015-cad08df65f7c current_temperature temperature: 82 -> 53
+cloud 67fc0e41-9e20-47b4-b015-cad08df65f7c temperature|cooling-target=16
+  portable_acs 67fc0e41-9e20-47b4-b015-cad08df65f7c target_temperature_cooling value: 60 -> 16
+cloud 67fc0e41-9e20-47b4-b015-cad08df65f7c temperature|cooling-target=30
+  portable_acs 67fc0e41-9e20-47b4-b015-cad08df65f7c target_temperature_cooling value: 60 -> 30
+cloud 67fc0e41-9e20-47b4-b015-cad08df65f7c continuous-fan="on"
+  nothing
+cloud 67fc0e41-9e20-47b4-b015-cad08df65f7c timer=1440
+  nothing
+cloud 67fc0e41-9e20-47b4-b015-cad08df65f7c sleep="on"
+  portable_acs 67fc0e41-9e20-47b4-b015-cad08df65f7c selects sleep|None selected: "off" -> "on"
+cloud 67fc0e41-9e20-47b4-b015-cad08df65f7c fan-speed|ac-fan-speed="fan-speed-2-100"
+  portable_acs 67fc0e41-9e20-47b4-b015-cad08df65f7c selects fan-speed|ac-fan-speed selected: "fan-speed-auto" -> "fan-speed-2-100"
+cloud 67fc0e41-9e20-47b4-b015-cad08df65f7c fan-speed|ac-fan-speed="fan-speed-2-050"
+  portable_acs 67fc0e41-9e20-47b4-b015-cad08df65f7c selects fan-speed|ac-fan-speed selected: "fan-speed-auto" -> "fan-speed-2-050"
+cloud 67fc0e41-9e20-47b4-b015-cad08df65f7c mode="fan"
+  portable_acs 67fc0e41-9e20-47b4-b015-cad08df65f7c hvac_mode mode: "auto-cool" -> "fan"
+cloud 67fc0e41-9e20-47b4-b015-cad08df65f7c mode="cool"
+  portable_acs 67fc0e41-9e20-47b4-b015-cad08df65f7c hvac_mode mode: "auto-cool" -> "cool"
+cloud 67fc0e41-9e20-47b4-b015-cad08df65f7c mode="dehumidify"
+  portable_acs 67fc0e41-9e20-47b4-b015-cad08df65f7c hvac_mode mode: "auto-cool" -> "dehumidify"
+cloud 67fc0e41-9e20-47b4-b015-cad08df65f7c power="on"
+  switches 67fc0e41-9e20-47b4-b015-cad08df65f7c-portable-ac-power on None on: false -> true
+call portable_acs 67fc0e41-9e20-47b4-b015-cad08df65f7c set_state(hvac_mode='auto-cool')
+  nothing
+call portable_acs 67fc0e41-9e20-47b4-b015-cad08df65f7c set_state(hvac_mode='cool')
+  sent put 67fc0e41-9e20-47b4-b015-cad08df65f7c/state mode="cool"
+  portable_acs 67fc0e41-9e20-47b4-b015-cad08df65f7c hvac_mode mode: "auto-cool" -> "cool"
+call portable_acs 67fc0e41-9e20-47b4-b015-cad08df65f7c set_state(hvac_mode='dehumidify')
+  sent put 67fc0e41-9e20-47b4-b015-cad08df65f7c/state mode="dehumidify"
+  portable_acs 67fc0e41-9e20-47b4-b015-cad08df65f7c hvac_mode mode: "auto-cool" -> "dehumidify"
+call portable_acs 67fc0e41-9e20-47b4-b015-cad08df65f7c set_state(hvac_mode='fan')
+  sent put 67fc0e41-9e20-47b4-b015-cad08df65f7c/state mode="fan"
+  portable_acs 67fc0e41-9e20-47b4-b015-cad08df65f7c hvac_mode mode: "auto-cool" -> "fan"
+call portable_acs 67fc0e41-9e20-47b4-b015-cad08df65f7c set_state(target_temperature=21)
+  sent put 67fc0e41-9e20-47b4-b015-cad08df65f7c/state temperature|cooling-target=21
+  portable_acs 67fc0e41-9e20-47b4-b015-cad08df65f7c target_temperature_cooling value: 60 -> 21
+call switches 67fc0e41-9e20-47b4-b015-cad08df65f7c-portable-ac-power turn_on(instance=None)
+  sent put 67fc0e41-9e20-47b4-b015-cad08df65f7c/state power="on"
+  switches 67fc0e41-9e20-47b4-b015-cad08df65f7c-portable-ac-power on None on: false -> true
+call switches 67fc0e41-9e20-47b4-b015-cad08df65f7c-portable-ac-power turn_off(instance=None)
+  nothing

@@ -346,14 +346,16 @@ class BaseResourcesController[AferoResource]:
         """
         if state.functionClass in self.ITEM_SENSORS:
             value, _ = await self.split_sensor_data(state)
-            if cur_item.sensors[state.functionClass].value != value:
-                cur_item.sensors[state.functionClass].value = value
+            sensor = cur_item.sensors.get(state.functionClass)
+            if sensor is not None and sensor.value != value:
+                sensor.value = value
                 return f"sensor-{state.functionClass}"
         elif state.functionClass in self.ITEM_BINARY_SENSORS:
             value, _ = await self.split_sensor_data(state)
             key = f"{state.functionClass}|{state.functionInstance}"
-            if cur_item.binary_sensors[key].current_value != value:
-                cur_item.binary_sensors[key].current_value = value
+            sensor = cur_item.binary_sensors.get(key)
+            if sensor is not None and sensor.current_value != value:
+                sensor.current_value = value
                 return f"binary-{key}"
         return None
 

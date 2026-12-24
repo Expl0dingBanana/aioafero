@@ -1,0 +1,157 @@
+{
+  "devices": {
+    "6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6": {
+      "metadevice": "6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6",
+      "available": true,
+      "device_information": {
+        "device_class": "light",
+        "default_image": "linear-light-icon",
+        "default_name": "Linear Light",
+        "manufacturer": "EcoSmart",
+        "model": "AL-TP-RGBCW-60-2116, AL-TP-RGBCW-60-2232",
+        "name": "Kitchen Counter Light 2",
+        "parent_id": "8ea01319-94e1-415a-bde7-fd78317aa822",
+        "wifi_mac": "daf4704c-23dc-4d20-8760-1762f772f08d",
+        "ble_mac": "c854e8ad-7878-432d-b3bc-9e3a231a1c3b",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -53,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    }
+  },
+  "lights": {
+    "6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6": {
+      "metadevice": "6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6",
+      "available": true,
+      "device_information": {
+        "device_class": "light",
+        "default_image": "linear-light-icon",
+        "default_name": "Linear Light",
+        "manufacturer": "EcoSmart",
+        "model": "AL-TP-RGBCW-60-2116, AL-TP-RGBCW-60-2232",
+        "name": "Kitchen Counter Light 2",
+        "parent_id": "8ea01319-94e1-415a-bde7-fd78317aa822",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "light",
+      "on": {
+        "function_class": "power",
+        "function_instance": "primary",
+        "on": true
+      },
+      "color": {
+        "function_class": "color-rgb",
+        "function_instance": null,
+        "red": 255,
+        "green": 11,
+        "blue": 0
+      },
+      "color_mode": {
+        "function_class": "color-mode",
+        "function_instance": null,
+        "mode": "mixed"
+      },
+      "color_modes": [
+        "circadian-rhythm",
+        "mixed",
+        "sequence",
+        "white",
+        "color"
+      ],
+      "color_mode_hints": null,
+      "color_temperature": {
+        "function_class": "color-temperature",
+        "function_instance": null,
+        "temperature": 2200,
+        "supported": [
+          2200, 2300, 2400, 2500, 2600, 2700, 2800, 2900, 3000, 3100, 3200,
+          3300, 3400, 3500, 3600, 3700, 3800, 3900, 4000, 4100, 4200, 4300,
+          4400, 4500, 4600, 4700, 4800, 4900, 5000, 5100, 5200, 5300, 5400,
+          5500, 5600, 5700, 5800, 5900, 6000, 6100, 6200, 6300, 6400, 6500
+        ],
+        "prefix": ""
+      },
+      "dimming": {
+        "function_class": "brightness",
+        "function_instance": "primary",
+        "brightness": 100,
+        "supported": [
+          1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+          21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
+          38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
+          55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71,
+          72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88,
+          89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100
+        ]
+      },
+      "effect": {
+        "function_class": "color-sequence",
+        "function_instance": "preset",
+        "effect": "cinco-de-mayo-fade",
+        "effects": {
+          "custom": [
+            "chill",
+            "christmas",
+            "cinco-de-mayo-fade",
+            "clarity",
+            "dinner-party",
+            "diwali-fade",
+            "easter-fade",
+            "focus",
+            "getting-ready",
+            "halloween-fade",
+            "hanukkah-fade",
+            "july-4th",
+            "moonlight",
+            "nightlight",
+            "rainbow",
+            "sleep",
+            "sound-to-sleep",
+            "st-patricks-day-fade",
+            "valentines-day",
+            "wake-up"
+          ],
+          "preset": ["fade-3", "fade-7", "flash", "jump-3", "jump-7"]
+        }
+      },
+      "supports_white": true,
+      "channels": {
+        "color": {
+          "brightness": 100,
+          "on": true
+        },
+        "white": {
+          "brightness": 100,
+          "on": true
+        }
+      },
+      "color_sequence_v2": {},
+      "color_individual": null,
+      "numbers": {
+        "speed|color-sequence": {
+          "value": 10,
+          "min": -10,
+          "max": 10,
+          "step": 1,
+          "name": "Effect Speed",
+          "unit": "speed"
+        }
+      },
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  }
+}

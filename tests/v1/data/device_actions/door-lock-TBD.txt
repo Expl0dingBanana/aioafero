@@ -1,0 +1,167 @@
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 available=false
+  devices 698e8a63-e8cb-4335-ba6b-83ca69d378f2 available: true -> false
+  locks 698e8a63-e8cb-4335-ba6b-83ca69d378f2 available: true -> false
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 admin-pin-status="wrong-pin"
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 admin-pin-status="pin-not-set"
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 keypad-unlock="lock-pin-10"
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 keypad-unlock="lock-pin-5"
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 keypad-unlock="lock-pin-2"
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 keypad-unlock="lock-pin-3"
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 keypad-unlock="admin-pin"
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 keypad-unlock="lock-pin-9"
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 keypad-unlock="lock-pin-4"
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 keypad-unlock="lock-pin-8"
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 vacation-mode="on"
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 auto-lock-delay=600
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 last-event="keypad-lock-success"
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 last-event="keypad-lock-fail"
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 last-event="voice-pin-unlock-success"
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 last-event="auto-lock-success"
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 last-event="app-unlock-success"
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 last-event="app-unlock-fail"
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 last-event="keypad-unlock-fail"
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 last-event="voice-pin-unlock-fail"
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 lock-control="unlocked"
+  locks 698e8a63-e8cb-4335-ba6b-83ca69d378f2 position position: "locked" -> "unlocked"
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 lock-control="unlocked", pushed
+  locks 6659e78e-bafc-410b-86af-2d77d97e72a4 position position: "locked" -> "unlocked"
+  locks 698e8a63-e8cb-4335-ba6b-83ca69d378f2 position position: "locked" -> "unlocked"
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 lock-control="locking"
+  locks 698e8a63-e8cb-4335-ba6b-83ca69d378f2 position position: "locked" -> "locking"
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 lock-control="locking", pushed
+  locks 6659e78e-bafc-410b-86af-2d77d97e72a4 position position: "locked" -> "locking"
+  locks 698e8a63-e8cb-4335-ba6b-83ca69d378f2 position position: "locked" -> "locking"
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 lock-control="unlocking"
+  locks 698e8a63-e8cb-4335-ba6b-83ca69d378f2 position position: "locked" -> "unlocking"
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 lock-control="unlocking", pushed
+  locks 6659e78e-bafc-410b-86af-2d77d97e72a4 position position: "locked" -> "unlocking"
+  locks 698e8a63-e8cb-4335-ba6b-83ca69d378f2 position position: "locked" -> "unlocking"
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 keypad-lockout-protection="off"
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 direction-check="start"
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 lock-sounds="off"
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 battery-level=0
+  devices 698e8a63-e8cb-4335-ba6b-83ca69d378f2 sensors battery-level value: 80 -> 0
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 battery-level=100
+  devices 698e8a63-e8cb-4335-ba6b-83ca69d378f2 sensors battery-level value: 80 -> 100
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 lock-direction="left"
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 lock-direction="unknown"
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 keypad-lockout="true"
+  nothing
+cloud 698e8a63-e8cb-4335-ba6b-83ca69d378f2 auto-lock="on"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 available=false
+  locks 6659e78e-bafc-410b-86af-2d77d97e72a4 available: true -> false
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 admin-pin-status="wrong-pin"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 admin-pin-status="pin-not-set"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 keypad-unlock="lock-pin-10"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 keypad-unlock="lock-pin-5"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 keypad-unlock="lock-pin-2"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 keypad-unlock="lock-pin-3"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 keypad-unlock="admin-pin"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 keypad-unlock="lock-pin-9"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 keypad-unlock="lock-pin-4"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 keypad-unlock="lock-pin-8"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 vacation-mode="on"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 auto-lock-delay=600
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 last-event="keypad-lock-success"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 last-event="keypad-lock-fail"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 last-event="voice-pin-unlock-success"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 last-event="auto-lock-success"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 last-event="app-unlock-success"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 last-event="app-unlock-fail"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 last-event="keypad-unlock-fail"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 last-event="voice-pin-unlock-fail"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 lock-control="unlocked"
+  locks 6659e78e-bafc-410b-86af-2d77d97e72a4 position position: "locked" -> "unlocked"
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 lock-control="unlocked", pushed
+  locks 6659e78e-bafc-410b-86af-2d77d97e72a4 position position: "locked" -> "unlocked"
+  locks 698e8a63-e8cb-4335-ba6b-83ca69d378f2 position position: "locked" -> "unlocked"
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 lock-control="locking"
+  locks 6659e78e-bafc-410b-86af-2d77d97e72a4 position position: "locked" -> "locking"
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 lock-control="locking", pushed
+  locks 6659e78e-bafc-410b-86af-2d77d97e72a4 position position: "locked" -> "locking"
+  locks 698e8a63-e8cb-4335-ba6b-83ca69d378f2 position position: "locked" -> "locking"
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 lock-control="unlocking"
+  locks 6659e78e-bafc-410b-86af-2d77d97e72a4 position position: "locked" -> "unlocking"
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 lock-control="unlocking", pushed
+  locks 6659e78e-bafc-410b-86af-2d77d97e72a4 position position: "locked" -> "unlocking"
+  locks 698e8a63-e8cb-4335-ba6b-83ca69d378f2 position position: "locked" -> "unlocking"
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 keypad-lockout-protection="off"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 direction-check="start"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 lock-sounds="off"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 battery-level=0
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 battery-level=0, pushed
+  devices 698e8a63-e8cb-4335-ba6b-83ca69d378f2 sensors battery-level value: 80 -> 0
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 battery-level=100
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 battery-level=100, pushed
+  devices 698e8a63-e8cb-4335-ba6b-83ca69d378f2 sensors battery-level value: 80 -> 100
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 lock-direction="left"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 lock-direction="unknown"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 keypad-lockout="true"
+  nothing
+cloud 6659e78e-bafc-410b-86af-2d77d97e72a4 auto-lock="on"
+  nothing
+call locks 6659e78e-bafc-410b-86af-2d77d97e72a4 lock()
+  sent put 6659e78e-bafc-410b-86af-2d77d97e72a4/state lock-control="locking"
+  locks 6659e78e-bafc-410b-86af-2d77d97e72a4 position position: "locked" -> "locking"
+call locks 6659e78e-bafc-410b-86af-2d77d97e72a4 unlock()
+  sent put 6659e78e-bafc-410b-86af-2d77d97e72a4/state lock-control="unlocking"
+  locks 6659e78e-bafc-410b-86af-2d77d97e72a4 position position: "locked" -> "unlocking"
+call locks 698e8a63-e8cb-4335-ba6b-83ca69d378f2 lock()
+  sent put 698e8a63-e8cb-4335-ba6b-83ca69d378f2/state lock-control="locking"
+  locks 698e8a63-e8cb-4335-ba6b-83ca69d378f2 position position: "locked" -> "locking"
+call locks 698e8a63-e8cb-4335-ba6b-83ca69d378f2 unlock()
+  sent put 698e8a63-e8cb-4335-ba6b-83ca69d378f2/state lock-control="unlocking"
+  locks 698e8a63-e8cb-4335-ba6b-83ca69d378f2 position position: "locked" -> "unlocking"

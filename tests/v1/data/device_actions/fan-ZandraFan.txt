@@ -1,0 +1,87 @@
+cloud 066c0e38-c49b-4f60-b805-486dc07cab74 available=false
+  fans 066c0e38-c49b-4f60-b805-486dc07cab74 available: true -> false
+cloud 066c0e38-c49b-4f60-b805-486dc07cab74 toggle|comfort-breeze="disabled"
+  fans 066c0e38-c49b-4f60-b805-486dc07cab74 preset enabled: true -> false
+cloud 066c0e38-c49b-4f60-b805-486dc07cab74 timer|fan-power=1440
+  fans 066c0e38-c49b-4f60-b805-486dc07cab74 numbers timer|fan-power value: 0 -> 1440
+cloud 066c0e38-c49b-4f60-b805-486dc07cab74 fan-speed|fan-speed="fan-speed-6-033"
+  fans 066c0e38-c49b-4f60-b805-486dc07cab74 speed speed: 50 -> 33
+cloud 066c0e38-c49b-4f60-b805-486dc07cab74 fan-speed|fan-speed="fan-speed-6-100"
+  fans 066c0e38-c49b-4f60-b805-486dc07cab74 speed speed: 50 -> 100
+cloud 066c0e38-c49b-4f60-b805-486dc07cab74 fan-speed|fan-speed="fan-speed-6-016"
+  fans 066c0e38-c49b-4f60-b805-486dc07cab74 speed speed: 50 -> 16
+cloud 066c0e38-c49b-4f60-b805-486dc07cab74 fan-speed|fan-speed="fan-speed-6-000"
+  fans 066c0e38-c49b-4f60-b805-486dc07cab74 speed speed: 50 -> 0
+cloud 066c0e38-c49b-4f60-b805-486dc07cab74 fan-speed|fan-speed="fan-speed-6-083"
+  fans 066c0e38-c49b-4f60-b805-486dc07cab74 speed speed: 50 -> 83
+cloud 066c0e38-c49b-4f60-b805-486dc07cab74 fan-speed|fan-speed="fan-speed-6-066"
+  fans 066c0e38-c49b-4f60-b805-486dc07cab74 speed speed: 50 -> 66
+cloud 066c0e38-c49b-4f60-b805-486dc07cab74 fan-reverse|fan-reverse="forward"
+  fans 066c0e38-c49b-4f60-b805-486dc07cab74 direction forward: false -> true
+cloud 066c0e38-c49b-4f60-b805-486dc07cab74 fan-reverse|fan-reverse="in-progress"
+  nothing
+cloud 066c0e38-c49b-4f60-b805-486dc07cab74 power|fan-power="off"
+  fans 066c0e38-c49b-4f60-b805-486dc07cab74 on on: true -> false
+cloud 3a0c5015-c19d-417f-8e08-e71cd5bc221b available=false
+  lights 3a0c5015-c19d-417f-8e08-e71cd5bc221b available: true -> false
+cloud 3a0c5015-c19d-417f-8e08-e71cd5bc221b power|light-power="off"
+  lights 3a0c5015-c19d-417f-8e08-e71cd5bc221b on on: true -> false
+cloud 3a0c5015-c19d-417f-8e08-e71cd5bc221b color-temperature="6500K"
+  lights 3a0c5015-c19d-417f-8e08-e71cd5bc221b color_temperature temperature: 3000 -> 6500
+cloud 3a0c5015-c19d-417f-8e08-e71cd5bc221b color-temperature="2700K"
+  lights 3a0c5015-c19d-417f-8e08-e71cd5bc221b color_temperature temperature: 3000 -> 2700
+cloud 3a0c5015-c19d-417f-8e08-e71cd5bc221b color-temperature="5000K"
+  lights 3a0c5015-c19d-417f-8e08-e71cd5bc221b color_temperature temperature: 3000 -> 5000
+cloud 3a0c5015-c19d-417f-8e08-e71cd5bc221b color-temperature="4000K"
+  lights 3a0c5015-c19d-417f-8e08-e71cd5bc221b color_temperature temperature: 3000 -> 4000
+cloud 3a0c5015-c19d-417f-8e08-e71cd5bc221b color-temperature="3500K"
+  lights 3a0c5015-c19d-417f-8e08-e71cd5bc221b color_temperature temperature: 3000 -> 3500
+cloud 3a0c5015-c19d-417f-8e08-e71cd5bc221b brightness=1
+  lights 3a0c5015-c19d-417f-8e08-e71cd5bc221b dimming brightness: 45 -> 1
+cloud 3a0c5015-c19d-417f-8e08-e71cd5bc221b brightness=100
+  lights 3a0c5015-c19d-417f-8e08-e71cd5bc221b dimming brightness: 45 -> 100
+cloud 76b2be4c-b684-4295-8594-6f13ee20a5c3 available=false
+  devices 76b2be4c-b684-4295-8594-6f13ee20a5c3 available: true -> false
+cloud 76b2be4c-b684-4295-8594-6f13ee20a5c3 error-flag|storage-error=true
+  nothing
+cloud 76b2be4c-b684-4295-8594-6f13ee20a5c3 power|primary="off"
+  nothing
+cloud 76b2be4c-b684-4295-8594-6f13ee20a5c3 error-flag|acz-error=true
+  nothing
+call fans 066c0e38-c49b-4f60-b805-486dc07cab74 turn_on()
+  nothing
+call fans 066c0e38-c49b-4f60-b805-486dc07cab74 turn_off()
+  sent put 066c0e38-c49b-4f60-b805-486dc07cab74/state power|fan-power="off"
+  fans 066c0e38-c49b-4f60-b805-486dc07cab74 on on: true -> false
+call fans 066c0e38-c49b-4f60-b805-486dc07cab74 set_speed(speed=0)
+  sent put 066c0e38-c49b-4f60-b805-486dc07cab74/state power|fan-power="off"
+  fans 066c0e38-c49b-4f60-b805-486dc07cab74 on on: true -> false
+call fans 066c0e38-c49b-4f60-b805-486dc07cab74 set_speed(speed=34)
+  sent put 066c0e38-c49b-4f60-b805-486dc07cab74/state fan-speed|fan-speed="fan-speed-6-050"
+call fans 066c0e38-c49b-4f60-b805-486dc07cab74 set_speed(speed=100)
+  sent put 066c0e38-c49b-4f60-b805-486dc07cab74/state fan-speed|fan-speed="fan-speed-6-100"
+  fans 066c0e38-c49b-4f60-b805-486dc07cab74 speed speed: 50 -> 100
+call fans 066c0e38-c49b-4f60-b805-486dc07cab74 set_direction(forward=True)
+  sent put 066c0e38-c49b-4f60-b805-486dc07cab74/state fan-reverse|fan-reverse="forward"
+  fans 066c0e38-c49b-4f60-b805-486dc07cab74 direction forward: false -> true
+call fans 066c0e38-c49b-4f60-b805-486dc07cab74 set_direction(forward=False)
+  nothing
+call fans 066c0e38-c49b-4f60-b805-486dc07cab74 set_preset(preset=True)
+  nothing
+call fans 066c0e38-c49b-4f60-b805-486dc07cab74 set_preset(preset=False)
+  sent put 066c0e38-c49b-4f60-b805-486dc07cab74/state toggle|comfort-breeze="disabled"
+  fans 066c0e38-c49b-4f60-b805-486dc07cab74 preset enabled: true -> false
+call lights 3a0c5015-c19d-417f-8e08-e71cd5bc221b turn_on()
+  nothing
+call lights 3a0c5015-c19d-417f-8e08-e71cd5bc221b turn_off()
+  sent put 3a0c5015-c19d-417f-8e08-e71cd5bc221b/state power|light-power="off"
+  lights 3a0c5015-c19d-417f-8e08-e71cd5bc221b on on: true -> false
+call lights 3a0c5015-c19d-417f-8e08-e71cd5bc221b set_brightness(brightness=42)
+  sent put 3a0c5015-c19d-417f-8e08-e71cd5bc221b/state brightness=42
+  lights 3a0c5015-c19d-417f-8e08-e71cd5bc221b dimming brightness: 45 -> 42
+call lights 3a0c5015-c19d-417f-8e08-e71cd5bc221b set_color_temperature(temperature=2700)
+  sent put 3a0c5015-c19d-417f-8e08-e71cd5bc221b/state color-temperature="2700K"
+  lights 3a0c5015-c19d-417f-8e08-e71cd5bc221b color_temperature temperature: 3000 -> 2700
+call lights 3a0c5015-c19d-417f-8e08-e71cd5bc221b set_color_temperature(temperature=6500)
+  sent put 3a0c5015-c19d-417f-8e08-e71cd5bc221b/state color-temperature="6500K"
+  lights 3a0c5015-c19d-417f-8e08-e71cd5bc221b color_temperature temperature: 3000 -> 6500
