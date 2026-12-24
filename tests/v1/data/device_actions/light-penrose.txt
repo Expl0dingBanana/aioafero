@@ -89,6 +89,8 @@ cloud 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 power="off"
   lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 on on: true -> false
 call lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 turn_on()
   nothing
+call lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 turn_on() after turn_off
+  sent put 8cf78a6c-98cd-4226-b5ff-47f3caf951d9/state power="on"
 call lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 turn_off()
   sent put 8cf78a6c-98cd-4226-b5ff-47f3caf951d9/state power="off"
   lights 8cf78a6c-98cd-4226-b5ff-47f3caf951d9 on on: true -> false

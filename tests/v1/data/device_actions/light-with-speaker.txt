@@ -66,6 +66,8 @@ cloud 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f brightness=100
   lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f dimming brightness: 30 -> 100
 call lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f turn_on()
   nothing
+call lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f turn_on() after turn_off
+  sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state power="on"
 call lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f turn_off()
   sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state power="off"
   lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f on on: true -> false
@@ -101,23 +103,56 @@ call lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f set_effect(effect='blue-green')
 call lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f activate_color_sequence_v2(slot='custom-1')
   sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state color-mode="individual"
   lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f color_mode mode: "white" -> "individual"
+call lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f set_color_sequence_v2(slot='custom-1', motion_speed=7)
+  sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state power="on"
+  sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state color-mode="individual"
+  sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state color-sequence-v2|custom-1={"color-sequence-v2": {"brightnessDepth": 100, "brightnessEffect": 0, "brightnessSpeed": 50, "frameBuffer": {"flags": 0, "framebuffer": [{"b": 255, "cct": 0, "colorBrightness": 100, "g": 0, "r": 136, "whiteBrightness": 0}, {"b": 255, "cct": 0, "colorBrightness": 100, "g": 0, "r": 255, "whiteBrightness": 0}]}, "headerFlags": 128, "id": 0, "motionEffect": 6, "motionSpeed": 7, "sequenceFlags": 0, "version": 1}}
+  sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state color-individual|custom="custom-1"
+  lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f color_mode mode: "white" -> "individual"
+  lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f color_sequence_v2 custom-1 motion_speed: 49 -> 7
 call lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f activate_color_sequence_v2(slot='custom-2')
   sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state color-mode="individual"
   sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state color-individual|custom="custom-2"
   lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f color_individual slot: "custom-1" -> "custom-2"
   lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f color_mode mode: "white" -> "individual"
+call lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f set_color_sequence_v2(slot='custom-2', motion_speed=7)
+  sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state power="on"
+  sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state color-mode="individual"
+  sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state color-sequence-v2|custom-2={"color-sequence-v2": {"brightnessDepth": 100, "brightnessEffect": 0, "brightnessSpeed": 50, "frameBuffer": {"flags": 0, "framebuffer": [{"b": 127, "cct": 0, "colorBrightness": 100, "g": 127, "r": 0, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 76, "r": 255, "whiteBrightness": 0}]}, "headerFlags": 128, "id": 0, "motionEffect": 0, "motionSpeed": 7, "sequenceFlags": 0, "version": 1}}
+  sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state color-individual|custom="custom-2"
+  lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f color_individual slot: "custom-1" -> "custom-2"
+  lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f color_mode mode: "white" -> "individual"
+  lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f color_sequence_v2 custom-2 motion_speed: 50 -> 7
 call lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f activate_color_sequence_v2(slot='custom-3')
   sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state color-mode="individual"
   sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state color-individual|custom="custom-3"
   lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f color_individual slot: "custom-1" -> "custom-3"
   lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f color_mode mode: "white" -> "individual"
+call lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f set_color_sequence_v2(slot='custom-3', motion_speed=7)
+  sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state power="on"
+  sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state color-mode="individual"
+  sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state color-sequence-v2|custom-3={"color-sequence-v2": {"brightnessDepth": 100, "brightnessEffect": 0, "brightnessSpeed": 50, "frameBuffer": {"flags": 0, "framebuffer": [{"b": 255, "cct": 0, "colorBrightness": 100, "g": 0, "r": 0, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 255, "r": 0, "whiteBrightness": 0}]}, "headerFlags": 128, "id": 0, "motionEffect": 0, "motionSpeed": 7, "sequenceFlags": 0, "version": 1}}
+  sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state color-individual|custom="custom-3"
+  lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f color_individual slot: "custom-1" -> "custom-3"
+  lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f color_mode mode: "white" -> "individual"
+  lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f color_sequence_v2 custom-3 motion_speed: 50 -> 7
 call lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f activate_color_sequence_v2(slot='custom-4')
   sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state color-mode="individual"
   sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state color-individual|custom="custom-4"
   lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f color_individual slot: "custom-1" -> "custom-4"
   lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f color_mode mode: "white" -> "individual"
+call lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f set_color_sequence_v2(slot='custom-4', motion_speed=7)
+  sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state power="on"
+  sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state color-mode="individual"
+  sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state color-sequence-v2|custom-4={"color-sequence-v2": {"brightnessDepth": 100, "brightnessEffect": 0, "brightnessSpeed": 50, "frameBuffer": {"flags": 0, "framebuffer": [{"b": 0, "cct": 0, "colorBrightness": 100, "g": 255, "r": 0, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 0, "r": 255, "whiteBrightness": 0}]}, "headerFlags": 128, "id": 0, "motionEffect": 0, "motionSpeed": 7, "sequenceFlags": 0, "version": 1}}
+  sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state color-individual|custom="custom-4"
+  lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f color_individual slot: "custom-1" -> "custom-4"
+  lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f color_mode mode: "white" -> "individual"
+  lights 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f color_sequence_v2 custom-4 motion_speed: 50 -> 7
 call switches 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f-light-speaker-power turn_on(instance='speaker-power')
   sent put 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f/state toggle|speaker-power="on"
   switches 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f-light-speaker-power on speaker-power on: false -> true
 call switches 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f-light-speaker-power turn_off(instance='speaker-power')
+  nothing
+call switches 3bec6eaa-3d87-4f3c-a065-a2b32f87c39f-light-speaker-power turn_off(instance='speaker-power') after turn_on
   nothing

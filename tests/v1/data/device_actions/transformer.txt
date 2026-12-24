@@ -26,8 +26,12 @@ call switches f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90 turn_on(instance=None)
   switches f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90 on None on: false -> true
 call switches f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90 turn_off(instance=None)
   nothing
+call switches f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90 turn_off(instance=None) after turn_on
+  sent put f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90/state power="off"
 call switches f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90 turn_on(instance='zone-2')
   nothing
+call switches f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90 turn_on(instance='zone-2') after turn_off
+  sent put f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90/state power="on"
 call switches f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90 turn_off(instance='zone-2')
   sent put f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90/state toggle|zone-2="off"
   switches f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90 on zone-2 on: true -> false
@@ -36,8 +40,12 @@ call switches f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90 turn_on(instance='zone-3')
   switches f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90 on zone-3 on: false -> true
 call switches f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90 turn_off(instance='zone-3')
   nothing
+call switches f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90 turn_off(instance='zone-3') after turn_on
+  sent put f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90/state power="off"
 call switches f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90 turn_on(instance='zone-1')
   sent put f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90/state toggle|zone-1="on"
   switches f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90 on zone-1 on: false -> true
 call switches f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90 turn_off(instance='zone-1')
   nothing
+call switches f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90 turn_off(instance='zone-1') after turn_on
+  sent put f9aa07e9-a4ce-46b4-b6bc-ad3bc070bc90/state power="off"

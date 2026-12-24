@@ -40,6 +40,8 @@ cloud 5240e1d0-958e-4861-a9cd-d273943a0d64 power="off"
   dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 on on: true -> false
 call dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 turn_on()
   nothing
+call dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 turn_on() after turn_off
+  sent put 5240e1d0-958e-4861-a9cd-d273943a0d64/state power="on"
 call dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 turn_off()
   sent put 5240e1d0-958e-4861-a9cd-d273943a0d64/state power="off"
   dehumidifiers 5240e1d0-958e-4861-a9cd-d273943a0d64 on on: true -> false

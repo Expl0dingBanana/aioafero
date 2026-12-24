@@ -68,13 +68,19 @@ call valves 60eb18c9-8510-4bcd-be3f-493dfb351268 turn_on(instance='spigot-1')
   valves 60eb18c9-8510-4bcd-be3f-493dfb351268 open spigot-1 open: false -> true
 call valves 60eb18c9-8510-4bcd-be3f-493dfb351268 turn_off(instance='spigot-1')
   nothing
+call valves 60eb18c9-8510-4bcd-be3f-493dfb351268 turn_off(instance='spigot-1') after turn_on
+  sent put 60eb18c9-8510-4bcd-be3f-493dfb351268/state power="off"
 call valves 60eb18c9-8510-4bcd-be3f-493dfb351268 turn_on(instance=None)
   sent put 60eb18c9-8510-4bcd-be3f-493dfb351268/state power="on"
   valves 60eb18c9-8510-4bcd-be3f-493dfb351268 open None open: false -> true
 call valves 60eb18c9-8510-4bcd-be3f-493dfb351268 turn_off(instance=None)
   nothing
+call valves 60eb18c9-8510-4bcd-be3f-493dfb351268 turn_off(instance=None) after turn_on
+  sent put 60eb18c9-8510-4bcd-be3f-493dfb351268/state power="off"
 call valves 60eb18c9-8510-4bcd-be3f-493dfb351268 turn_on(instance='spigot-2')
   nothing
+call valves 60eb18c9-8510-4bcd-be3f-493dfb351268 turn_on(instance='spigot-2') after turn_off
+  sent put 60eb18c9-8510-4bcd-be3f-493dfb351268/state power="on"
 call valves 60eb18c9-8510-4bcd-be3f-493dfb351268 turn_off(instance='spigot-2')
   sent put 60eb18c9-8510-4bcd-be3f-493dfb351268/state toggle|spigot-2="off"
   valves 60eb18c9-8510-4bcd-be3f-493dfb351268 open spigot-2 open: true -> false
@@ -83,13 +89,19 @@ call valves c2943f90-d2e6-48c7-a636-a86bd317ec36 turn_on(instance='spigot-1')
   valves c2943f90-d2e6-48c7-a636-a86bd317ec36 open spigot-1 open: false -> true
 call valves c2943f90-d2e6-48c7-a636-a86bd317ec36 turn_off(instance='spigot-1')
   nothing
+call valves c2943f90-d2e6-48c7-a636-a86bd317ec36 turn_off(instance='spigot-1') after turn_on
+  sent put c2943f90-d2e6-48c7-a636-a86bd317ec36/state power="off"
 call valves c2943f90-d2e6-48c7-a636-a86bd317ec36 turn_on(instance=None)
   sent put c2943f90-d2e6-48c7-a636-a86bd317ec36/state power="on"
   valves c2943f90-d2e6-48c7-a636-a86bd317ec36 open None open: false -> true
 call valves c2943f90-d2e6-48c7-a636-a86bd317ec36 turn_off(instance=None)
   nothing
+call valves c2943f90-d2e6-48c7-a636-a86bd317ec36 turn_off(instance=None) after turn_on
+  sent put c2943f90-d2e6-48c7-a636-a86bd317ec36/state power="off"
 call valves c2943f90-d2e6-48c7-a636-a86bd317ec36 turn_on(instance='spigot-2')
   nothing
+call valves c2943f90-d2e6-48c7-a636-a86bd317ec36 turn_on(instance='spigot-2') after turn_off
+  sent put c2943f90-d2e6-48c7-a636-a86bd317ec36/state power="on"
 call valves c2943f90-d2e6-48c7-a636-a86bd317ec36 turn_off(instance='spigot-2')
   sent put c2943f90-d2e6-48c7-a636-a86bd317ec36/state toggle|spigot-2="off"
   valves c2943f90-d2e6-48c7-a636-a86bd317ec36 open spigot-2 open: true -> false

@@ -1,0 +1,299 @@
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 available=false
+  devices 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 available: true -> false
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 available: true -> false
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 song-id|alarm="preset-13"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects song-id|alarm selected: "preset-01" -> "preset-13"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 song-id|alarm="preset-02"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects song-id|alarm selected: "preset-01" -> "preset-02"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 song-id|alarm="preset-12"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects song-id|alarm selected: "preset-01" -> "preset-12"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 song-id|alarm="preset-07"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects song-id|alarm selected: "preset-01" -> "preset-07"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 song-id|alarm="preset-06"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects song-id|alarm selected: "preset-01" -> "preset-06"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 song-id|alarm="preset-05"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects song-id|alarm selected: "preset-01" -> "preset-05"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 song-id|alarm="preset-09"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects song-id|alarm selected: "preset-01" -> "preset-09"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 song-id|alarm="preset-10"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects song-id|alarm selected: "preset-01" -> "preset-10"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 volume|exit-delay-stay="volume-03"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects volume|exit-delay-stay selected: "volume-01" -> "volume-03"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 volume|exit-delay-stay="volume-00"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects volume|exit-delay-stay selected: "volume-01" -> "volume-00"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 volume|exit-delay-stay="volume-04"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects volume|exit-delay-stay selected: "volume-01" -> "volume-04"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 volume|exit-delay-stay="volume-02"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects volume|exit-delay-stay selected: "volume-01" -> "volume-02"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-2={"security-sensor-config-v2": {"bypassType": 0, "chirpMode": 1, "triggerType": 3}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-2 selects chirpMode|None selected: "Off" -> "On"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-2={"security-sensor-config-v2": {"bypassType": 0, "chirpMode": 0, "triggerType": 0}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-2 selects triggerType|None selected: "Home/Away" -> "Off"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-2={"security-sensor-config-v2": {"bypassType": 0, "chirpMode": 0, "triggerType": 1}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-2 selects triggerType|None selected: "Home/Away" -> "Home"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-2={"security-sensor-config-v2": {"bypassType": 0, "chirpMode": 0, "triggerType": 2}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-2 selects triggerType|None selected: "Home/Away" -> "Away"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-2={"security-sensor-config-v2": {"bypassType": 1, "chirpMode": 0, "triggerType": 3}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-2 selects bypassType|None selected: "Off" -> "Manual"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-2={"security-sensor-config-v2": {"bypassType": 4, "chirpMode": 0, "triggerType": 3}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-2 selects bypassType|None selected: "Off" -> "On"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-2={"security-sensor-config-v2": {"bypassType": 99, "chirpMode": 0, "triggerType": 3}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-2 selects bypassType|None selected: "Off" -> "Unknown (99)"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 song-id|beep="preset-02"
+  nothing
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 song-id|beep="preset-09"
+  nothing
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 song-id|beep="preset-10"
+  nothing
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 song-id|beep="preset-11"
+  nothing
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 song-id|beep="preset-04"
+  nothing
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 song-id|beep="preset-05"
+  nothing
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 song-id|beep="preset-06"
+  nothing
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 song-id|beep="preset-13"
+  nothing
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 arm-exit-delay|away=0
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 numbers arm-exit-delay|away value: 30 -> 0
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 arm-exit-delay|away=300
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 numbers arm-exit-delay|away value: 30 -> 300
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 siren-alarm-timeout=0
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 numbers siren-alarm-timeout|None value: 180 -> 0
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 siren-alarm-timeout=600
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 numbers siren-alarm-timeout|None value: 180 -> 600
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 volume|chime="volume-03"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects volume|chime selected: "volume-01" -> "volume-03"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 volume|chime="volume-02"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects volume|chime selected: "volume-01" -> "volume-02"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 volume|chime="volume-04"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects volume|chime selected: "volume-01" -> "volume-04"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 volume|chime="volume-00"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects volume|chime selected: "volume-01" -> "volume-00"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 battery-level=0
+  devices 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensors battery-level value: 20 -> 0
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 battery-level=100
+  devices 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensors battery-level value: 20 -> 100
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 arm-exit-delay|stay=300
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 numbers arm-exit-delay|stay value: 0 -> 300
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 dark-mode="on"
+  nothing
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-5={"security-sensor-config-v2": {"bypassType": 3, "chirpMode": 1, "triggerType": 2}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-5 selects chirpMode|None selected: "Off" -> "On"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-5={"security-sensor-config-v2": {"bypassType": 3, "chirpMode": 0, "triggerType": 0}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-5 selects triggerType|None selected: "Away" -> "Off"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-5={"security-sensor-config-v2": {"bypassType": 3, "chirpMode": 0, "triggerType": 1}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-5 selects triggerType|None selected: "Away" -> "Home"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-5={"security-sensor-config-v2": {"bypassType": 3, "chirpMode": 0, "triggerType": 3}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-5 selects triggerType|None selected: "Away" -> "Home/Away"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-5={"security-sensor-config-v2": {"bypassType": 0, "chirpMode": 0, "triggerType": 2}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-5 selects bypassType|None selected: "Unknown (3)" -> "Off"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-5={"security-sensor-config-v2": {"bypassType": 1, "chirpMode": 0, "triggerType": 2}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-5 selects bypassType|None selected: "Unknown (3)" -> "Manual"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-5={"security-sensor-config-v2": {"bypassType": 4, "chirpMode": 0, "triggerType": 2}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-5 selects bypassType|None selected: "Unknown (3)" -> "On"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-5={"security-sensor-config-v2": {"bypassType": 99, "chirpMode": 0, "triggerType": 2}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-5 selects bypassType|None selected: "Unknown (3)" -> "Unknown (99)"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-4={"security-sensor-config-v2": {"bypassType": 0, "chirpMode": 0, "triggerType": 3}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-4 selects chirpMode|None selected: "On" -> "Off"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-4={"security-sensor-config-v2": {"bypassType": 0, "chirpMode": 1, "triggerType": 0}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-4 selects triggerType|None selected: "Home/Away" -> "Off"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-4={"security-sensor-config-v2": {"bypassType": 0, "chirpMode": 1, "triggerType": 1}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-4 selects triggerType|None selected: "Home/Away" -> "Home"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-4={"security-sensor-config-v2": {"bypassType": 0, "chirpMode": 1, "triggerType": 2}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-4 selects triggerType|None selected: "Home/Away" -> "Away"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-4={"security-sensor-config-v2": {"bypassType": 1, "chirpMode": 1, "triggerType": 3}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-4 selects bypassType|None selected: "Off" -> "Manual"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-4={"security-sensor-config-v2": {"bypassType": 4, "chirpMode": 1, "triggerType": 3}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-4 selects bypassType|None selected: "Off" -> "On"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-4={"security-sensor-config-v2": {"bypassType": 99, "chirpMode": 1, "triggerType": 3}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-4 selects bypassType|None selected: "Off" -> "Unknown (99)"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-state|sensor-5={"security-sensor-state": {"batteryLevel": 100, "deviceType": 1, "missing": 0, "tampered": 0, "triggered": 1, "versionBuild": 2, "versionMajor": 2, "versionMinor": 0}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-5 binary_sensors triggered|None current_value: "Off" -> "On"
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-5 binary_sensors triggered|None is_on: false -> true
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-state|sensor-5={"security-sensor-state": {"batteryLevel": 100, "deviceType": 1, "missing": 0, "tampered": 1, "triggered": 0, "versionBuild": 2, "versionMajor": 2, "versionMinor": 0}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-5 binary_sensors tampered|None current_value: "Off" -> "On"
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-5 binary_sensors tampered|None is_on: false -> true
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-state|sensor-5={"security-sensor-state": {"batteryLevel": 100, "deviceType": 1, "missing": 1, "tampered": 0, "triggered": 0, "versionBuild": 2, "versionMajor": 2, "versionMinor": 0}}
+  devices 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-5 available: true -> false
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-5 available: true -> false
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-state|sensor-3={"security-sensor-state": {"batteryLevel": 100, "deviceType": 2, "missing": 0, "tampered": 0, "triggered": 1, "versionBuild": 3, "versionMajor": 2, "versionMinor": 0}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-3 binary_sensors triggered|None current_value: "Off" -> "On"
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-3 binary_sensors triggered|None is_on: false -> true
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-state|sensor-3={"security-sensor-state": {"batteryLevel": 100, "deviceType": 2, "missing": 0, "tampered": 1, "triggered": 0, "versionBuild": 3, "versionMajor": 2, "versionMinor": 0}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-3 binary_sensors tampered|None current_value: "Off" -> "On"
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-3 binary_sensors tampered|None is_on: false -> true
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-state|sensor-3={"security-sensor-state": {"batteryLevel": 100, "deviceType": 2, "missing": 1, "tampered": 0, "triggered": 0, "versionBuild": 3, "versionMajor": 2, "versionMinor": 0}}
+  devices 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-3 available: true -> false
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-3 available: true -> false
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 volume|exit-delay-away="volume-02"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects volume|exit-delay-away selected: "volume-01" -> "volume-02"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 volume|exit-delay-away="volume-00"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects volume|exit-delay-away selected: "volume-01" -> "volume-00"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 volume|exit-delay-away="volume-03"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects volume|exit-delay-away selected: "volume-01" -> "volume-03"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 volume|exit-delay-away="volume-04"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects volume|exit-delay-away selected: "volume-01" -> "volume-04"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-1={"security-sensor-config-v2": {"bypassType": 0, "chirpMode": 1, "triggerType": 3}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-1 selects chirpMode|None selected: "Off" -> "On"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-1={"security-sensor-config-v2": {"bypassType": 0, "chirpMode": 0, "triggerType": 0}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-1 selects triggerType|None selected: "Home/Away" -> "Off"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-1={"security-sensor-config-v2": {"bypassType": 0, "chirpMode": 0, "triggerType": 1}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-1 selects triggerType|None selected: "Home/Away" -> "Home"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-1={"security-sensor-config-v2": {"bypassType": 0, "chirpMode": 0, "triggerType": 2}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-1 selects triggerType|None selected: "Home/Away" -> "Away"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-1={"security-sensor-config-v2": {"bypassType": 1, "chirpMode": 0, "triggerType": 3}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-1 selects bypassType|None selected: "Off" -> "Manual"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-1={"security-sensor-config-v2": {"bypassType": 4, "chirpMode": 0, "triggerType": 3}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-1 selects bypassType|None selected: "Off" -> "On"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-1={"security-sensor-config-v2": {"bypassType": 99, "chirpMode": 0, "triggerType": 3}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-1 selects bypassType|None selected: "Off" -> "Unknown (99)"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-state|sensor-1={"security-sensor-state": {"batteryLevel": 100, "deviceType": 2, "missing": 0, "tampered": 0, "triggered": 1, "versionBuild": 3, "versionMajor": 2, "versionMinor": 0}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-1 binary_sensors triggered|None current_value: "Off" -> "On"
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-1 binary_sensors triggered|None is_on: false -> true
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-state|sensor-1={"security-sensor-state": {"batteryLevel": 100, "deviceType": 2, "missing": 0, "tampered": 1, "triggered": 0, "versionBuild": 3, "versionMajor": 2, "versionMinor": 0}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-1 binary_sensors tampered|None current_value: "Off" -> "On"
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-1 binary_sensors tampered|None is_on: false -> true
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-state|sensor-1={"security-sensor-state": {"batteryLevel": 100, "deviceType": 2, "missing": 1, "tampered": 0, "triggered": 0, "versionBuild": 3, "versionMajor": 2, "versionMinor": 0}}
+  devices 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-1 available: true -> false
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-1 available: true -> false
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 temporary-bypass-time=10
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 numbers temporary-bypass-time|None value: 300 -> 10
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 alarm-state="arm-away"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 alarm_state mode: "disarmed" -> "arm-away"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 alarm-state="learning"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 alarm_state mode: "disarmed" -> "learning"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 alarm-state="alarming"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 alarm_state mode: "disarmed" -> "alarming"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 alarm-state="alarming-sos"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 alarm_state mode: "disarmed" -> "alarming-sos"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 alarm-state="arm-stay"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 alarm_state mode: "disarmed" -> "arm-stay"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 alarm-state="arm-started-stay"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 alarm_state mode: "disarmed" -> "arm-started-stay"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 alarm-state="triggered"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 alarm_state mode: "disarmed" -> "triggered"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 alarm-state="arm-started-away"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 alarm_state mode: "disarmed" -> "arm-started-away"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 disarm-entry-delay=1
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 numbers disarm-entry-delay|None value: 60 -> 1
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 disarm-entry-delay=300
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 numbers disarm-entry-delay|None value: 60 -> 300
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-state|sensor-2={"security-sensor-state": {"batteryLevel": 100, "deviceType": 2, "missing": 0, "tampered": 0, "triggered": 1, "versionBuild": 3, "versionMajor": 2, "versionMinor": 0}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-2 binary_sensors triggered|None current_value: "Off" -> "On"
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-2 binary_sensors triggered|None is_on: false -> true
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-state|sensor-2={"security-sensor-state": {"batteryLevel": 100, "deviceType": 2, "missing": 0, "tampered": 1, "triggered": 0, "versionBuild": 3, "versionMajor": 2, "versionMinor": 0}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-2 binary_sensors tampered|None current_value: "Off" -> "On"
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-2 binary_sensors tampered|None is_on: false -> true
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-state|sensor-2={"security-sensor-state": {"batteryLevel": 100, "deviceType": 2, "missing": 1, "tampered": 0, "triggered": 0, "versionBuild": 3, "versionMajor": 2, "versionMinor": 0}}
+  devices 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-2 available: true -> false
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-2 available: true -> false
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 song-id|chime="preset-01"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects song-id|chime selected: "preset-02" -> "preset-01"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 song-id|chime="preset-10"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects song-id|chime selected: "preset-02" -> "preset-10"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 song-id|chime="preset-12"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects song-id|chime selected: "preset-02" -> "preset-12"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 song-id|chime="preset-04"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects song-id|chime selected: "preset-02" -> "preset-04"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 song-id|chime="preset-13"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects song-id|chime selected: "preset-02" -> "preset-13"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 song-id|chime="preset-03"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects song-id|chime selected: "preset-02" -> "preset-03"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 song-id|chime="preset-05"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects song-id|chime selected: "preset-02" -> "preset-05"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 song-id|chime="preset-07"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects song-id|chime selected: "preset-02" -> "preset-07"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 volume|siren="volume-02"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects volume|siren selected: "volume-04" -> "volume-02"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 volume|siren="volume-01"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects volume|siren selected: "volume-04" -> "volume-01"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 volume|siren="volume-03"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects volume|siren selected: "volume-04" -> "volume-03"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 volume|siren="volume-00"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects volume|siren selected: "volume-04" -> "volume-00"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 history-event="sensor-returned"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensors history-event value: "sensor-not-triggered" -> "sensor-returned"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 history-event="sensor-added-door-window"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensors history-event value: "sensor-not-triggered" -> "sensor-added-door-window"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 history-event="sensor-triggered"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensors history-event value: "sensor-not-triggered" -> "sensor-triggered"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 history-event="sensor-missing"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensors history-event value: "sensor-not-triggered" -> "sensor-missing"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 history-event="sensor-added-motion"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensors history-event value: "sensor-not-triggered" -> "sensor-added-motion"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 history-event="sensor-removed-door-window"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensors history-event value: "sensor-not-triggered" -> "sensor-removed-door-window"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 history-event="sensor-tampered"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensors history-event value: "sensor-not-triggered" -> "sensor-tampered"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 history-event="arming-failure"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensors history-event value: "sensor-not-triggered" -> "arming-failure"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 volume|entry-delay="volume-00"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects volume|entry-delay selected: "volume-01" -> "volume-00"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 volume|entry-delay="volume-04"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects volume|entry-delay selected: "volume-01" -> "volume-04"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 volume|entry-delay="volume-03"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects volume|entry-delay selected: "volume-01" -> "volume-03"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 volume|entry-delay="volume-02"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects volume|entry-delay selected: "volume-01" -> "volume-02"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-3={"security-sensor-config-v2": {"bypassType": 0, "chirpMode": 1, "triggerType": 3}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-3 selects chirpMode|None selected: "Off" -> "On"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-3={"security-sensor-config-v2": {"bypassType": 0, "chirpMode": 0, "triggerType": 0}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-3 selects triggerType|None selected: "Home/Away" -> "Off"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-3={"security-sensor-config-v2": {"bypassType": 0, "chirpMode": 0, "triggerType": 1}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-3 selects triggerType|None selected: "Home/Away" -> "Home"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-3={"security-sensor-config-v2": {"bypassType": 0, "chirpMode": 0, "triggerType": 2}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-3 selects triggerType|None selected: "Home/Away" -> "Away"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-3={"security-sensor-config-v2": {"bypassType": 1, "chirpMode": 0, "triggerType": 3}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-3 selects bypassType|None selected: "Off" -> "Manual"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-3={"security-sensor-config-v2": {"bypassType": 4, "chirpMode": 0, "triggerType": 3}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-3 selects bypassType|None selected: "Off" -> "On"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-config|sensor-3={"security-sensor-config-v2": {"bypassType": 99, "chirpMode": 0, "triggerType": 3}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-3 selects bypassType|None selected: "Off" -> "Unknown (99)"
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 battery-powered="battery-powered"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 binary_sensors battery-powered|None current_value: "wall-powered" -> "battery-powered"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 binary_sensors battery-powered|None is_on: false -> true
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-state|sensor-4={"security-sensor-state": {"batteryLevel": 100, "deviceType": 2, "missing": 0, "tampered": 0, "triggered": 1, "versionBuild": 3, "versionMajor": 2, "versionMinor": 0}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-4 binary_sensors triggered|None current_value: "Off" -> "On"
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-4 binary_sensors triggered|None is_on: false -> true
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-state|sensor-4={"security-sensor-state": {"batteryLevel": 100, "deviceType": 2, "missing": 0, "tampered": 1, "triggered": 0, "versionBuild": 3, "versionMajor": 2, "versionMinor": 0}}
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-4 binary_sensors tampered|None current_value: "Off" -> "On"
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-4 binary_sensors tampered|None is_on: false -> true
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 sensor-state|sensor-4={"security-sensor-state": {"batteryLevel": 100, "deviceType": 2, "missing": 1, "tampered": 0, "triggered": 0, "versionBuild": 3, "versionMajor": 2, "versionMinor": 0}}
+  devices 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-4 available: true -> false
+  security_systems_sensors 77b22bfc-2cd0-4d96-898e-98ae4f16ac30-sensor-4 available: true -> false
+cloud 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 bypass-allowed="now-allowed"
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 selects bypass-allowed|None selected: "allowed" -> "now-allowed"
+cloud c2770f78-f3f4-450d-9f29-3a12aed9758c available=false
+  devices c2770f78-f3f4-450d-9f29-3a12aed9758c available: true -> false
+  security_systems_keypads c2770f78-f3f4-450d-9f29-3a12aed9758c available: true -> false
+cloud c2770f78-f3f4-450d-9f29-3a12aed9758c volume|buzzer-volume="volume-01"
+  security_systems_keypads c2770f78-f3f4-450d-9f29-3a12aed9758c selects volume|buzzer-volume selected: "volume-02" -> "volume-01"
+cloud c2770f78-f3f4-450d-9f29-3a12aed9758c volume|buzzer-volume="volume-00"
+  security_systems_keypads c2770f78-f3f4-450d-9f29-3a12aed9758c selects volume|buzzer-volume selected: "volume-02" -> "volume-00"
+cloud c2770f78-f3f4-450d-9f29-3a12aed9758c volume|buzzer-volume="volume-04"
+  security_systems_keypads c2770f78-f3f4-450d-9f29-3a12aed9758c selects volume|buzzer-volume selected: "volume-02" -> "volume-04"
+cloud c2770f78-f3f4-450d-9f29-3a12aed9758c volume|buzzer-volume="volume-03"
+  security_systems_keypads c2770f78-f3f4-450d-9f29-3a12aed9758c selects volume|buzzer-volume selected: "volume-02" -> "volume-03"
+cloud c2770f78-f3f4-450d-9f29-3a12aed9758c tamper-detection="tampered"
+  security_systems_keypads c2770f78-f3f4-450d-9f29-3a12aed9758c binary_sensors tamper-detection|None current_value: "not-tampered" -> "tampered"
+  security_systems_keypads c2770f78-f3f4-450d-9f29-3a12aed9758c binary_sensors tamper-detection|None is_on: false -> true
+cloud c2770f78-f3f4-450d-9f29-3a12aed9758c battery-level=0
+  devices c2770f78-f3f4-450d-9f29-3a12aed9758c sensors battery-level value: 80 -> 0
+cloud c2770f78-f3f4-450d-9f29-3a12aed9758c battery-level=100
+  devices c2770f78-f3f4-450d-9f29-3a12aed9758c sensors battery-level value: 80 -> 100
+call security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 arm_home()
+  sent put 77b22bfc-2cd0-4d96-898e-98ae4f16ac30/state siren-action={"security-siren-action": {"command": 4, "resultCode": 0}}
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 siren_action command: null -> 4
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 siren_action result_code: null -> 0
+call security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 arm_away()
+  sent put 77b22bfc-2cd0-4d96-898e-98ae4f16ac30/state siren-action={"security-siren-action": {"command": 2, "resultCode": 0}}
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 siren_action command: null -> 2
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 siren_action result_code: null -> 0
+call security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 alarm_trigger()
+  sent put 77b22bfc-2cd0-4d96-898e-98ae4f16ac30/state siren-action={"security-siren-action": {"command": 5, "resultCode": 0}}
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 siren_action command: null -> 5
+  security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 siren_action result_code: null -> 0
+call security_systems 77b22bfc-2cd0-4d96-898e-98ae4f16ac30 disarm(disarm_pin=1234)
+  sent put 77b22bfc-2cd0-4d96-898e-98ae4f16ac30/state disarm="1234"

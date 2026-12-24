@@ -335,3 +335,23 @@ async def test_emitting(mocked_bridge):
     assert not mocked_bridge.security_systems_sensors._items[
         "7f4e4c01-e799-45c5-9b1a-385433a78edc-sensor-2"
     ].available
+
+
+@pytest.mark.asyncio
+async def test_unknown_bypass_is_kept(mocked_bridge, mocker):
+    """A bypass without a name is shown by number, and survives another change."""
+    await mocked_bridge.events.generate_events_from_data(
+        utils.create_hs_raw_from_dump("security-system-disarmed.json")
+    )
+    await mocked_bridge.async_block_until_done()
+    controller = mocked_bridge.security_systems_sensors
+    (sensor,) = [item for item in controller if str(item.instance) == "5"]
+    assert sensor.selects[("bypassType", None)].selected == "Unknown (3)"
+    update_afero_api = utils.mock_update_api(controller, mocker)
+    await controller.set_state(sensor.id, selects={("chirpMode", None): "On"})
+    ((_, (state,)), _) = update_afero_api.await_args
+    assert state["value"]["security-sensor-config-v2"] == {
+        "chirpMode": 1,
+        "triggerType": 2,
+        "bypassType": 3,
+    }

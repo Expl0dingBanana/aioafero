@@ -6,7 +6,13 @@ from aioafero.v1.models import SecuritySystemSensor, SecuritySystemSensorPut, fe
 from aioafero.v1.models.resource import DeviceInformation, ResourceTypes
 
 from .base import AferoBinarySensor, AferoSensor, BaseResourcesController
-from .security_system import BYPASS_MODES, GENERIC_MODES, TRIGGER_MODES
+from .security_system import BYPASS_MODES, GENERIC_MODES, TRIGGER_MODES, mode_value
+
+CONFIG_MODES = {
+    "chirpMode": GENERIC_MODES,
+    "triggerType": TRIGGER_MODES,
+    "bypassType": BYPASS_MODES,
+}
 
 
 class SecuritySystemSensorController(BaseResourcesController[SecuritySystemSensor]):
@@ -121,30 +127,15 @@ class SecuritySystemSensorController(BaseResourcesController[SecuritySystemSenso
             self._logger.info("Unable to find device %s", device_id)
             return
         if selects:
-            chirp_modes = {y: x for x, y in GENERIC_MODES.items()}
-            trigger_types = {y: x for x, y in TRIGGER_MODES.items()}
-            bypass_types = {y: x for x, y in BYPASS_MODES.items()}
             # Load the current values as it all needs to be sent
             select_vals = {
-                "chirpMode": chirp_modes[
-                    cur_item.selects.get(("chirpMode", None)).selected
-                ],
-                "triggerType": trigger_types[
-                    cur_item.selects.get(("triggerType", None)).selected
-                ],
-                "bypassType": bypass_types[
-                    cur_item.selects.get(("bypassType", None)).selected
-                ],
+                name: mode_value(
+                    modes,
+                    selects.get((name, None))
+                    or cur_item.selects[(name, None)].selected,
+                )
+                for name, modes in CONFIG_MODES.items()
             }
-            for select, select_val in selects.items():
-                if select[0] == "chirpMode":
-                    select_vals["chirpMode"] = chirp_modes[select_val]
-                elif select[0] == "triggerType":
-                    select_vals["triggerType"] = trigger_types[select_val]
-                elif select[0] == "bypassType":
-                    select_vals["bypassType"] = bypass_types[select_val]
-                else:
-                    continue
             update_obj.sensor_config = features.SecuritySensorConfigFeature(
                 sensor_id=cur_item.instance,
                 key_name=cur_item.config_key,

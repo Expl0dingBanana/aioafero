@@ -112,6 +112,8 @@ call lights e2739f39-8698-4eb2-9bc9-049030df3d08 turn_on()
   lights e2739f39-8698-4eb2-9bc9-049030df3d08 on on: false -> true
 call lights e2739f39-8698-4eb2-9bc9-049030df3d08 turn_off()
   nothing
+call lights e2739f39-8698-4eb2-9bc9-049030df3d08 turn_off() after turn_on
+  sent put e2739f39-8698-4eb2-9bc9-049030df3d08/state power="off"
 call lights e2739f39-8698-4eb2-9bc9-049030df3d08 set_brightness(brightness=42)
   sent put e2739f39-8698-4eb2-9bc9-049030df3d08/state power="on"
   sent put e2739f39-8698-4eb2-9bc9-049030df3d08/state brightness=42
@@ -122,6 +124,8 @@ call lights feb5d9db-0562-478b-aaa0-00c889f0a758 turn_on()
   lights feb5d9db-0562-478b-aaa0-00c889f0a758 on on: false -> true
 call lights feb5d9db-0562-478b-aaa0-00c889f0a758 turn_off()
   nothing
+call lights feb5d9db-0562-478b-aaa0-00c889f0a758 turn_off() after turn_on
+  sent put feb5d9db-0562-478b-aaa0-00c889f0a758/state power="off"
 call lights feb5d9db-0562-478b-aaa0-00c889f0a758 set_brightness(brightness=42)
   sent put feb5d9db-0562-478b-aaa0-00c889f0a758/state power="on"
   sent put feb5d9db-0562-478b-aaa0-00c889f0a758/state brightness=42

@@ -60,3 +60,5 @@ call switches 8d0414d6-a7f7-4bdb-99d5-d866318ff559-portable-ac-power turn_on(ins
   switches 8d0414d6-a7f7-4bdb-99d5-d866318ff559-portable-ac-power on None on: false -> true
 call switches 8d0414d6-a7f7-4bdb-99d5-d866318ff559-portable-ac-power turn_off(instance=None)
   nothing
+call switches 8d0414d6-a7f7-4bdb-99d5-d866318ff559-portable-ac-power turn_off(instance=None) after turn_on
+  sent put 8d0414d6-a7f7-4bdb-99d5-d866318ff559/state power="off"

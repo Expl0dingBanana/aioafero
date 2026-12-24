@@ -59,6 +59,8 @@ cloud b8e4fe3c-1342-4476-af6b-91d897ff94af indication|filter-drying-mode="active
   nothing
 call humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af turn_on()
   nothing
+call humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af turn_on() after turn_off
+  sent put b8e4fe3c-1342-4476-af6b-91d897ff94af/state power="on"
 call humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af turn_off()
   sent put b8e4fe3c-1342-4476-af6b-91d897ff94af/state power="off"
   humidifiers b8e4fe3c-1342-4476-af6b-91d897ff94af on on: true -> false

@@ -66,6 +66,8 @@ cloud a2d36de5-8b91-411a-907a-ecb665422d00 color-mode="color"
   lights a2d36de5-8b91-411a-907a-ecb665422d00 color_mode mode: "sequence" -> "color"
 call lights a2d36de5-8b91-411a-907a-ecb665422d00 turn_on()
   nothing
+call lights a2d36de5-8b91-411a-907a-ecb665422d00 turn_on() after turn_off
+  sent put a2d36de5-8b91-411a-907a-ecb665422d00/state power="on"
 call lights a2d36de5-8b91-411a-907a-ecb665422d00 turn_off()
   sent put a2d36de5-8b91-411a-907a-ecb665422d00/state power="off"
   lights a2d36de5-8b91-411a-907a-ecb665422d00 on on: true -> false
@@ -104,18 +106,43 @@ call lights a2d36de5-8b91-411a-907a-ecb665422d00 set_effect(effect='christmas')
 call lights a2d36de5-8b91-411a-907a-ecb665422d00 activate_color_sequence_v2(slot='custom-1')
   sent put a2d36de5-8b91-411a-907a-ecb665422d00/state color-mode="individual"
   lights a2d36de5-8b91-411a-907a-ecb665422d00 color_mode mode: "sequence" -> "individual"
+call lights a2d36de5-8b91-411a-907a-ecb665422d00 set_color_sequence_v2(slot='custom-1', motion_speed=7)
+  sent put a2d36de5-8b91-411a-907a-ecb665422d00/state power="on"
+  sent put a2d36de5-8b91-411a-907a-ecb665422d00/state color-mode="individual"
+  sent put a2d36de5-8b91-411a-907a-ecb665422d00/state color-sequence-v2|custom-1={"color-sequence-v2": {"brightnessDepth": 100, "brightnessEffect": 0, "brightnessSpeed": 50, "frameBuffer": {"flags": 0, "framebuffer": [{"b": 0, "cct": 0, "colorBrightness": 100, "g": 0, "r": 255, "whiteBrightness": 0}, {"b": 255, "cct": 0, "colorBrightness": 100, "g": 157, "r": 53, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 0, "r": 255, "whiteBrightness": 0}, {"b": 255, "cct": 0, "colorBrightness": 100, "g": 157, "r": 53, "whiteBrightness": 0}, {"b": 255, "cct": 0, "colorBrightness": 100, "g": 157, "r": 53, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 0, "r": 255, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 0, "r": 255, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 0, "r": 255, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 0, "r": 255, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 0, "r": 255, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 0, "r": 255, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 0, "r": 255, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 0, "r": 255, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 0, "r": 255, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 0, "r": 255, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 0, "r": 255, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 0, "r": 255, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 0, "r": 255, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 0, "r": 255, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 0, "r": 255, "whiteBrightness": 0}]}, "headerFlags": 128, "id": 0, "motionEffect": 0, "motionSpeed": 7, "sequenceFlags": 0, "version": 1}}
+  sent put a2d36de5-8b91-411a-907a-ecb665422d00/state color-individual|custom="custom-1"
+  lights a2d36de5-8b91-411a-907a-ecb665422d00 color_mode mode: "sequence" -> "individual"
+  lights a2d36de5-8b91-411a-907a-ecb665422d00 color_sequence_v2 custom-1 motion_speed: 50 -> 7
 call lights a2d36de5-8b91-411a-907a-ecb665422d00 activate_color_sequence_v2(slot='custom-2')
   sent put a2d36de5-8b91-411a-907a-ecb665422d00/state color-mode="individual"
   sent put a2d36de5-8b91-411a-907a-ecb665422d00/state color-individual|custom="custom-2"
   lights a2d36de5-8b91-411a-907a-ecb665422d00 color_individual slot: "custom-1" -> "custom-2"
   lights a2d36de5-8b91-411a-907a-ecb665422d00 color_mode mode: "sequence" -> "individual"
+call lights a2d36de5-8b91-411a-907a-ecb665422d00 set_color_sequence_v2(slot='custom-2', motion_speed=7)
+  sent put a2d36de5-8b91-411a-907a-ecb665422d00/state power="on"
+  sent put a2d36de5-8b91-411a-907a-ecb665422d00/state color-mode="individual"
+  sent put a2d36de5-8b91-411a-907a-ecb665422d00/state color-sequence-v2|custom-2={"color-sequence-v2": {"brightnessDepth": 100, "brightnessEffect": 0, "brightnessSpeed": 50, "frameBuffer": {"flags": 0, "framebuffer": [{"b": 0, "cct": 0, "colorBrightness": 100, "g": 255, "r": 0, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 255, "r": 0, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 255, "r": 0, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 255, "r": 0, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 255, "r": 0, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 255, "r": 0, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 255, "r": 0, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 255, "r": 0, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 255, "r": 0, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 255, "r": 0, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 255, "r": 0, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 255, "r": 0, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 255, "r": 0, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 255, "r": 0, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 255, "r": 0, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 255, "r": 0, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 255, "r": 0, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 255, "r": 0, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 255, "r": 0, "whiteBrightness": 0}, {"b": 0, "cct": 0, "colorBrightness": 100, "g": 255, "r": 0, "whiteBrightness": 0}]}, "headerFlags": 128, "id": 0, "motionEffect": 0, "motionSpeed": 7, "sequenceFlags": 0, "version": 1}}
+  sent put a2d36de5-8b91-411a-907a-ecb665422d00/state color-individual|custom="custom-2"
+  lights a2d36de5-8b91-411a-907a-ecb665422d00 color_individual slot: "custom-1" -> "custom-2"
+  lights a2d36de5-8b91-411a-907a-ecb665422d00 color_mode mode: "sequence" -> "individual"
+  lights a2d36de5-8b91-411a-907a-ecb665422d00 color_sequence_v2 custom-2 motion_speed: 50 -> 7
 call lights a2d36de5-8b91-411a-907a-ecb665422d00 activate_color_sequence_v2(slot='custom-3')
   sent put a2d36de5-8b91-411a-907a-ecb665422d00/state color-mode="individual"
   sent put a2d36de5-8b91-411a-907a-ecb665422d00/state color-individual|custom="custom-3"
   lights a2d36de5-8b91-411a-907a-ecb665422d00 color_individual slot: "custom-1" -> "custom-3"
   lights a2d36de5-8b91-411a-907a-ecb665422d00 color_mode mode: "sequence" -> "individual"
+call lights a2d36de5-8b91-411a-907a-ecb665422d00 set_color_sequence_v2(slot='custom-3', motion_speed=7)
+  sent put a2d36de5-8b91-411a-907a-ecb665422d00/state power="on"
+  sent put a2d36de5-8b91-411a-907a-ecb665422d00/state color-mode="individual"
+  sent put a2d36de5-8b91-411a-907a-ecb665422d00/state color-sequence-v2|custom-3={"color-sequence-v2": {"brightnessDepth": 100, "brightnessEffect": 0, "brightnessSpeed": 50, "frameBuffer": {"flags": 0, "framebuffer": [{"b": 255, "cct": 0, "colorBrightness": 100, "g": 0, "r": 0, "whiteBrightness": 0}, {"b": 255, "cct": 0, "colorBrightness": 100, "g": 0, "r": 0, "whiteBrightness": 0}, {"b": 255, "cct": 0, "colorBrightness": 100, "g": 0, "r": 0, "whiteBrightness": 0}, {"b": 255, "cct": 0, "colorBrightness": 100, "g": 0, "r": 0, "whiteBrightness": 0}, {"b": 255, "cct": 0, "colorBrightness": 100, "g": 0, "r": 0, "whiteBrightness": 0}, {"b": 255, "cct": 0, "colorBrightness": 100, "g": 0, "r": 0, "whiteBrightness": 0}, {"b": 255, "cct": 0, "colorBrightness": 100, "g": 0, "r": 0, "whiteBrightness": 0}, {"b": 255, "cct": 0, "colorBrightness": 100, "g": 0, "r": 0, "whiteBrightness": 0}, {"b": 255, "cct": 0, "colorBrightness": 100, "g": 0, "r": 0, "whiteBrightness": 0}, {"b": 255, "cct": 0, "colorBrightness": 100, "g": 0, "r": 0, "whiteBrightness": 0}, {"b": 255, "cct": 0, "colorBrightness": 100, "g": 0, "r": 0, "whiteBrightness": 0}, {"b": 255, "cct": 0, "colorBrightness": 100, "g": 0, "r": 0, "whiteBrightness": 0}, {"b": 255, "cct": 0, "colorBrightness": 100, "g": 0, "r": 0, "whiteBrightness": 0}, {"b": 255, "cct": 0, "colorBrightness": 100, "g": 0, "r": 0, "whiteBrightness": 0}, {"b": 255, "cct": 0, "colorBrightness": 100, "g": 0, "r": 0, "whiteBrightness": 0}, {"b": 255, "cct": 0, "colorBrightness": 100, "g": 0, "r": 0, "whiteBrightness": 0}, {"b": 255, "cct": 0, "colorBrightness": 100, "g": 0, "r": 0, "whiteBrightness": 0}, {"b": 255, "cct": 0, "colorBrightness": 100, "g": 0, "r": 0, "whiteBrightness": 0}, {"b": 255, "cct": 0, "colorBrightness": 100, "g": 0, "r": 0, "whiteBrightness": 0}, {"b": 255, "cct": 0, "colorBrightness": 100, "g": 0, "r": 0, "whiteBrightness": 0}]}, "headerFlags": 128, "id": 0, "motionEffect": 0, "motionSpeed": 7, "sequenceFlags": 0, "version": 1}}
+  sent put a2d36de5-8b91-411a-907a-ecb665422d00/state color-individual|custom="custom-3"
+  lights a2d36de5-8b91-411a-907a-ecb665422d00 color_individual slot: "custom-1" -> "custom-3"
+  lights a2d36de5-8b91-411a-907a-ecb665422d00 color_mode mode: "sequence" -> "individual"
+  lights a2d36de5-8b91-411a-907a-ecb665422d00 color_sequence_v2 custom-3 motion_speed: 50 -> 7
 call switches a2d36de5-8b91-411a-907a-ecb665422d00-light-party-mode turn_on(instance='party-mode')
   sent put a2d36de5-8b91-411a-907a-ecb665422d00/state toggle|party-mode="on"
   switches a2d36de5-8b91-411a-907a-ecb665422d00-light-party-mode on party-mode on: false -> true
 call switches a2d36de5-8b91-411a-907a-ecb665422d00-light-party-mode turn_off(instance='party-mode')
+  nothing
+call switches a2d36de5-8b91-411a-907a-ecb665422d00-light-party-mode turn_off(instance='party-mode') after turn_on
   nothing

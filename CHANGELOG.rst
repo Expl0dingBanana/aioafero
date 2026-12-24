@@ -12,6 +12,13 @@ Version 9.7.0
    longer raises ``KeyError``, which dropped that update of the device.
  * Fix fans that report a speed of zero (``fan-speed-6-000``). The update raised
    ``ValueError``, and such a fan was missing if it did so when discovered.
+ * Fix every device disappearing when a security sensor has a ``bypassType`` the
+   library does not know, such as ``3`` on a motion sensor
+   (`Hubspace-Homeassistant#207 <https://github.com/jdeath/Hubspace-Homeassistant/issues/207>`__).
+   The select shows ``Unknown (3)``, and changing another setting of the sensor
+   keeps the value.
+ * A device that cannot be split into its parts no longer stops the discovery of
+   the others. It is logged once, and kept without its parts.
  * ``anonymize_devices`` blanks Bluetooth keys (``abc-receiver-keys`` and
    ``abc-transmitter-key``), PINs and the device ids inside states. Remove these
    from dumps made with an earlier version before you share them.

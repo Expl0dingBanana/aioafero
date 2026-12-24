@@ -1,0 +1,621 @@
+{
+  "devices": {
+    "a092283b-e52a-4e28-9cc6-56f70a58fff1": {
+      "metadevice": "a092283b-e52a-4e28-9cc6-56f70a58fff1",
+      "available": true,
+      "device_information": {
+        "device_class": "security-system",
+        "default_image": "leedarson-security-system-icon",
+        "default_name": "Security System",
+        "manufacturer": "Defiant",
+        "model": "Security System",
+        "name": "friendly-device-0",
+        "parent_id": "0552804a-9ef4-47bf-a6c2-8ab0e62c7e98",
+        "wifi_mac": "a5b8652a-0351-40f7-8c4f-20112e03deb4",
+        "ble_mac": "b9159bf9-f4b4-489e-9106-3ce032c69a8a",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "battery-level": {
+          "value": 100,
+          "unit": "%"
+        },
+        "wifi-rssi": {
+          "value": -42,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    },
+    "a092283b-e52a-4e28-9cc6-56f70a58fff1-sensor-1": {
+      "metadevice": "a092283b-e52a-4e28-9cc6-56f70a58fff1-sensor-1",
+      "available": true,
+      "device_information": {
+        "device_class": "security-system-sensor",
+        "default_image": "leedarson-security-system-icon",
+        "default_name": "Security System",
+        "manufacturer": "Defiant",
+        "model": "Security System - Door/Window Sensor",
+        "name": "friendly-device-0 - Sensor 1",
+        "parent_id": "a092283b-e52a-4e28-9cc6-56f70a58fff1-sensor-1",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "battery-level": {
+          "value": 100,
+          "unit": "%"
+        }
+      },
+      "binary_sensors": {}
+    },
+    "a092283b-e52a-4e28-9cc6-56f70a58fff1-sensor-2": {
+      "metadevice": "a092283b-e52a-4e28-9cc6-56f70a58fff1-sensor-2",
+      "available": true,
+      "device_information": {
+        "device_class": "security-system-sensor",
+        "default_image": "leedarson-security-system-icon",
+        "default_name": "Security System",
+        "manufacturer": "Defiant",
+        "model": "Security System - Door/Window Sensor",
+        "name": "friendly-device-0 - Sensor 2",
+        "parent_id": "a092283b-e52a-4e28-9cc6-56f70a58fff1-sensor-2",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "battery-level": {
+          "value": 100,
+          "unit": "%"
+        }
+      },
+      "binary_sensors": {}
+    },
+    "a092283b-e52a-4e28-9cc6-56f70a58fff1-sensor-3": {
+      "metadevice": "a092283b-e52a-4e28-9cc6-56f70a58fff1-sensor-3",
+      "available": true,
+      "device_information": {
+        "device_class": "security-system-sensor",
+        "default_image": "leedarson-security-system-icon",
+        "default_name": "Security System",
+        "manufacturer": "Defiant",
+        "model": "Security System - Door/Window Sensor",
+        "name": "friendly-device-0 - Sensor 3",
+        "parent_id": "a092283b-e52a-4e28-9cc6-56f70a58fff1-sensor-3",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "battery-level": {
+          "value": 100,
+          "unit": "%"
+        }
+      },
+      "binary_sensors": {}
+    },
+    "a092283b-e52a-4e28-9cc6-56f70a58fff1-sensor-4": {
+      "metadevice": "a092283b-e52a-4e28-9cc6-56f70a58fff1-sensor-4",
+      "available": true,
+      "device_information": {
+        "device_class": "security-system-sensor",
+        "default_image": "leedarson-security-system-icon",
+        "default_name": "Security System",
+        "manufacturer": "Defiant",
+        "model": "Security System - Door/Window Sensor",
+        "name": "friendly-device-0 - Sensor 4",
+        "parent_id": "a092283b-e52a-4e28-9cc6-56f70a58fff1-sensor-4",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "battery-level": {
+          "value": 100,
+          "unit": "%"
+        }
+      },
+      "binary_sensors": {}
+    },
+    "aafe2f4a-09ca-4eb1-8b61-68847f910724": {
+      "metadevice": "aafe2f4a-09ca-4eb1-8b61-68847f910724",
+      "available": true,
+      "device_information": {
+        "device_class": "security-system-keypad",
+        "default_image": "security-system-keypad-icon",
+        "default_name": "Security System Keypad",
+        "manufacturer": "DEFIANT",
+        "model": "Security System Keypad",
+        "name": "friendly-device-1",
+        "parent_id": "cb15d2dc-b636-4dc1-aea0-8787d89d10f1",
+        "wifi_mac": "c5226e99-6f80-4920-88d3-a558f346daa8",
+        "ble_mac": "bce30fa6-31c9-4fbb-9bd0-cd98e111d7a2",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "battery-level": {
+          "value": 90,
+          "unit": "%"
+        }
+      },
+      "binary_sensors": {}
+    }
+  },
+  "security_systems": {
+    "a092283b-e52a-4e28-9cc6-56f70a58fff1": {
+      "metadevice": "a092283b-e52a-4e28-9cc6-56f70a58fff1",
+      "available": true,
+      "device_information": {
+        "device_class": "security-system",
+        "default_image": "leedarson-security-system-icon",
+        "default_name": "Security System",
+        "manufacturer": "Defiant",
+        "model": "Security System",
+        "name": "friendly-device-0",
+        "parent_id": "0552804a-9ef4-47bf-a6c2-8ab0e62c7e98",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "security-system",
+      "alarm_state": {
+        "function_class": "alarm-state",
+        "function_instance": null,
+        "mode": "disarmed",
+        "modes": [
+          "alarming",
+          "alarming-sos",
+          "arm-away",
+          "arm-started-away",
+          "arm-started-stay",
+          "arm-stay",
+          "disarmed",
+          "learning",
+          "triggered"
+        ]
+      },
+      "siren_action": {
+        "function_class": "siren-action",
+        "function_instance": null,
+        "result_code": 0,
+        "command": 4
+      },
+      "numbers": {
+        "arm-exit-delay|away": {
+          "value": 30,
+          "min": 0,
+          "max": 300,
+          "step": 1,
+          "name": "Arm Exit Delay Away",
+          "unit": "seconds"
+        },
+        "arm-exit-delay|stay": {
+          "value": 0,
+          "min": 0,
+          "max": 300,
+          "step": 1,
+          "name": "Arm Exit Delay Home",
+          "unit": "seconds"
+        },
+        "disarm-entry-delay|None": {
+          "value": 60,
+          "min": 1,
+          "max": 300,
+          "step": 1,
+          "name": "Disarm Entry Delay",
+          "unit": "seconds"
+        },
+        "siren-alarm-timeout|None": {
+          "value": 180,
+          "min": 0,
+          "max": 600,
+          "step": 30,
+          "name": "Siren Timeout",
+          "unit": "seconds"
+        },
+        "temporary-bypass-time|None": {
+          "value": 300,
+          "min": 10,
+          "max": 300,
+          "step": 1,
+          "name": "Bypass Time",
+          "unit": "seconds"
+        }
+      },
+      "selects": {
+        "bypass-allowed|None": {
+          "selected": "allowed",
+          "selects": ["allowed", "now-allowed"],
+          "name": "Enable Temporary Bypass"
+        },
+        "song-id|alarm": {
+          "selected": "preset-01",
+          "selects": [
+            "preset-01",
+            "preset-02",
+            "preset-03",
+            "preset-04",
+            "preset-05",
+            "preset-06",
+            "preset-07",
+            "preset-08",
+            "preset-09",
+            "preset-10",
+            "preset-11",
+            "preset-12",
+            "preset-13"
+          ],
+          "name": "Alarm Noise"
+        },
+        "song-id|chime": {
+          "selected": "preset-02",
+          "selects": [
+            "preset-01",
+            "preset-02",
+            "preset-03",
+            "preset-04",
+            "preset-05",
+            "preset-06",
+            "preset-07",
+            "preset-08",
+            "preset-09",
+            "preset-10",
+            "preset-11",
+            "preset-12",
+            "preset-13"
+          ],
+          "name": "Chime Noise"
+        },
+        "volume|chime": {
+          "selected": "volume-01",
+          "selects": [
+            "volume-00",
+            "volume-01",
+            "volume-02",
+            "volume-03",
+            "volume-04"
+          ],
+          "name": "Chime Volume"
+        },
+        "volume|entry-delay": {
+          "selected": "volume-01",
+          "selects": [
+            "volume-00",
+            "volume-01",
+            "volume-02",
+            "volume-03",
+            "volume-04"
+          ],
+          "name": "Entry Delay Volume"
+        },
+        "volume|exit-delay-away": {
+          "selected": "volume-01",
+          "selects": [
+            "volume-00",
+            "volume-01",
+            "volume-02",
+            "volume-03",
+            "volume-04"
+          ],
+          "name": "Exit Delay Volume Away"
+        },
+        "volume|exit-delay-stay": {
+          "selected": "volume-01",
+          "selects": [
+            "volume-00",
+            "volume-01",
+            "volume-02",
+            "volume-03",
+            "volume-04"
+          ],
+          "name": "Exit Delay Volume Home"
+        },
+        "volume|siren": {
+          "selected": "volume-04",
+          "selects": [
+            "volume-00",
+            "volume-01",
+            "volume-02",
+            "volume-03",
+            "volume-04"
+          ],
+          "name": "Alarm Volume"
+        }
+      },
+      "sensors": {
+        "disarmed-by": {
+          "value": "pin-1",
+          "unit": null
+        },
+        "history-event": {
+          "value": "sensor-triggered",
+          "unit": null
+        }
+      },
+      "binary_sensors": {
+        "battery-powered|None": {
+          "current_value": "wall-powered",
+          "is_on": false
+        }
+      }
+    }
+  },
+  "security_systems_keypads": {
+    "aafe2f4a-09ca-4eb1-8b61-68847f910724": {
+      "metadevice": "aafe2f4a-09ca-4eb1-8b61-68847f910724",
+      "available": true,
+      "device_information": {
+        "device_class": "security-system-keypad",
+        "default_image": "security-system-keypad-icon",
+        "default_name": "Security System Keypad",
+        "manufacturer": "DEFIANT",
+        "model": "Security System Keypad",
+        "name": "friendly-device-1",
+        "parent_id": "cb15d2dc-b636-4dc1-aea0-8787d89d10f1",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "security-system-keypad",
+      "numbers": {},
+      "selects": {
+        "volume|buzzer-volume": {
+          "selected": "volume-02",
+          "selects": [
+            "volume-00",
+            "volume-01",
+            "volume-02",
+            "volume-03",
+            "volume-04"
+          ],
+          "name": "Buzzer Volume"
+        }
+      },
+      "sensors": {},
+      "binary_sensors": {
+        "tamper-detection|None": {
+          "current_value": "not-tampered",
+          "is_on": false
+        }
+      }
+    }
+  },
+  "security_systems_sensors": {
+    "a092283b-e52a-4e28-9cc6-56f70a58fff1-sensor-1": {
+      "metadevice": "a092283b-e52a-4e28-9cc6-56f70a58fff1",
+      "available": true,
+      "device_information": {
+        "device_class": "security-system-sensor",
+        "default_image": "leedarson-security-system-icon",
+        "default_name": "Security System",
+        "manufacturer": "Defiant",
+        "model": "Unknown",
+        "name": "friendly-device-0 - Sensor 1",
+        "parent_id": "a092283b-e52a-4e28-9cc6-56f70a58fff1-sensor-1",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": {
+        "parent_id": "a092283b-e52a-4e28-9cc6-56f70a58fff1",
+        "identifier": "sensor",
+        "instance": "1"
+      },
+      "type": "security-system-sensor",
+      "config_key": "security-sensor-config-v2",
+      "numbers": {},
+      "selects": {
+        "bypassType|None": {
+          "selected": "Off",
+          "selects": ["Manual", "Off", "On"],
+          "name": "Bypass"
+        },
+        "chirpMode|None": {
+          "selected": "On",
+          "selects": ["Off", "On"],
+          "name": "Chime"
+        },
+        "triggerType|None": {
+          "selected": "Home/Away",
+          "selects": ["Away", "Home", "Home/Away", "Off"],
+          "name": "Alarming State"
+        }
+      },
+      "sensors": {},
+      "binary_sensors": {
+        "tampered|None": {
+          "current_value": "Off",
+          "is_on": false
+        },
+        "triggered|None": {
+          "current_value": "Off",
+          "is_on": false
+        }
+      }
+    },
+    "a092283b-e52a-4e28-9cc6-56f70a58fff1-sensor-2": {
+      "metadevice": "a092283b-e52a-4e28-9cc6-56f70a58fff1",
+      "available": true,
+      "device_information": {
+        "device_class": "security-system-sensor",
+        "default_image": "leedarson-security-system-icon",
+        "default_name": "Security System",
+        "manufacturer": "Defiant",
+        "model": "Unknown",
+        "name": "friendly-device-0 - Sensor 2",
+        "parent_id": "a092283b-e52a-4e28-9cc6-56f70a58fff1-sensor-2",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": {
+        "parent_id": "a092283b-e52a-4e28-9cc6-56f70a58fff1",
+        "identifier": "sensor",
+        "instance": "2"
+      },
+      "type": "security-system-sensor",
+      "config_key": "security-sensor-config-v2",
+      "numbers": {},
+      "selects": {
+        "bypassType|None": {
+          "selected": "Manual",
+          "selects": ["Manual", "Off", "On"],
+          "name": "Bypass"
+        },
+        "chirpMode|None": {
+          "selected": "Off",
+          "selects": ["Off", "On"],
+          "name": "Chime"
+        },
+        "triggerType|None": {
+          "selected": "Home",
+          "selects": ["Away", "Home", "Home/Away", "Off"],
+          "name": "Alarming State"
+        }
+      },
+      "sensors": {},
+      "binary_sensors": {
+        "tampered|None": {
+          "current_value": "On",
+          "is_on": true
+        },
+        "triggered|None": {
+          "current_value": "On",
+          "is_on": true
+        }
+      }
+    },
+    "a092283b-e52a-4e28-9cc6-56f70a58fff1-sensor-3": {
+      "metadevice": "a092283b-e52a-4e28-9cc6-56f70a58fff1",
+      "available": true,
+      "device_information": {
+        "device_class": "security-system-sensor",
+        "default_image": "leedarson-security-system-icon",
+        "default_name": "Security System",
+        "manufacturer": "Defiant",
+        "model": "Unknown",
+        "name": "friendly-device-0 - Sensor 3",
+        "parent_id": "a092283b-e52a-4e28-9cc6-56f70a58fff1-sensor-3",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": {
+        "parent_id": "a092283b-e52a-4e28-9cc6-56f70a58fff1",
+        "identifier": "sensor",
+        "instance": "3"
+      },
+      "type": "security-system-sensor",
+      "config_key": "security-sensor-config-v2",
+      "numbers": {},
+      "selects": {
+        "bypassType|None": {
+          "selected": "Off",
+          "selects": ["Manual", "Off", "On"],
+          "name": "Bypass"
+        },
+        "chirpMode|None": {
+          "selected": "On",
+          "selects": ["Off", "On"],
+          "name": "Chime"
+        },
+        "triggerType|None": {
+          "selected": "Home/Away",
+          "selects": ["Away", "Home", "Home/Away", "Off"],
+          "name": "Alarming State"
+        }
+      },
+      "sensors": {},
+      "binary_sensors": {
+        "tampered|None": {
+          "current_value": "Off",
+          "is_on": false
+        },
+        "triggered|None": {
+          "current_value": "Off",
+          "is_on": false
+        }
+      }
+    },
+    "a092283b-e52a-4e28-9cc6-56f70a58fff1-sensor-4": {
+      "metadevice": "a092283b-e52a-4e28-9cc6-56f70a58fff1",
+      "available": true,
+      "device_information": {
+        "device_class": "security-system-sensor",
+        "default_image": "leedarson-security-system-icon",
+        "default_name": "Security System",
+        "manufacturer": "Defiant",
+        "model": "Unknown",
+        "name": "friendly-device-0 - Sensor 4",
+        "parent_id": "a092283b-e52a-4e28-9cc6-56f70a58fff1-sensor-4",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": {
+        "parent_id": "a092283b-e52a-4e28-9cc6-56f70a58fff1",
+        "identifier": "sensor",
+        "instance": "4"
+      },
+      "type": "security-system-sensor",
+      "config_key": "security-sensor-config-v2",
+      "numbers": {},
+      "selects": {
+        "bypassType|None": {
+          "selected": "Off",
+          "selects": ["Manual", "Off", "On"],
+          "name": "Bypass"
+        },
+        "chirpMode|None": {
+          "selected": "On",
+          "selects": ["Off", "On"],
+          "name": "Chime"
+        },
+        "triggerType|None": {
+          "selected": "Away",
+          "selects": ["Away", "Home", "Home/Away", "Off"],
+          "name": "Alarming State"
+        }
+      },
+      "sensors": {},
+      "binary_sensors": {
+        "tampered|None": {
+          "current_value": "Off",
+          "is_on": false
+        },
+        "triggered|None": {
+          "current_value": "Off",
+          "is_on": false
+        }
+      }
+    }
+  }
+}

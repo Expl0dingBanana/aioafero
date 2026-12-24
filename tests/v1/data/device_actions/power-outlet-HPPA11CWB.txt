@@ -23,11 +23,15 @@ cloud e22f19d9-f367-485e-b368-5096b10ef359 timer=1440
   nothing
 call switches 0e1ea26e-c7b5-43c7-94b7-1e036d8ddc97 turn_on(instance=None)
   nothing
+call switches 0e1ea26e-c7b5-43c7-94b7-1e036d8ddc97 turn_on(instance=None) after turn_off
+  sent put 0e1ea26e-c7b5-43c7-94b7-1e036d8ddc97/state power="on"
 call switches 0e1ea26e-c7b5-43c7-94b7-1e036d8ddc97 turn_off(instance=None)
   sent put 0e1ea26e-c7b5-43c7-94b7-1e036d8ddc97/state power="off"
   switches 0e1ea26e-c7b5-43c7-94b7-1e036d8ddc97 on None on: true -> false
 call switches e22f19d9-f367-485e-b368-5096b10ef359 turn_on(instance=None)
   nothing
+call switches e22f19d9-f367-485e-b368-5096b10ef359 turn_on(instance=None) after turn_off
+  sent put e22f19d9-f367-485e-b368-5096b10ef359/state power="on"
 call switches e22f19d9-f367-485e-b368-5096b10ef359 turn_off(instance=None)
   sent put e22f19d9-f367-485e-b368-5096b10ef359/state power="off"
   switches e22f19d9-f367-485e-b368-5096b10ef359 on None on: true -> false

@@ -56,6 +56,8 @@ call lights cbd4d0e7-c703-42b0-8cc8-f774d39e202c turn_on()
   lights cbd4d0e7-c703-42b0-8cc8-f774d39e202c on on: false -> true
 call lights cbd4d0e7-c703-42b0-8cc8-f774d39e202c turn_off()
   nothing
+call lights cbd4d0e7-c703-42b0-8cc8-f774d39e202c turn_off() after turn_on
+  sent put cbd4d0e7-c703-42b0-8cc8-f774d39e202c/state power="off"
 call lights cbd4d0e7-c703-42b0-8cc8-f774d39e202c set_brightness(brightness=42)
   sent put cbd4d0e7-c703-42b0-8cc8-f774d39e202c/state power="on"
   sent put cbd4d0e7-c703-42b0-8cc8-f774d39e202c/state brightness=42

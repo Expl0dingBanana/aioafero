@@ -63,6 +63,8 @@ cloud 9b91d984-6212-4cb2-aa20-bef41a26b5af color-temperature=6500
   lights 9b91d984-6212-4cb2-aa20-bef41a26b5af color_temperature temperature: 3000 -> 6500
 call lights 9b91d984-6212-4cb2-aa20-bef41a26b5af turn_on()
   nothing
+call lights 9b91d984-6212-4cb2-aa20-bef41a26b5af turn_on() after turn_off
+  sent put 9b91d984-6212-4cb2-aa20-bef41a26b5af/state power|primary="on"
 call lights 9b91d984-6212-4cb2-aa20-bef41a26b5af turn_off()
   sent put 9b91d984-6212-4cb2-aa20-bef41a26b5af/state power|primary="off"
   lights 9b91d984-6212-4cb2-aa20-bef41a26b5af on on: true -> false

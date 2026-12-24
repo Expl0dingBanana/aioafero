@@ -1103,3 +1103,24 @@ async def test_generate_events_from_update_refreshes_clones_and_dedupes(bridge, 
     assert len(clone.states) == 1
     assert clone.states[0].functionInstance == "trim"
     add_dev.assert_called_once_with(clone, clone.id)
+
+
+@pytest.mark.asyncio
+async def test_device_that_cannot_be_split_does_not_hide_the_others(
+    mocked_bridge, caplog
+):
+    """One sensor with data nobody expected used to drop the whole account."""
+    system = utils.create_hs_raw_from_dump("security-system.json")
+    for device in system:
+        for state in device["state"]["values"]:
+            if state["functionClass"] == "sensor-config" and state["value"]:
+                state["value"] = {"security-sensor-config-v2": {}}
+    data = system + utils.create_hs_raw_from_dump("light-a21.json")
+    for _ in range(2):
+        await mocked_bridge.events.generate_events_from_data(data)
+        await mocked_bridge.async_block_until_done()
+    assert len(mocked_bridge.lights.items) == 1
+    assert len(mocked_bridge.security_systems.items) == 1
+    assert len(mocked_bridge.security_systems_sensors.items) == 0
+    errors = [rec for rec in caplog.records if rec.levelname == "ERROR"]
+    assert [rec.getMessage().startswith("Unable to split") for rec in errors] == [True]

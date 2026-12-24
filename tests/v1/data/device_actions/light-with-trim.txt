@@ -106,6 +106,8 @@ cloud d3e61c24-eca8-4f29-86b2-a8eec1d97fed power|main="off"
   lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main on on: true -> false
 call lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main turn_on()
   nothing
+call lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main turn_on() after turn_off
+  sent put d3e61c24-eca8-4f29-86b2-a8eec1d97fed/state power|main="on"
 call lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main turn_off()
   sent put d3e61c24-eca8-4f29-86b2-a8eec1d97fed/state power|main="off"
   lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-main on on: true -> false
@@ -133,6 +135,8 @@ call lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim turn_on()
   lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim on on: false -> true
 call lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim turn_off()
   nothing
+call lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim turn_off() after turn_on
+  sent put d3e61c24-eca8-4f29-86b2-a8eec1d97fed/state power|trim="off"
 call lights d3e61c24-eca8-4f29-86b2-a8eec1d97fed-light-trim set_brightness(brightness=42)
   sent put d3e61c24-eca8-4f29-86b2-a8eec1d97fed/state power|trim="on"
   sent put d3e61c24-eca8-4f29-86b2-a8eec1d97fed/state brightness|trim=42

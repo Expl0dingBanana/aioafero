@@ -166,6 +166,8 @@ call fans 965cf635-002b-4c94-900b-9933e063b578 turn_on()
   fans 965cf635-002b-4c94-900b-9933e063b578 on on: false -> true
 call fans 965cf635-002b-4c94-900b-9933e063b578 turn_off()
   nothing
+call fans 965cf635-002b-4c94-900b-9933e063b578 turn_off() after turn_on
+  sent put 965cf635-002b-4c94-900b-9933e063b578/state power|fan-power="off"
 call fans 965cf635-002b-4c94-900b-9933e063b578 set_speed(speed=0)
   nothing
 call fans 965cf635-002b-4c94-900b-9933e063b578 set_speed(speed=34)
@@ -192,6 +194,8 @@ call fans 965cf635-002b-4c94-900b-9933e063b578 set_preset(preset=False)
   fans 965cf635-002b-4c94-900b-9933e063b578 on on: false -> true
 call lights 20a7b6d8-37aa-4b4e-a70e-23b9131d923d turn_on()
   nothing
+call lights 20a7b6d8-37aa-4b4e-a70e-23b9131d923d turn_on() after turn_off
+  sent put 20a7b6d8-37aa-4b4e-a70e-23b9131d923d/state power="on"
 call lights 20a7b6d8-37aa-4b4e-a70e-23b9131d923d turn_off()
   sent put 20a7b6d8-37aa-4b4e-a70e-23b9131d923d/state power="off"
   lights 20a7b6d8-37aa-4b4e-a70e-23b9131d923d on on: true -> false
@@ -227,6 +231,8 @@ call lights 20a7b6d8-37aa-4b4e-a70e-23b9131d923d set_effect(effect='chill')
   lights 20a7b6d8-37aa-4b4e-a70e-23b9131d923d effect effect: "fade-7" -> "chill"
 call lights 5880057c-d57b-4ad7-bb19-416cfff3866e turn_on()
   nothing
+call lights 5880057c-d57b-4ad7-bb19-416cfff3866e turn_on() after turn_off
+  sent put 5880057c-d57b-4ad7-bb19-416cfff3866e/state power="on"
 call lights 5880057c-d57b-4ad7-bb19-416cfff3866e turn_off()
   sent put 5880057c-d57b-4ad7-bb19-416cfff3866e/state power="off"
   lights 5880057c-d57b-4ad7-bb19-416cfff3866e on on: true -> false
@@ -262,6 +268,8 @@ call lights 5880057c-d57b-4ad7-bb19-416cfff3866e set_effect(effect='chill')
   lights 5880057c-d57b-4ad7-bb19-416cfff3866e effect effect: "rainbow" -> "chill"
 call lights bc5e86f4-e575-499d-aff8-1a0023be277e turn_on()
   nothing
+call lights bc5e86f4-e575-499d-aff8-1a0023be277e turn_on() after turn_off
+  sent put bc5e86f4-e575-499d-aff8-1a0023be277e/state power|light-power="on"
 call lights bc5e86f4-e575-499d-aff8-1a0023be277e turn_off()
   sent put bc5e86f4-e575-499d-aff8-1a0023be277e/state power|light-power="off"
   lights bc5e86f4-e575-499d-aff8-1a0023be277e on on: true -> false
@@ -279,3 +287,5 @@ call switches aaea5524-0c90-434c-8da0-132cbcb3be74 turn_on(instance=None)
   switches aaea5524-0c90-434c-8da0-132cbcb3be74 on None on: false -> true
 call switches aaea5524-0c90-434c-8da0-132cbcb3be74 turn_off(instance=None)
   nothing
+call switches aaea5524-0c90-434c-8da0-132cbcb3be74 turn_off(instance=None) after turn_on
+  sent put aaea5524-0c90-434c-8da0-132cbcb3be74/state power="off"

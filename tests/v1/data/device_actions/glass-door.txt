@@ -18,3 +18,5 @@ call switches 89d12e53-2c38-46b3-af2a-ced1ccc04c39 turn_on(instance=None)
   switches 89d12e53-2c38-46b3-af2a-ced1ccc04c39 on None on: false -> true
 call switches 89d12e53-2c38-46b3-af2a-ced1ccc04c39 turn_off(instance=None)
   nothing
+call switches 89d12e53-2c38-46b3-af2a-ced1ccc04c39 turn_off(instance=None) after turn_on
+  sent put 89d12e53-2c38-46b3-af2a-ced1ccc04c39/state power="off"

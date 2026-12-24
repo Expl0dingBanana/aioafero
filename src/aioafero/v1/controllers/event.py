@@ -96,6 +96,8 @@ class EventStream:
         self._polling_interval: int = polling_interval
         self._discovery_interval: int = discovery_interval
         self._multiple_device_finder: dict[str, callable] = {}
+        # Splits that failed, so that not every poll logs a traceback
+        self._split_failures: set[tuple[str, str]] = set()
         self._version_poll_time: dt.datetime | None = None
         self._version_poll_enabled: bool = poll_version
         self._first_poll_completed: bool = False
@@ -375,7 +377,18 @@ class EventStream:
         """Split Afero devices into multiple devices where required."""
         for name, multi_dev_callable in self._multiple_device_finder.items():
             for dev in devices[:]:
-                split_devs: CallbackResponse = multi_dev_callable(dev)
+                try:
+                    split_devs: CallbackResponse = multi_dev_callable(dev)
+                except Exception as err:  # noqa: BLE001
+                    # One device must not hide the rest of the account
+                    log = (
+                        self._logger.debug
+                        if (name, dev.id) in self._split_failures
+                        else self._logger.exception
+                    )
+                    self._split_failures.add((name, dev.id))
+                    log("Unable to split %s with %s: %r", dev.id, name, err)
+                    continue
                 if split_devs.remove_original:
                     with contextlib.suppress(KeyError):
                         devices.remove(dev)

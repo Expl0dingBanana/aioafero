@@ -54,6 +54,8 @@ cloud dd883754-e9f2-4c48-b755-09bf6ce776be color-mode="color"
   lights dd883754-e9f2-4c48-b755-09bf6ce776be color_mode mode: "white" -> "color"
 call lights dd883754-e9f2-4c48-b755-09bf6ce776be turn_on()
   nothing
+call lights dd883754-e9f2-4c48-b755-09bf6ce776be turn_on() after turn_off
+  sent put dd883754-e9f2-4c48-b755-09bf6ce776be/state power="on"
 call lights dd883754-e9f2-4c48-b755-09bf6ce776be turn_off()
   sent put dd883754-e9f2-4c48-b755-09bf6ce776be/state power="off"
   lights dd883754-e9f2-4c48-b755-09bf6ce776be on on: true -> false

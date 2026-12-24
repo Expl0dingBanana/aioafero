@@ -36,7 +36,22 @@ BYPASS_MODES = {
     4: "On",
 }
 
+UNKNOWN_MODE = "Unknown"
+
 UPDATE_TIME = 3  # Seconds after performing an action to refresh state
+
+
+def mode_name(modes: dict[int, str], value: int) -> str:
+    """Return the name of a mode. One that is not known keeps its number."""
+    return modes.get(value, f"{UNKNOWN_MODE} ({value})")
+
+
+def mode_value(modes: dict[int, str], name: str) -> int:
+    """Return the number of a mode, the reverse of :func:`mode_name`."""
+    for value, known in modes.items():
+        if known == name:
+            return value
+    return int(name.removeprefix(f"{UNKNOWN_MODE} (").removesuffix(")"))
 
 
 def get_sensor_ids(device) -> set[int]:
@@ -77,14 +92,18 @@ def get_valid_states(afero_states: list, sensor_id: int) -> list:
                 AferoState(
                     functionClass="tampered",
                     functionInstance=None,
-                    value=GENERIC_MODES[state.value[top_level_key]["tampered"]],
+                    value=mode_name(
+                        GENERIC_MODES, state.value[top_level_key]["tampered"]
+                    ),
                 )
             )
             valid_states.append(
                 AferoState(
                     functionClass="triggered",
                     functionInstance=None,
-                    value=GENERIC_MODES[state.value[top_level_key]["triggered"]],
+                    value=mode_name(
+                        GENERIC_MODES, state.value[top_level_key]["triggered"]
+                    ),
                 )
             )
             valid_states.append(
@@ -99,21 +118,27 @@ def get_valid_states(afero_states: list, sensor_id: int) -> list:
                 AferoState(
                     functionClass="chirpMode",
                     functionInstance=None,
-                    value=GENERIC_MODES[state.value[top_level_key]["chirpMode"]],
+                    value=mode_name(
+                        GENERIC_MODES, state.value[top_level_key]["chirpMode"]
+                    ),
                 )
             )
             valid_states.append(
                 AferoState(
                     functionClass="triggerType",
                     functionInstance=None,
-                    value=TRIGGER_MODES[state.value[top_level_key]["triggerType"]],
+                    value=mode_name(
+                        TRIGGER_MODES, state.value[top_level_key]["triggerType"]
+                    ),
                 )
             )
             valid_states.append(
                 AferoState(
                     functionClass="bypassType",
                     functionInstance=None,
-                    value=BYPASS_MODES[state.value[top_level_key]["bypassType"]],
+                    value=mode_name(
+                        BYPASS_MODES, state.value[top_level_key]["bypassType"]
+                    ),
                 )
             )
             valid_states.append(

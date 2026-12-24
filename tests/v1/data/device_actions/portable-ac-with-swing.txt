@@ -63,3 +63,5 @@ call switches c31e1854-87de-47a7-ac62-f1cefe3ecba4-portable-ac-power turn_on(ins
   switches c31e1854-87de-47a7-ac62-f1cefe3ecba4-portable-ac-power on None on: false -> true
 call switches c31e1854-87de-47a7-ac62-f1cefe3ecba4-portable-ac-power turn_off(instance=None)
   nothing
+call switches c31e1854-87de-47a7-ac62-f1cefe3ecba4-portable-ac-power turn_off(instance=None) after turn_on
+  sent put c31e1854-87de-47a7-ac62-f1cefe3ecba4/state power="off"

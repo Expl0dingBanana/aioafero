@@ -34,6 +34,8 @@ call lights ebda9f3b-05bc-4764-a9f7-e2d52f707130 turn_on()
   lights ebda9f3b-05bc-4764-a9f7-e2d52f707130 on on: false -> true
 call lights ebda9f3b-05bc-4764-a9f7-e2d52f707130 turn_off()
   nothing
+call lights ebda9f3b-05bc-4764-a9f7-e2d52f707130 turn_off() after turn_on
+  sent put ebda9f3b-05bc-4764-a9f7-e2d52f707130/state power|gang-1="off"
 call lights ebda9f3b-05bc-4764-a9f7-e2d52f707130 set_brightness(brightness=42)
   sent put ebda9f3b-05bc-4764-a9f7-e2d52f707130/state power|gang-1="on"
   sent put ebda9f3b-05bc-4764-a9f7-e2d52f707130/state brightness|gang-1=42

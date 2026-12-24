@@ -50,6 +50,8 @@ cloud 76b2be4c-b684-4295-8594-6f13ee20a5c3 error-flag|acz-error=true
   nothing
 call fans 066c0e38-c49b-4f60-b805-486dc07cab74 turn_on()
   nothing
+call fans 066c0e38-c49b-4f60-b805-486dc07cab74 turn_on() after turn_off
+  sent put 066c0e38-c49b-4f60-b805-486dc07cab74/state power|fan-power="on"
 call fans 066c0e38-c49b-4f60-b805-486dc07cab74 turn_off()
   sent put 066c0e38-c49b-4f60-b805-486dc07cab74/state power|fan-power="off"
   fans 066c0e38-c49b-4f60-b805-486dc07cab74 on on: true -> false
@@ -73,6 +75,8 @@ call fans 066c0e38-c49b-4f60-b805-486dc07cab74 set_preset(preset=False)
   fans 066c0e38-c49b-4f60-b805-486dc07cab74 preset enabled: true -> false
 call lights 3a0c5015-c19d-417f-8e08-e71cd5bc221b turn_on()
   nothing
+call lights 3a0c5015-c19d-417f-8e08-e71cd5bc221b turn_on() after turn_off
+  sent put 3a0c5015-c19d-417f-8e08-e71cd5bc221b/state power|light-power="on"
 call lights 3a0c5015-c19d-417f-8e08-e71cd5bc221b turn_off()
   sent put 3a0c5015-c19d-417f-8e08-e71cd5bc221b/state power|light-power="off"
   lights 3a0c5015-c19d-417f-8e08-e71cd5bc221b on on: true -> false

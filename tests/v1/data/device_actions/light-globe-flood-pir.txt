@@ -66,6 +66,8 @@ call lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 turn_on()
   lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 on on: false -> true
 call lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 turn_off()
   nothing
+call lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 turn_off() after turn_on
+  sent put c12e2c2c-c009-41bb-963f-d4f3a77d6928/state power="off"
 call lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 set_brightness(brightness=42)
   sent put c12e2c2c-c009-41bb-963f-d4f3a77d6928/state power="on"
   sent put c12e2c2c-c009-41bb-963f-d4f3a77d6928/state brightness=42
@@ -101,10 +103,14 @@ call lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 set_effect(effect='fade-3')
   lights c12e2c2c-c009-41bb-963f-d4f3a77d6928 on on: false -> true
 call switches c12e2c2c-c009-41bb-963f-d4f3a77d6928-light-light-sensor-enabled turn_on(instance='light-sensor-enabled')
   nothing
+call switches c12e2c2c-c009-41bb-963f-d4f3a77d6928-light-light-sensor-enabled turn_on(instance='light-sensor-enabled') after turn_off
+  nothing
 call switches c12e2c2c-c009-41bb-963f-d4f3a77d6928-light-light-sensor-enabled turn_off(instance='light-sensor-enabled')
   sent put c12e2c2c-c009-41bb-963f-d4f3a77d6928/state toggle|light-sensor-enabled="off"
   switches c12e2c2c-c009-41bb-963f-d4f3a77d6928-light-light-sensor-enabled on light-sensor-enabled on: true -> false
 call switches c12e2c2c-c009-41bb-963f-d4f3a77d6928-light-motion-detection-enabled turn_on(instance='motion-detection-enabled')
+  nothing
+call switches c12e2c2c-c009-41bb-963f-d4f3a77d6928-light-motion-detection-enabled turn_on(instance='motion-detection-enabled') after turn_off
   nothing
 call switches c12e2c2c-c009-41bb-963f-d4f3a77d6928-light-motion-detection-enabled turn_off(instance='motion-detection-enabled')
   sent put c12e2c2c-c009-41bb-963f-d4f3a77d6928/state toggle|motion-detection-enabled="off"

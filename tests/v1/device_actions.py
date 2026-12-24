@@ -29,9 +29,21 @@ ACTIONS_DIR = Path(__file__).parent / "data" / "device_actions"
 # Enough to see that options are told apart without listing every effect
 MAX_OPTIONS = 8
 
+# What a sensor of a security system can report, with a number no one knows
+SENSOR_FIELDS = {
+    "sensor-state": {"triggered": (0, 1), "tampered": (0, 1), "missing": (0, 1)},
+    "sensor-config": {
+        "chirpMode": (0, 1),
+        "triggerType": (0, 1, 2, 3),
+        "bypassType": (0, 1, 4, 99),
+    },
+}
+
 REAL_SLEEP = asyncio.sleep
 
 PUSHED = ", pushed"
+
+OPPOSITES = {"turn_on": "turn_off", "turn_off": "turn_on"}
 
 type Step = tuple[str, list[str]]
 
@@ -84,6 +96,12 @@ def other_states(definition: dict, current: Any) -> Iterator[tuple[Any, str, str
                 yield value, encoded.get("key"), str(value)
     elif definition["functionClass"] == "color-rgb":
         yield {"color-rgb": {"r": 10, "g": 20, "b": 30}}, None, ""
+    elif definition["functionClass"] in SENSOR_FIELDS and current:
+        ((key, fields),) = current.items()
+        for field, values in SENSOR_FIELDS[definition["functionClass"]].items():
+            for value in values:
+                if value != fields[field]:
+                    yield {key: fields | {field: value}}, None, ""
 
 
 async def quick_sleep(delay: float, *args: Any) -> None:
@@ -119,6 +137,7 @@ def light_calls(light: Any) -> Iterator[tuple[str, dict]]:
     if light.color_individual:
         for slot in sorted(light.color_individual.slots):
             yield "activate_color_sequence_v2", {"slot": slot}
+            yield "set_color_sequence_v2", {"slot": slot, "motion_speed": 7}
 
 
 def climate_calls(climate: Any) -> Iterator[tuple[str, dict]]:
@@ -311,7 +330,18 @@ async def record(bridge: AferoBridgeV1, dump: str) -> list[Step]:
             action = getattr(bridge._controllers[name], method)
             arguments = ", ".join(f"{key}={val!r}" for key, val in kwargs.items())
             title = f"call {name} {resource_id} {method}({arguments})"
-            steps.append((title, await attempt(action(resource_id, **kwargs))))
+            outcome = await attempt(action(resource_id, **kwargs))
+            steps.append((title, outcome))
+            if outcome or method not in OPPOSITES:
+                continue
+            # It is already in that state, so start from the other one
+            opposite = OPPOSITES[method]
+            await getattr(bridge._controllers[name], opposite)(resource_id)
+            await settle(bridge)
+            sent.clear()
+            dirty = True
+            await action(resource_id)
+            steps.append((f"{title} after {opposite}", [*sent]))
     return steps
 
 

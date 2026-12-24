@@ -75,6 +75,8 @@ call fans 239cad23-b667-49a3-b11a-a077beb50e80 turn_on()
   fans 239cad23-b667-49a3-b11a-a077beb50e80 on on: false -> true
 call fans 239cad23-b667-49a3-b11a-a077beb50e80 turn_off()
   nothing
+call fans 239cad23-b667-49a3-b11a-a077beb50e80 turn_off() after turn_on
+  sent put 239cad23-b667-49a3-b11a-a077beb50e80/state power|fan-power="off"
 call fans 239cad23-b667-49a3-b11a-a077beb50e80 set_speed(speed=0)
   nothing
 call fans 239cad23-b667-49a3-b11a-a077beb50e80 set_speed(speed=34)
@@ -97,6 +99,8 @@ call fans 239cad23-b667-49a3-b11a-a077beb50e80 set_preset(preset=False)
   fans 239cad23-b667-49a3-b11a-a077beb50e80 on on: false -> true
 call lights c6627fad-38a3-4643-928c-bb03c801f717 turn_on()
   nothing
+call lights c6627fad-38a3-4643-928c-bb03c801f717 turn_on() after turn_off
+  sent put c6627fad-38a3-4643-928c-bb03c801f717/state power|light-power="on"
 call lights c6627fad-38a3-4643-928c-bb03c801f717 turn_off()
   sent put c6627fad-38a3-4643-928c-bb03c801f717/state power|light-power="off"
   lights c6627fad-38a3-4643-928c-bb03c801f717 on on: true -> false
@@ -124,22 +128,32 @@ call switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-humidity-detectio
   switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-humidity-detection-enabled on humidity-detection-enabled on: false -> true
 call switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-humidity-detection-enabled turn_off(instance='humidity-detection-enabled')
   nothing
+call switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-humidity-detection-enabled turn_off(instance='humidity-detection-enabled') after turn_on
+  nothing
 call switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-humidity-sensor-led turn_on(instance='humidity-sensor-led')
   sent put 44620d02-8b62-49ce-afe8-1ea8f15e0ec5/state toggle|humidity-sensor-led="on"
   switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-humidity-sensor-led on humidity-sensor-led on: false -> true
 call switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-humidity-sensor-led turn_off(instance='humidity-sensor-led')
   nothing
+call switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-humidity-sensor-led turn_off(instance='humidity-sensor-led') after turn_on
+  nothing
 call switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-motion-detection-enabled-exhaust-fan turn_on(instance='motion-detection-enabled-exhaust-fan')
+  nothing
+call switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-motion-detection-enabled-exhaust-fan turn_on(instance='motion-detection-enabled-exhaust-fan') after turn_off
   nothing
 call switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-motion-detection-enabled-exhaust-fan turn_off(instance='motion-detection-enabled-exhaust-fan')
   sent put 44620d02-8b62-49ce-afe8-1ea8f15e0ec5/state toggle|motion-detection-enabled-exhaust-fan="off"
   switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-motion-detection-enabled-exhaust-fan on motion-detection-enabled-exhaust-fan on: true -> false
 call switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-motion-sensor-led turn_on(instance='motion-sensor-led')
   nothing
+call switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-motion-sensor-led turn_on(instance='motion-sensor-led') after turn_off
+  nothing
 call switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-motion-sensor-led turn_off(instance='motion-sensor-led')
   sent put 44620d02-8b62-49ce-afe8-1ea8f15e0ec5/state toggle|motion-sensor-led="off"
   switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-motion-sensor-led on motion-sensor-led on: true -> false
 call switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-speaker-power turn_on(instance='speaker-power')
+  nothing
+call switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-speaker-power turn_on(instance='speaker-power') after turn_off
   nothing
 call switches 44620d02-8b62-49ce-afe8-1ea8f15e0ec5-exhaust-fan-speaker-power turn_off(instance='speaker-power')
   sent put 44620d02-8b62-49ce-afe8-1ea8f15e0ec5/state toggle|speaker-power="off"

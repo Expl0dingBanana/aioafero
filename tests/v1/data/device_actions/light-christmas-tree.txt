@@ -47,6 +47,8 @@ cloud a8a7815b-f60c-4f0a-8c9a-103724195c2f power-off-timer=1440
   nothing
 call lights a8a7815b-f60c-4f0a-8c9a-103724195c2f turn_on()
   nothing
+call lights a8a7815b-f60c-4f0a-8c9a-103724195c2f turn_on() after turn_off
+  sent put a8a7815b-f60c-4f0a-8c9a-103724195c2f/state power="on"
 call lights a8a7815b-f60c-4f0a-8c9a-103724195c2f turn_off()
   sent put a8a7815b-f60c-4f0a-8c9a-103724195c2f/state power="off"
   lights a8a7815b-f60c-4f0a-8c9a-103724195c2f on on: true -> false

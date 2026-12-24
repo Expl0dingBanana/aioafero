@@ -33,6 +33,8 @@ cloud 5413fdac-abf6-466e-bebe-3f5d322f2ead color-sequence|preset="flash"
   lights 5413fdac-abf6-466e-bebe-3f5d322f2ead effect effect: "fade-3" -> "flash"
 call lights 5413fdac-abf6-466e-bebe-3f5d322f2ead turn_on()
   nothing
+call lights 5413fdac-abf6-466e-bebe-3f5d322f2ead turn_on() after turn_off
+  sent put 5413fdac-abf6-466e-bebe-3f5d322f2ead/state power="on"
 call lights 5413fdac-abf6-466e-bebe-3f5d322f2ead turn_off()
   sent put 5413fdac-abf6-466e-bebe-3f5d322f2ead/state power="off"
   lights 5413fdac-abf6-466e-bebe-3f5d322f2ead on on: true -> false

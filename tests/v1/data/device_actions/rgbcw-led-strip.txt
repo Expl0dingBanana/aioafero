@@ -91,6 +91,8 @@ cloud 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 restore-values="restored"
   nothing
 call lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 turn_on()
   nothing
+call lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 turn_on() after turn_off
+  sent put 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6/state power|primary="on"
 call lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 turn_off()
   sent put 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6/state power|primary="off"
   lights 6eb29bd7-85d1-409c-b3fa-d8aaf0e348d6 on on: true -> false
