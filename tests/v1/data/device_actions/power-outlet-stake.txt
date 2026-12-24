@@ -1,0 +1,166 @@
+cloud 6f17133e-685a-4989-9b84-0168f2d159b1 available=false
+  lights 6f17133e-685a-4989-9b84-0168f2d159b1 available: true -> false
+cloud 6f17133e-685a-4989-9b84-0168f2d159b1 timer|light=1440
+  nothing
+cloud 6f17133e-685a-4989-9b84-0168f2d159b1 power|light="off"
+  lights 6f17133e-685a-4989-9b84-0168f2d159b1 on on: true -> false
+cloud 6e8787d0-4142-4f96-800f-d2fa035fe611 available=false
+  lights 6e8787d0-4142-4f96-800f-d2fa035fe611 available: true -> false
+cloud 6e8787d0-4142-4f96-800f-d2fa035fe611 timer|light=1440
+  nothing
+cloud 6e8787d0-4142-4f96-800f-d2fa035fe611 power|light="off"
+  lights 6e8787d0-4142-4f96-800f-d2fa035fe611 on on: true -> false
+cloud e920efcb-8f97-4405-8a01-f0c9e6e58c56 available=false
+  devices e920efcb-8f97-4405-8a01-f0c9e6e58c56 available: true -> false
+  switches e920efcb-8f97-4405-8a01-f0c9e6e58c56 available: true -> false
+cloud e920efcb-8f97-4405-8a01-f0c9e6e58c56 dark-mode="on"
+  nothing
+cloud e920efcb-8f97-4405-8a01-f0c9e6e58c56 abc-state="transmitter-initialized"
+  nothing
+cloud e920efcb-8f97-4405-8a01-f0c9e6e58c56 abc-state="receiver-key-mismatch"
+  nothing
+cloud e920efcb-8f97-4405-8a01-f0c9e6e58c56 abc-state="receiver-initialized"
+  nothing
+cloud e920efcb-8f97-4405-8a01-f0c9e6e58c56 power|primary="off"
+  switches e920efcb-8f97-4405-8a01-f0c9e6e58c56 on primary on: true -> false
+cloud c3bacc93-07eb-442a-85c6-da47a077be0b available=true
+  devices c3bacc93-07eb-442a-85c6-da47a077be0b available: false -> true
+  switches c3bacc93-07eb-442a-85c6-da47a077be0b available: false -> true
+cloud c3bacc93-07eb-442a-85c6-da47a077be0b power="off"
+  switches c3bacc93-07eb-442a-85c6-da47a077be0b on None on: true -> false
+cloud c3bacc93-07eb-442a-85c6-da47a077be0b timer=1440
+  nothing
+cloud e9952806-7a01-4123-acd6-3b9bab319302 available=true
+  devices e9952806-7a01-4123-acd6-3b9bab319302 available: false -> true
+  switches e9952806-7a01-4123-acd6-3b9bab319302 available: false -> true
+cloud e9952806-7a01-4123-acd6-3b9bab319302 power="off"
+  switches e9952806-7a01-4123-acd6-3b9bab319302 on None on: true -> false
+cloud e9952806-7a01-4123-acd6-3b9bab319302 timer=1440
+  nothing
+cloud ce481496-605c-4310-ba47-fcea2f57b27d available=false
+  devices ce481496-605c-4310-ba47-fcea2f57b27d available: true -> false
+  switches ce481496-605c-4310-ba47-fcea2f57b27d available: true -> false
+cloud ce481496-605c-4310-ba47-fcea2f57b27d power="off"
+  switches ce481496-605c-4310-ba47-fcea2f57b27d on None on: true -> false
+cloud ce481496-605c-4310-ba47-fcea2f57b27d timer=1440
+  nothing
+cloud 9848002c-2f9d-47f9-850e-4e66644b8c83 available=false
+  devices 9848002c-2f9d-47f9-850e-4e66644b8c83 available: true -> false
+  switches 9848002c-2f9d-47f9-850e-4e66644b8c83 available: true -> false
+cloud 9848002c-2f9d-47f9-850e-4e66644b8c83 power="off"
+  switches 9848002c-2f9d-47f9-850e-4e66644b8c83 on None on: true -> false
+cloud 9848002c-2f9d-47f9-850e-4e66644b8c83 timer=1440
+  nothing
+cloud a666a14c-e10c-47d8-b328-f28b7da7e11c available=false
+  devices a666a14c-e10c-47d8-b328-f28b7da7e11c available: true -> false
+  switches a666a14c-e10c-47d8-b328-f28b7da7e11c available: true -> false
+cloud a666a14c-e10c-47d8-b328-f28b7da7e11c power="off"
+  switches a666a14c-e10c-47d8-b328-f28b7da7e11c on None on: true -> false
+cloud a666a14c-e10c-47d8-b328-f28b7da7e11c timer=1440
+  nothing
+cloud 6f6330a3-5d7f-42f3-b7af-f9567e12c11b available=false
+  devices 6f6330a3-5d7f-42f3-b7af-f9567e12c11b available: true -> false
+  switches 6f6330a3-5d7f-42f3-b7af-f9567e12c11b available: true -> false
+cloud 6f6330a3-5d7f-42f3-b7af-f9567e12c11b dark-mode="on"
+  nothing
+cloud 6f6330a3-5d7f-42f3-b7af-f9567e12c11b abc-state="transmitter-initialized"
+  nothing
+cloud 6f6330a3-5d7f-42f3-b7af-f9567e12c11b abc-state="receiver-key-mismatch"
+  nothing
+cloud 6f6330a3-5d7f-42f3-b7af-f9567e12c11b abc-state="receiver-initialized"
+  nothing
+cloud 6f6330a3-5d7f-42f3-b7af-f9567e12c11b power|primary="off"
+  switches 6f6330a3-5d7f-42f3-b7af-f9567e12c11b on primary on: true -> false
+cloud 0367c92c-7864-405a-a7f9-5422f56717d6 available=false
+  switches 0367c92c-7864-405a-a7f9-5422f56717d6 available: true -> false
+cloud 0367c92c-7864-405a-a7f9-5422f56717d6 timer|outlets=1440
+  nothing
+cloud 0367c92c-7864-405a-a7f9-5422f56717d6 power|outlets="off"
+  switches 0367c92c-7864-405a-a7f9-5422f56717d6 on outlets on: true -> false
+cloud 1d3a96e8-a4c2-4bca-9695-5b9099bd53c5 available=false
+  switches 1d3a96e8-a4c2-4bca-9695-5b9099bd53c5 available: true -> false
+cloud 1d3a96e8-a4c2-4bca-9695-5b9099bd53c5 timer|outlets=1440
+  nothing
+cloud 1d3a96e8-a4c2-4bca-9695-5b9099bd53c5 power|outlets="on"
+  switches 1d3a96e8-a4c2-4bca-9695-5b9099bd53c5 on outlets on: false -> true
+call lights 6e8787d0-4142-4f96-800f-d2fa035fe611 turn_on()
+  nothing
+call lights 6e8787d0-4142-4f96-800f-d2fa035fe611 turn_on() after turn_off
+  sent put 6e8787d0-4142-4f96-800f-d2fa035fe611/state power|light="on"
+call lights 6e8787d0-4142-4f96-800f-d2fa035fe611 turn_off()
+  sent put 6e8787d0-4142-4f96-800f-d2fa035fe611/state power|light="off"
+  lights 6e8787d0-4142-4f96-800f-d2fa035fe611 on on: true -> false
+call lights 6e8787d0-4142-4f96-800f-d2fa035fe611 set_brightness(brightness=42)
+  nothing
+call lights 6f17133e-685a-4989-9b84-0168f2d159b1 turn_on()
+  nothing
+call lights 6f17133e-685a-4989-9b84-0168f2d159b1 turn_on() after turn_off
+  sent put 6f17133e-685a-4989-9b84-0168f2d159b1/state power|light="on"
+call lights 6f17133e-685a-4989-9b84-0168f2d159b1 turn_off()
+  sent put 6f17133e-685a-4989-9b84-0168f2d159b1/state power|light="off"
+  lights 6f17133e-685a-4989-9b84-0168f2d159b1 on on: true -> false
+call lights 6f17133e-685a-4989-9b84-0168f2d159b1 set_brightness(brightness=42)
+  nothing
+call switches 0367c92c-7864-405a-a7f9-5422f56717d6 turn_on(instance='outlets')
+  nothing
+call switches 0367c92c-7864-405a-a7f9-5422f56717d6 turn_on(instance='outlets') after turn_off
+  nothing
+call switches 0367c92c-7864-405a-a7f9-5422f56717d6 turn_off(instance='outlets')
+  sent put 0367c92c-7864-405a-a7f9-5422f56717d6/state power|outlets="off"
+  switches 0367c92c-7864-405a-a7f9-5422f56717d6 on outlets on: true -> false
+call switches 1d3a96e8-a4c2-4bca-9695-5b9099bd53c5 turn_on(instance='outlets')
+  sent put 1d3a96e8-a4c2-4bca-9695-5b9099bd53c5/state power|outlets="on"
+  switches 1d3a96e8-a4c2-4bca-9695-5b9099bd53c5 on outlets on: false -> true
+call switches 1d3a96e8-a4c2-4bca-9695-5b9099bd53c5 turn_off(instance='outlets')
+  nothing
+call switches 1d3a96e8-a4c2-4bca-9695-5b9099bd53c5 turn_off(instance='outlets') after turn_on
+  nothing
+call switches 6f6330a3-5d7f-42f3-b7af-f9567e12c11b turn_on(instance='primary')
+  nothing
+call switches 6f6330a3-5d7f-42f3-b7af-f9567e12c11b turn_on(instance='primary') after turn_off
+  nothing
+call switches 6f6330a3-5d7f-42f3-b7af-f9567e12c11b turn_off(instance='primary')
+  sent put 6f6330a3-5d7f-42f3-b7af-f9567e12c11b/state power|primary="off"
+  switches 6f6330a3-5d7f-42f3-b7af-f9567e12c11b on primary on: true -> false
+call switches 9848002c-2f9d-47f9-850e-4e66644b8c83 turn_on(instance=None)
+  nothing
+call switches 9848002c-2f9d-47f9-850e-4e66644b8c83 turn_on(instance=None) after turn_off
+  sent put 9848002c-2f9d-47f9-850e-4e66644b8c83/state power="on"
+call switches 9848002c-2f9d-47f9-850e-4e66644b8c83 turn_off(instance=None)
+  sent put 9848002c-2f9d-47f9-850e-4e66644b8c83/state power="off"
+  switches 9848002c-2f9d-47f9-850e-4e66644b8c83 on None on: true -> false
+call switches a666a14c-e10c-47d8-b328-f28b7da7e11c turn_on(instance=None)
+  nothing
+call switches a666a14c-e10c-47d8-b328-f28b7da7e11c turn_on(instance=None) after turn_off
+  sent put a666a14c-e10c-47d8-b328-f28b7da7e11c/state power="on"
+call switches a666a14c-e10c-47d8-b328-f28b7da7e11c turn_off(instance=None)
+  sent put a666a14c-e10c-47d8-b328-f28b7da7e11c/state power="off"
+  switches a666a14c-e10c-47d8-b328-f28b7da7e11c on None on: true -> false
+call switches c3bacc93-07eb-442a-85c6-da47a077be0b turn_on(instance=None)
+  nothing
+call switches c3bacc93-07eb-442a-85c6-da47a077be0b turn_on(instance=None) after turn_off
+  sent put c3bacc93-07eb-442a-85c6-da47a077be0b/state power="on"
+call switches c3bacc93-07eb-442a-85c6-da47a077be0b turn_off(instance=None)
+  sent put c3bacc93-07eb-442a-85c6-da47a077be0b/state power="off"
+  switches c3bacc93-07eb-442a-85c6-da47a077be0b on None on: true -> false
+call switches ce481496-605c-4310-ba47-fcea2f57b27d turn_on(instance=None)
+  nothing
+call switches ce481496-605c-4310-ba47-fcea2f57b27d turn_on(instance=None) after turn_off
+  sent put ce481496-605c-4310-ba47-fcea2f57b27d/state power="on"
+call switches ce481496-605c-4310-ba47-fcea2f57b27d turn_off(instance=None)
+  sent put ce481496-605c-4310-ba47-fcea2f57b27d/state power="off"
+  switches ce481496-605c-4310-ba47-fcea2f57b27d on None on: true -> false
+call switches e920efcb-8f97-4405-8a01-f0c9e6e58c56 turn_on(instance='primary')
+  nothing
+call switches e920efcb-8f97-4405-8a01-f0c9e6e58c56 turn_on(instance='primary') after turn_off
+  nothing
+call switches e920efcb-8f97-4405-8a01-f0c9e6e58c56 turn_off(instance='primary')
+  sent put e920efcb-8f97-4405-8a01-f0c9e6e58c56/state power|primary="off"
+  switches e920efcb-8f97-4405-8a01-f0c9e6e58c56 on primary on: true -> false
+call switches e9952806-7a01-4123-acd6-3b9bab319302 turn_on(instance=None)
+  nothing
+call switches e9952806-7a01-4123-acd6-3b9bab319302 turn_on(instance=None) after turn_off
+  sent put e9952806-7a01-4123-acd6-3b9bab319302/state power="on"
+call switches e9952806-7a01-4123-acd6-3b9bab319302 turn_off(instance=None)
+  sent put e9952806-7a01-4123-acd6-3b9bab319302/state power="off"
+  switches e9952806-7a01-4123-acd6-3b9bab319302 on None on: true -> false

@@ -1,0 +1,115 @@
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 available=false
+  devices 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 available: true -> false
+  lights 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 available: true -> false
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 schedule-pause|active="on"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 brightness-algorithm="linear"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 abc-state="transmitter-and-receiver-initialized"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 abc-state="transmitter-initialized"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 abc-state="receiver-initialized"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 abc-state="receiver-key-mismatch"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 abc-state="transmitter-initialized-receiver-key-mismatch"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 vacation-mode-group="group-e"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 vacation-mode-group="group-b"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 vacation-mode-group="group-d"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 vacation-mode-group="group-c"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 vacation-mode-group="opt-out"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 vacation-mode-group="group-a"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 dark-threshold|dark-threshold=5
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 trim|low-trim=0
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 trim|low-trim=50
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 fade-duration|fade-on=0
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 fade-duration|fade-on=60
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 brightness=100
+  lights 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 dimming brightness: 1 -> 100
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 power-off-timer=1440
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 power="off"
+  lights 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 on on: true -> false
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 auto-off-timer|auto-off=5
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 auto-off-timer|auto-off=3600
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 grace-period|grace-period=30
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 pir-sensitivity|pir=0
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 pir-sensitivity|pir=100
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 double-press-behavior|gang-1-on-brightness=0
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 dark-determination="sunrise-sunset"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 dark-determination="off"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 circuit-mode="afero-same-other"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 circuit-mode="afero-other-standard-nondimmable"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 circuit-mode="standard-nondimmable"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 circuit-mode="afero-unknown"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 circuit-mode="afero-same"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 circuit-mode="default-afero-unknown"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 circuit-mode="default-standard-dimmable"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 circuit-mode="afero-same-standard-nondimmable"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 led-configuration="on"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 led-configuration="off"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 bright-threshold|bright-threshold=30
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 bright-threshold|bright-threshold=95
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 sensor-mode="manual"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 sensor-mode="auto-off"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 max-on-time|gang-1=1440
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 vacation-mode-enable="on"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 trim|high-trim=50
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 abc-mode="only-transmit-not-connected"
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 fade-duration|fade-off=0
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 fade-duration|fade-off=60
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 double-press-behavior|gang-1-off-brightness=0
+  nothing
+cloud 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 double-press-behavior|gang-1-off-brightness=100
+  nothing
+call lights 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 turn_on()
+  nothing
+call lights 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 turn_on() after turn_off
+  sent put 9910e259-2cf7-4dc3-88b3-6ef8437e54b0/state power="on"
+call lights 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 turn_off()
+  sent put 9910e259-2cf7-4dc3-88b3-6ef8437e54b0/state power="off"
+  lights 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 on on: true -> false
+call lights 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 set_brightness(brightness=42)
+  sent put 9910e259-2cf7-4dc3-88b3-6ef8437e54b0/state brightness=42
+  lights 9910e259-2cf7-4dc3-88b3-6ef8437e54b0 dimming brightness: 1 -> 42

@@ -1,0 +1,83 @@
+{
+  "devices": {
+    "9910e259-2cf7-4dc3-88b3-6ef8437e54b0": {
+      "metadevice": "9910e259-2cf7-4dc3-88b3-6ef8437e54b0",
+      "available": true,
+      "device_information": {
+        "device_class": "light",
+        "default_image": "smart-dimmer-icon",
+        "default_name": "Dimmer",
+        "manufacturer": "Commercial Electric",
+        "model": "HPDA311CWB",
+        "name": "friendly-device-0",
+        "parent_id": "43fd3df0-9275-463b-aefc-ab183537a357",
+        "wifi_mac": "f5dea58f-e977-4dc4-9019-1ad6768aa660",
+        "ble_mac": "fc4b37f1-170f-48be-a92c-e7f6c554d3a9",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -67,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    }
+  },
+  "lights": {
+    "9910e259-2cf7-4dc3-88b3-6ef8437e54b0": {
+      "metadevice": "9910e259-2cf7-4dc3-88b3-6ef8437e54b0",
+      "available": true,
+      "device_information": {
+        "device_class": "light",
+        "default_image": "smart-dimmer-icon",
+        "default_name": "Dimmer",
+        "manufacturer": "Commercial Electric",
+        "model": "HPDA311CWB",
+        "name": "friendly-device-0",
+        "parent_id": "43fd3df0-9275-463b-aefc-ab183537a357",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "light",
+      "on": {
+        "function_class": "power",
+        "function_instance": null,
+        "on": true
+      },
+      "color": null,
+      "color_mode": null,
+      "color_modes": [],
+      "color_mode_hints": null,
+      "color_temperature": null,
+      "dimming": {
+        "function_class": "brightness",
+        "function_instance": null,
+        "brightness": 1,
+        "supported": [
+          1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+          21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
+          38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
+          55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71,
+          72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88,
+          89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100
+        ]
+      },
+      "effect": null,
+      "supports_white": false,
+      "channels": {},
+      "color_sequence_v2": {},
+      "color_individual": null,
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  }
+}

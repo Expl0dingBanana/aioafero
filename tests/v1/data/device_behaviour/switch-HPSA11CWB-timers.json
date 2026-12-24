@@ -1,0 +1,62 @@
+{
+  "devices": {
+    "36fe82ac-8033-4e56-a16b-5c90a5a4d9c3": {
+      "metadevice": "36fe82ac-8033-4e56-a16b-5c90a5a4d9c3",
+      "available": true,
+      "device_information": {
+        "device_class": "switch",
+        "default_image": "smart-switch-icon",
+        "default_name": "Switch",
+        "manufacturer": "Commercial Electric",
+        "model": "HPSA11CWB",
+        "name": "friendly-device-0",
+        "parent_id": "def62115-909e-403b-91ee-2a51a6344fc7",
+        "wifi_mac": "c7faf96a-a5d5-4126-a55e-e41204fef3c6",
+        "ble_mac": "87fc8ec2-bc09-4a2f-abe8-810e8d6e8910",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -63,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    }
+  },
+  "switches": {
+    "36fe82ac-8033-4e56-a16b-5c90a5a4d9c3": {
+      "metadevice": "36fe82ac-8033-4e56-a16b-5c90a5a4d9c3",
+      "available": true,
+      "device_information": {
+        "device_class": "switch",
+        "default_image": "smart-switch-icon",
+        "default_name": "Switch",
+        "manufacturer": "Commercial Electric",
+        "model": "HPSA11CWB",
+        "name": "friendly-device-0",
+        "parent_id": "def62115-909e-403b-91ee-2a51a6344fc7",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "switch",
+      "on": {
+        "None": {
+          "function_class": "power",
+          "function_instance": null,
+          "on": false
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  }
+}

@@ -1,0 +1,393 @@
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 available=false
+  blinds 33ef549d-dd42-413a-b58d-54584fbb175d available: true -> false
+  blinds 893cd2f5-a618-4855-bcff-388ad78f8556 available: true -> false
+  blinds 8d5f10f0-93fa-48a4-a684-37b1806b8712 available: true -> false
+  blinds c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 available: true -> false
+  blinds d3c1b4c7-c396-4ffd-8377-a7589da55636 available: true -> false
+  blinds fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 available: true -> false
+  blinds_gateways 3e26b24d-bb1b-41b8-a14f-6d79860fb477 available: true -> false
+  devices 3e26b24d-bb1b-41b8-a14f-6d79860fb477 available: true -> false
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 stop-moving="failure"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 stop-moving="zone-6"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 stop-moving="zone-5"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 stop-moving="zone-4"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 stop-moving="zone-3"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 stop-moving="zone-2"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 stop-moving="zone-1"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 clear-all-limits="failure"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 clear-all-limits="zone-6"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 clear-all-limits="zone-5"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 clear-all-limits="zone-4"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 clear-all-limits="zone-3"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 clear-all-limits="zone-2"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 clear-all-limits="zone-1"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 confirm-limit="failure"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 confirm-limit="zone-6"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 confirm-limit="zone-5"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 confirm-limit="zone-4"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 confirm-limit="zone-3"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 confirm-limit="zone-2"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 confirm-limit="zone-1"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 toggle-motor-reverse="failure"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 toggle-motor-reverse="zone-6"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 toggle-motor-reverse="zone-5"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 toggle-motor-reverse="zone-4"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 toggle-motor-reverse="zone-3"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 toggle-motor-reverse="zone-2"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 toggle-motor-reverse="zone-1"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 pair-zone="failure"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 pair-zone="zone-6"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 pair-zone="zone-5"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 pair-zone="zone-4"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 pair-zone="zone-3"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 pair-zone="zone-2"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 pair-zone="zone-1"
+  nothing
+cloud 3e26b24d-bb1b-41b8-a14f-6d79860fb477 status-leds="off"
+  nothing
+cloud 893cd2f5-a618-4855-bcff-388ad78f8556 available=false
+  blinds 893cd2f5-a618-4855-bcff-388ad78f8556 available: true -> false
+cloud 893cd2f5-a618-4855-bcff-388ad78f8556 stop-moving="failure"
+  nothing
+cloud 893cd2f5-a618-4855-bcff-388ad78f8556 stop-moving="stop"
+  nothing
+cloud 893cd2f5-a618-4855-bcff-388ad78f8556 clear-all-limits="failure"
+  nothing
+cloud 893cd2f5-a618-4855-bcff-388ad78f8556 clear-all-limits="clear"
+  nothing
+cloud 893cd2f5-a618-4855-bcff-388ad78f8556 confirm-limit="failure"
+  nothing
+cloud 893cd2f5-a618-4855-bcff-388ad78f8556 confirm-limit="confirm"
+  nothing
+cloud 893cd2f5-a618-4855-bcff-388ad78f8556 toggle-motor-reverse="failure"
+  nothing
+cloud 893cd2f5-a618-4855-bcff-388ad78f8556 toggle-motor-reverse="toggle"
+  nothing
+cloud 893cd2f5-a618-4855-bcff-388ad78f8556 pair-zone="failure"
+  nothing
+cloud 893cd2f5-a618-4855-bcff-388ad78f8556 pair-zone="pair"
+  nothing
+cloud 893cd2f5-a618-4855-bcff-388ad78f8556 blinds-open|blinds-open-1=0
+  blinds 893cd2f5-a618-4855-bcff-388ad78f8556 position position: 100 -> 0
+cloud d3c1b4c7-c396-4ffd-8377-a7589da55636 available=false
+  blinds d3c1b4c7-c396-4ffd-8377-a7589da55636 available: true -> false
+cloud d3c1b4c7-c396-4ffd-8377-a7589da55636 stop-moving="failure"
+  nothing
+cloud d3c1b4c7-c396-4ffd-8377-a7589da55636 stop-moving="stop"
+  nothing
+cloud d3c1b4c7-c396-4ffd-8377-a7589da55636 clear-all-limits="failure"
+  nothing
+cloud d3c1b4c7-c396-4ffd-8377-a7589da55636 clear-all-limits="clear"
+  nothing
+cloud d3c1b4c7-c396-4ffd-8377-a7589da55636 confirm-limit="failure"
+  nothing
+cloud d3c1b4c7-c396-4ffd-8377-a7589da55636 confirm-limit="confirm"
+  nothing
+cloud d3c1b4c7-c396-4ffd-8377-a7589da55636 toggle-motor-reverse="failure"
+  nothing
+cloud d3c1b4c7-c396-4ffd-8377-a7589da55636 toggle-motor-reverse="toggle"
+  nothing
+cloud d3c1b4c7-c396-4ffd-8377-a7589da55636 pair-zone="failure"
+  nothing
+cloud d3c1b4c7-c396-4ffd-8377-a7589da55636 pair-zone="pair"
+  nothing
+cloud d3c1b4c7-c396-4ffd-8377-a7589da55636 blinds-open|blinds-open-2=0
+  blinds d3c1b4c7-c396-4ffd-8377-a7589da55636 position position: 100 -> 0
+cloud c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 available=false
+  blinds c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 available: true -> false
+cloud c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 stop-moving="failure"
+  nothing
+cloud c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 stop-moving="stop"
+  nothing
+cloud c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 clear-all-limits="failure"
+  nothing
+cloud c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 clear-all-limits="clear"
+  nothing
+cloud c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 confirm-limit="failure"
+  nothing
+cloud c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 confirm-limit="confirm"
+  nothing
+cloud c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 toggle-motor-reverse="failure"
+  nothing
+cloud c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 toggle-motor-reverse="toggle"
+  nothing
+cloud c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 pair-zone="failure"
+  nothing
+cloud c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 pair-zone="pair"
+  nothing
+cloud c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 blinds-open|blinds-open-3=0
+  blinds c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 position position: 100 -> 0
+cloud fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 available=false
+  blinds fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 available: true -> false
+cloud fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 stop-moving="failure"
+  nothing
+cloud fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 stop-moving="stop"
+  nothing
+cloud fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 clear-all-limits="failure"
+  nothing
+cloud fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 clear-all-limits="clear"
+  nothing
+cloud fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 confirm-limit="failure"
+  nothing
+cloud fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 confirm-limit="confirm"
+  nothing
+cloud fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 toggle-motor-reverse="failure"
+  nothing
+cloud fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 toggle-motor-reverse="toggle"
+  nothing
+cloud fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 pair-zone="failure"
+  nothing
+cloud fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 pair-zone="pair"
+  nothing
+cloud fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 blinds-open|blinds-open-4=0
+  blinds fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 position position: 100 -> 0
+cloud 8d5f10f0-93fa-48a4-a684-37b1806b8712 available=false
+  blinds 8d5f10f0-93fa-48a4-a684-37b1806b8712 available: true -> false
+cloud 8d5f10f0-93fa-48a4-a684-37b1806b8712 stop-moving="failure"
+  nothing
+cloud 8d5f10f0-93fa-48a4-a684-37b1806b8712 stop-moving="stop"
+  nothing
+cloud 8d5f10f0-93fa-48a4-a684-37b1806b8712 clear-all-limits="failure"
+  nothing
+cloud 8d5f10f0-93fa-48a4-a684-37b1806b8712 clear-all-limits="clear"
+  nothing
+cloud 8d5f10f0-93fa-48a4-a684-37b1806b8712 confirm-limit="failure"
+  nothing
+cloud 8d5f10f0-93fa-48a4-a684-37b1806b8712 confirm-limit="confirm"
+  nothing
+cloud 8d5f10f0-93fa-48a4-a684-37b1806b8712 toggle-motor-reverse="failure"
+  nothing
+cloud 8d5f10f0-93fa-48a4-a684-37b1806b8712 toggle-motor-reverse="toggle"
+  nothing
+cloud 8d5f10f0-93fa-48a4-a684-37b1806b8712 pair-zone="failure"
+  nothing
+cloud 8d5f10f0-93fa-48a4-a684-37b1806b8712 pair-zone="pair"
+  nothing
+cloud 8d5f10f0-93fa-48a4-a684-37b1806b8712 blinds-open|blinds-open-5=0
+  blinds 8d5f10f0-93fa-48a4-a684-37b1806b8712 position position: 100 -> 0
+cloud 33ef549d-dd42-413a-b58d-54584fbb175d available=false
+  blinds 33ef549d-dd42-413a-b58d-54584fbb175d available: true -> false
+cloud 33ef549d-dd42-413a-b58d-54584fbb175d stop-moving="failure"
+  nothing
+cloud 33ef549d-dd42-413a-b58d-54584fbb175d stop-moving="stop"
+  nothing
+cloud 33ef549d-dd42-413a-b58d-54584fbb175d clear-all-limits="failure"
+  nothing
+cloud 33ef549d-dd42-413a-b58d-54584fbb175d clear-all-limits="clear"
+  nothing
+cloud 33ef549d-dd42-413a-b58d-54584fbb175d confirm-limit="failure"
+  nothing
+cloud 33ef549d-dd42-413a-b58d-54584fbb175d confirm-limit="confirm"
+  nothing
+cloud 33ef549d-dd42-413a-b58d-54584fbb175d toggle-motor-reverse="failure"
+  nothing
+cloud 33ef549d-dd42-413a-b58d-54584fbb175d toggle-motor-reverse="toggle"
+  nothing
+cloud 33ef549d-dd42-413a-b58d-54584fbb175d pair-zone="failure"
+  nothing
+cloud 33ef549d-dd42-413a-b58d-54584fbb175d pair-zone="pair"
+  nothing
+cloud 33ef549d-dd42-413a-b58d-54584fbb175d blinds-open|blinds-open-6=0
+  blinds 33ef549d-dd42-413a-b58d-54584fbb175d position position: 100 -> 0
+call blinds 33ef549d-dd42-413a-b58d-54584fbb175d open()
+  sent put 33ef549d-dd42-413a-b58d-54584fbb175d/state blinds-open|blinds-open-6=100
+call blinds 33ef549d-dd42-413a-b58d-54584fbb175d close()
+  sent put 33ef549d-dd42-413a-b58d-54584fbb175d/state blinds-open|blinds-open-6=0
+  blinds 33ef549d-dd42-413a-b58d-54584fbb175d position position: 100 -> 0
+call blinds 33ef549d-dd42-413a-b58d-54584fbb175d stop()
+  sent put 33ef549d-dd42-413a-b58d-54584fbb175d/state stop-moving="stop"
+call blinds 33ef549d-dd42-413a-b58d-54584fbb175d confirm_limit()
+  sent put 33ef549d-dd42-413a-b58d-54584fbb175d/state confirm-limit="confirm"
+call blinds 33ef549d-dd42-413a-b58d-54584fbb175d clear_limits()
+  sent put 33ef549d-dd42-413a-b58d-54584fbb175d/state clear-all-limits="clear"
+call blinds 33ef549d-dd42-413a-b58d-54584fbb175d toggle_motor_direction()
+  sent put 33ef549d-dd42-413a-b58d-54584fbb175d/state toggle-motor-reverse="toggle"
+call blinds 33ef549d-dd42-413a-b58d-54584fbb175d set_position(position=42)
+  sent put 33ef549d-dd42-413a-b58d-54584fbb175d/state blinds-open|blinds-open-6=50
+  blinds 33ef549d-dd42-413a-b58d-54584fbb175d position position: 100 -> 50
+call blinds 33ef549d-dd42-413a-b58d-54584fbb175d move(direction='up', fine=True)
+  sent put 33ef549d-dd42-413a-b58d-54584fbb175d/state move-fine="up"
+call blinds 33ef549d-dd42-413a-b58d-54584fbb175d move(direction='up', fine=False)
+  sent put 33ef549d-dd42-413a-b58d-54584fbb175d/state move-coarse="up"
+call blinds 33ef549d-dd42-413a-b58d-54584fbb175d move(direction='down', fine=True)
+  sent put 33ef549d-dd42-413a-b58d-54584fbb175d/state move-fine="down"
+call blinds 33ef549d-dd42-413a-b58d-54584fbb175d move(direction='down', fine=False)
+  sent put 33ef549d-dd42-413a-b58d-54584fbb175d/state move-coarse="down"
+call blinds 33ef549d-dd42-413a-b58d-54584fbb175d start_limit_setting(limit='top')
+  sent put 33ef549d-dd42-413a-b58d-54584fbb175d/state start-limit-mode="top"
+call blinds 33ef549d-dd42-413a-b58d-54584fbb175d start_limit_setting(limit='bottom')
+  sent put 33ef549d-dd42-413a-b58d-54584fbb175d/state start-limit-mode="bottom"
+call blinds 893cd2f5-a618-4855-bcff-388ad78f8556 open()
+  sent put 893cd2f5-a618-4855-bcff-388ad78f8556/state blinds-open|blinds-open-1=100
+call blinds 893cd2f5-a618-4855-bcff-388ad78f8556 close()
+  sent put 893cd2f5-a618-4855-bcff-388ad78f8556/state blinds-open|blinds-open-1=0
+  blinds 893cd2f5-a618-4855-bcff-388ad78f8556 position position: 100 -> 0
+call blinds 893cd2f5-a618-4855-bcff-388ad78f8556 stop()
+  sent put 893cd2f5-a618-4855-bcff-388ad78f8556/state stop-moving="stop"
+call blinds 893cd2f5-a618-4855-bcff-388ad78f8556 confirm_limit()
+  sent put 893cd2f5-a618-4855-bcff-388ad78f8556/state confirm-limit="confirm"
+call blinds 893cd2f5-a618-4855-bcff-388ad78f8556 clear_limits()
+  sent put 893cd2f5-a618-4855-bcff-388ad78f8556/state clear-all-limits="clear"
+call blinds 893cd2f5-a618-4855-bcff-388ad78f8556 toggle_motor_direction()
+  sent put 893cd2f5-a618-4855-bcff-388ad78f8556/state toggle-motor-reverse="toggle"
+call blinds 893cd2f5-a618-4855-bcff-388ad78f8556 set_position(position=42)
+  sent put 893cd2f5-a618-4855-bcff-388ad78f8556/state blinds-open|blinds-open-1=50
+  blinds 893cd2f5-a618-4855-bcff-388ad78f8556 position position: 100 -> 50
+call blinds 893cd2f5-a618-4855-bcff-388ad78f8556 move(direction='up', fine=True)
+  sent put 893cd2f5-a618-4855-bcff-388ad78f8556/state move-fine="up"
+call blinds 893cd2f5-a618-4855-bcff-388ad78f8556 move(direction='up', fine=False)
+  sent put 893cd2f5-a618-4855-bcff-388ad78f8556/state move-coarse="up"
+call blinds 893cd2f5-a618-4855-bcff-388ad78f8556 move(direction='down', fine=True)
+  sent put 893cd2f5-a618-4855-bcff-388ad78f8556/state move-fine="down"
+call blinds 893cd2f5-a618-4855-bcff-388ad78f8556 move(direction='down', fine=False)
+  sent put 893cd2f5-a618-4855-bcff-388ad78f8556/state move-coarse="down"
+call blinds 893cd2f5-a618-4855-bcff-388ad78f8556 start_limit_setting(limit='top')
+  sent put 893cd2f5-a618-4855-bcff-388ad78f8556/state start-limit-mode="top"
+call blinds 893cd2f5-a618-4855-bcff-388ad78f8556 start_limit_setting(limit='bottom')
+  sent put 893cd2f5-a618-4855-bcff-388ad78f8556/state start-limit-mode="bottom"
+call blinds 8d5f10f0-93fa-48a4-a684-37b1806b8712 open()
+  sent put 8d5f10f0-93fa-48a4-a684-37b1806b8712/state blinds-open|blinds-open-5=100
+call blinds 8d5f10f0-93fa-48a4-a684-37b1806b8712 close()
+  sent put 8d5f10f0-93fa-48a4-a684-37b1806b8712/state blinds-open|blinds-open-5=0
+  blinds 8d5f10f0-93fa-48a4-a684-37b1806b8712 position position: 100 -> 0
+call blinds 8d5f10f0-93fa-48a4-a684-37b1806b8712 stop()
+  sent put 8d5f10f0-93fa-48a4-a684-37b1806b8712/state stop-moving="stop"
+call blinds 8d5f10f0-93fa-48a4-a684-37b1806b8712 confirm_limit()
+  sent put 8d5f10f0-93fa-48a4-a684-37b1806b8712/state confirm-limit="confirm"
+call blinds 8d5f10f0-93fa-48a4-a684-37b1806b8712 clear_limits()
+  sent put 8d5f10f0-93fa-48a4-a684-37b1806b8712/state clear-all-limits="clear"
+call blinds 8d5f10f0-93fa-48a4-a684-37b1806b8712 toggle_motor_direction()
+  sent put 8d5f10f0-93fa-48a4-a684-37b1806b8712/state toggle-motor-reverse="toggle"
+call blinds 8d5f10f0-93fa-48a4-a684-37b1806b8712 set_position(position=42)
+  sent put 8d5f10f0-93fa-48a4-a684-37b1806b8712/state blinds-open|blinds-open-5=50
+  blinds 8d5f10f0-93fa-48a4-a684-37b1806b8712 position position: 100 -> 50
+call blinds 8d5f10f0-93fa-48a4-a684-37b1806b8712 move(direction='up', fine=True)
+  sent put 8d5f10f0-93fa-48a4-a684-37b1806b8712/state move-fine="up"
+call blinds 8d5f10f0-93fa-48a4-a684-37b1806b8712 move(direction='up', fine=False)
+  sent put 8d5f10f0-93fa-48a4-a684-37b1806b8712/state move-coarse="up"
+call blinds 8d5f10f0-93fa-48a4-a684-37b1806b8712 move(direction='down', fine=True)
+  sent put 8d5f10f0-93fa-48a4-a684-37b1806b8712/state move-fine="down"
+call blinds 8d5f10f0-93fa-48a4-a684-37b1806b8712 move(direction='down', fine=False)
+  sent put 8d5f10f0-93fa-48a4-a684-37b1806b8712/state move-coarse="down"
+call blinds 8d5f10f0-93fa-48a4-a684-37b1806b8712 start_limit_setting(limit='top')
+  sent put 8d5f10f0-93fa-48a4-a684-37b1806b8712/state start-limit-mode="top"
+call blinds 8d5f10f0-93fa-48a4-a684-37b1806b8712 start_limit_setting(limit='bottom')
+  sent put 8d5f10f0-93fa-48a4-a684-37b1806b8712/state start-limit-mode="bottom"
+call blinds c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 open()
+  sent put c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877/state blinds-open|blinds-open-3=100
+call blinds c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 close()
+  sent put c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877/state blinds-open|blinds-open-3=0
+  blinds c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 position position: 100 -> 0
+call blinds c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 stop()
+  sent put c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877/state stop-moving="stop"
+call blinds c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 confirm_limit()
+  sent put c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877/state confirm-limit="confirm"
+call blinds c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 clear_limits()
+  sent put c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877/state clear-all-limits="clear"
+call blinds c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 toggle_motor_direction()
+  sent put c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877/state toggle-motor-reverse="toggle"
+call blinds c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 set_position(position=42)
+  sent put c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877/state blinds-open|blinds-open-3=50
+  blinds c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 position position: 100 -> 50
+call blinds c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 move(direction='up', fine=True)
+  sent put c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877/state move-fine="up"
+call blinds c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 move(direction='up', fine=False)
+  sent put c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877/state move-coarse="up"
+call blinds c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 move(direction='down', fine=True)
+  sent put c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877/state move-fine="down"
+call blinds c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 move(direction='down', fine=False)
+  sent put c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877/state move-coarse="down"
+call blinds c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 start_limit_setting(limit='top')
+  sent put c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877/state start-limit-mode="top"
+call blinds c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877 start_limit_setting(limit='bottom')
+  sent put c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877/state start-limit-mode="bottom"
+call blinds d3c1b4c7-c396-4ffd-8377-a7589da55636 open()
+  sent put d3c1b4c7-c396-4ffd-8377-a7589da55636/state blinds-open|blinds-open-2=100
+call blinds d3c1b4c7-c396-4ffd-8377-a7589da55636 close()
+  sent put d3c1b4c7-c396-4ffd-8377-a7589da55636/state blinds-open|blinds-open-2=0
+  blinds d3c1b4c7-c396-4ffd-8377-a7589da55636 position position: 100 -> 0
+call blinds d3c1b4c7-c396-4ffd-8377-a7589da55636 stop()
+  sent put d3c1b4c7-c396-4ffd-8377-a7589da55636/state stop-moving="stop"
+call blinds d3c1b4c7-c396-4ffd-8377-a7589da55636 confirm_limit()
+  sent put d3c1b4c7-c396-4ffd-8377-a7589da55636/state confirm-limit="confirm"
+call blinds d3c1b4c7-c396-4ffd-8377-a7589da55636 clear_limits()
+  sent put d3c1b4c7-c396-4ffd-8377-a7589da55636/state clear-all-limits="clear"
+call blinds d3c1b4c7-c396-4ffd-8377-a7589da55636 toggle_motor_direction()
+  sent put d3c1b4c7-c396-4ffd-8377-a7589da55636/state toggle-motor-reverse="toggle"
+call blinds d3c1b4c7-c396-4ffd-8377-a7589da55636 set_position(position=42)
+  sent put d3c1b4c7-c396-4ffd-8377-a7589da55636/state blinds-open|blinds-open-2=50
+  blinds d3c1b4c7-c396-4ffd-8377-a7589da55636 position position: 100 -> 50
+call blinds d3c1b4c7-c396-4ffd-8377-a7589da55636 move(direction='up', fine=True)
+  sent put d3c1b4c7-c396-4ffd-8377-a7589da55636/state move-fine="up"
+call blinds d3c1b4c7-c396-4ffd-8377-a7589da55636 move(direction='up', fine=False)
+  sent put d3c1b4c7-c396-4ffd-8377-a7589da55636/state move-coarse="up"
+call blinds d3c1b4c7-c396-4ffd-8377-a7589da55636 move(direction='down', fine=True)
+  sent put d3c1b4c7-c396-4ffd-8377-a7589da55636/state move-fine="down"
+call blinds d3c1b4c7-c396-4ffd-8377-a7589da55636 move(direction='down', fine=False)
+  sent put d3c1b4c7-c396-4ffd-8377-a7589da55636/state move-coarse="down"
+call blinds d3c1b4c7-c396-4ffd-8377-a7589da55636 start_limit_setting(limit='top')
+  sent put d3c1b4c7-c396-4ffd-8377-a7589da55636/state start-limit-mode="top"
+call blinds d3c1b4c7-c396-4ffd-8377-a7589da55636 start_limit_setting(limit='bottom')
+  sent put d3c1b4c7-c396-4ffd-8377-a7589da55636/state start-limit-mode="bottom"
+call blinds fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 open()
+  sent put fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72/state blinds-open|blinds-open-4=100
+call blinds fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 close()
+  sent put fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72/state blinds-open|blinds-open-4=0
+  blinds fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 position position: 100 -> 0
+call blinds fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 stop()
+  sent put fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72/state stop-moving="stop"
+call blinds fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 confirm_limit()
+  sent put fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72/state confirm-limit="confirm"
+call blinds fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 clear_limits()
+  sent put fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72/state clear-all-limits="clear"
+call blinds fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 toggle_motor_direction()
+  sent put fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72/state toggle-motor-reverse="toggle"
+call blinds fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 set_position(position=42)
+  sent put fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72/state blinds-open|blinds-open-4=50
+  blinds fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 position position: 100 -> 50
+call blinds fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 move(direction='up', fine=True)
+  sent put fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72/state move-fine="up"
+call blinds fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 move(direction='up', fine=False)
+  sent put fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72/state move-coarse="up"
+call blinds fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 move(direction='down', fine=True)
+  sent put fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72/state move-fine="down"
+call blinds fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 move(direction='down', fine=False)
+  sent put fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72/state move-coarse="down"
+call blinds fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 start_limit_setting(limit='top')
+  sent put fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72/state start-limit-mode="top"
+call blinds fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72 start_limit_setting(limit='bottom')
+  sent put fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72/state start-limit-mode="bottom"

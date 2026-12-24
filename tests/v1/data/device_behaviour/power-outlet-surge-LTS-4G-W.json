@@ -1,0 +1,82 @@
+{
+  "devices": {
+    "ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2": {
+      "metadevice": "ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2",
+      "available": true,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "smart-surge-protector-icon",
+        "default_name": "Smart Surge Protector",
+        "manufacturer": "Commercial Electric",
+        "model": "LTS-4G-W",
+        "name": "friendly-device-0",
+        "parent_id": "931c2bb4-cfa2-45f7-8c1b-82a489604978",
+        "wifi_mac": "99a32ec9-8d4c-468e-b32b-f7abe31359f4",
+        "ble_mac": "ca4ca9fe-2f95-4871-852c-f27c04727672",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -71,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    }
+  },
+  "switches": {
+    "ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2": {
+      "metadevice": "ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2",
+      "available": true,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "smart-surge-protector-icon",
+        "default_name": "Smart Surge Protector",
+        "manufacturer": "Commercial Electric",
+        "model": "LTS-4G-W",
+        "name": "friendly-device-0",
+        "parent_id": "931c2bb4-cfa2-45f7-8c1b-82a489604978",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "switch",
+      "on": {
+        "None": {
+          "function_class": "power",
+          "function_instance": null,
+          "on": true
+        },
+        "outlet-1": {
+          "function_class": "toggle",
+          "function_instance": "outlet-1",
+          "on": true
+        },
+        "outlet-2": {
+          "function_class": "toggle",
+          "function_instance": "outlet-2",
+          "on": true
+        },
+        "outlet-3": {
+          "function_class": "toggle",
+          "function_instance": "outlet-3",
+          "on": true
+        },
+        "outlet-4": {
+          "function_class": "toggle",
+          "function_instance": "outlet-4",
+          "on": true
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  }
+}

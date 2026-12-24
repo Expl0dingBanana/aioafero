@@ -1,0 +1,62 @@
+{
+  "devices": {
+    "3fdbce74-d8c8-463e-aa29-81963777e416": {
+      "metadevice": "3fdbce74-d8c8-463e-aa29-81963777e416",
+      "available": true,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "indoor-plug-icon",
+        "default_name": "Indoor Plug",
+        "manufacturer": "Defiant",
+        "model": "HPPA11AWBA023",
+        "name": "friendly-device-0",
+        "parent_id": "c0ef1d99-576f-4cdc-ab0c-34a2a7304049",
+        "wifi_mac": "c737fff4-f28c-4c1e-8265-c7194622f3b9",
+        "ble_mac": "30db9de4-1d4a-4ef3-bc10-35eb53c1a165",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -42,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    }
+  },
+  "switches": {
+    "3fdbce74-d8c8-463e-aa29-81963777e416": {
+      "metadevice": "3fdbce74-d8c8-463e-aa29-81963777e416",
+      "available": true,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "indoor-plug-icon",
+        "default_name": "Indoor Plug",
+        "manufacturer": "Defiant",
+        "model": "HPPA11AWBA023",
+        "name": "friendly-device-0",
+        "parent_id": "c0ef1d99-576f-4cdc-ab0c-34a2a7304049",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "switch",
+      "on": {
+        "None": {
+          "function_class": "power",
+          "function_instance": null,
+          "on": false
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  }
+}

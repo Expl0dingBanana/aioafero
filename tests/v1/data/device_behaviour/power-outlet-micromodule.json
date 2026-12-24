@@ -1,0 +1,62 @@
+{
+  "devices": {
+    "8a2bb9b0-cbd3-43be-808f-7b2165aae5e3": {
+      "metadevice": "8a2bb9b0-cbd3-43be-808f-7b2165aae5e3",
+      "available": true,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "plug_icon",
+        "default_name": "Smart Power Controller",
+        "manufacturer": "Jacobsen / LAP",
+        "model": "Smart Plug / Outlet / Micromodule",
+        "name": "friendly-device-0",
+        "parent_id": "ce257981-8eaf-49fc-95b6-fe9873868e8c",
+        "wifi_mac": "ddf62928-479f-431a-8ae5-a4165792d441",
+        "ble_mac": "cf763099-ebd0-4323-bb9d-e9fa34a528fd",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -69,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    }
+  },
+  "switches": {
+    "8a2bb9b0-cbd3-43be-808f-7b2165aae5e3": {
+      "metadevice": "8a2bb9b0-cbd3-43be-808f-7b2165aae5e3",
+      "available": true,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "plug_icon",
+        "default_name": "Smart Power Controller",
+        "manufacturer": "Jacobsen / LAP",
+        "model": "Smart Plug / Outlet / Micromodule",
+        "name": "friendly-device-0",
+        "parent_id": "ce257981-8eaf-49fc-95b6-fe9873868e8c",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "switch",
+      "on": {
+        "None": {
+          "function_class": "power",
+          "function_instance": null,
+          "on": true
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  }
+}

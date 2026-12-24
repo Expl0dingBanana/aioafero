@@ -1,0 +1,60 @@
+{
+  "devices": {
+    "a6a682fc-0710-440f-853c-7e2b09b01b86": {
+      "metadevice": "a6a682fc-0710-440f-853c-7e2b09b01b86",
+      "available": true,
+      "device_information": {
+        "device_class": "door-lock",
+        "default_image": "keypad-deadbolt-lock-icon",
+        "default_name": "Keypad Deadbolt Lock",
+        "manufacturer": "Defiant",
+        "model": "Keypad Deadbolt Lock",
+        "name": "friendly-device-0",
+        "parent_id": "670ffae3-8640-4853-8e34-ddde7095ca6a",
+        "wifi_mac": "8d6b7344-76d6-4563-9cfe-ae17e9caad32",
+        "ble_mac": "569b4bb0-1c11-4cd1-a512-52e6e3f839a6",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "battery-level": {
+          "value": 35,
+          "unit": "%"
+        }
+      },
+      "binary_sensors": {}
+    }
+  },
+  "locks": {
+    "a6a682fc-0710-440f-853c-7e2b09b01b86": {
+      "metadevice": "a6a682fc-0710-440f-853c-7e2b09b01b86",
+      "available": true,
+      "device_information": {
+        "device_class": "door-lock",
+        "default_image": "keypad-deadbolt-lock-icon",
+        "default_name": "Keypad Deadbolt Lock",
+        "manufacturer": "Defiant",
+        "model": "Keypad Deadbolt Lock",
+        "name": "friendly-device-0",
+        "parent_id": "670ffae3-8640-4853-8e34-ddde7095ca6a",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "door-lock",
+      "position": {
+        "function_class": "lock-control",
+        "function_instance": null,
+        "position": "locked"
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "devices": {
+    "c881ade7-2d4a-4c71-b144-2741749b0cf3": {
+      "metadevice": "c881ade7-2d4a-4c71-b144-2741749b0cf3",
+      "available": true,
+      "device_information": {
+        "device_class": "parent-device",
+        "default_image": "leedarson-recessed-light-with-trim-icon",
+        "default_name": "Recessed Light With Accent Ring",
+        "manufacturer": "Commercial Electric",
+        "model": "Recessed Light With Accent Ring",
+        "name": "friendly-device-0",
+        "parent_id": "a6a9543f-f37e-4a7b-8b21-c302c17b1520",
+        "wifi_mac": "74ce4c9f-364c-4821-a3ec-cf95d31a444c",
+        "ble_mac": "fe3f3f12-4ecc-4192-ab2d-07113a0bbe97",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -40,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    }
+  },
+  "lights": {
+    "c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main": {
+      "metadevice": "c881ade7-2d4a-4c71-b144-2741749b0cf3",
+      "available": true,
+      "device_information": {
+        "device_class": "light",
+        "default_image": "leedarson-recessed-light-with-trim-icon",
+        "default_name": "Recessed Light With Accent Ring",
+        "manufacturer": "Commercial Electric",
+        "model": "Recessed Light With Accent Ring",
+        "name": "friendly-device-0 - main",
+        "parent_id": "a6a9543f-f37e-4a7b-8b21-c302c17b1520",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": {
+        "parent_id": "c881ade7-2d4a-4c71-b144-2741749b0cf3",
+        "identifier": "light",
+        "instance": "main"
+      },
+      "type": "light",
+      "on": {
+        "function_class": "power",
+        "function_instance": "main",
+        "on": false
+      },
+      "color": {
+        "function_class": "color-rgb",
+        "function_instance": "main",
+        "red": 255,
+        "green": 23,
+        "blue": 73
+      },
+      "color_mode": {
+        "function_class": "color-mode",
+        "function_instance": "main",
+        "mode": "white"
+      },
+      "color_modes": ["sequence", "white", "color"],
+      "color_mode_hints": null,
+      "color_temperature": {
+        "function_class": "color-temperature",
+        "function_instance": "main",
+        "temperature": 2700,
+        "supported": [
+          2700, 2800, 2900, 3000, 3100, 3200, 3300, 3400, 3500, 3600, 3700,
+          3800, 3900, 4000, 4100, 4200, 4300, 4400, 4500, 4600, 4700, 4800,
+          4900, 5000, 5100, 5200, 5300, 5400, 5500, 5600, 5700, 5800, 5900,
+          6000, 6100, 6200, 6300, 6400, 6500
+        ],
+        "prefix": ""
+      },
+      "dimming": {
+        "function_class": "brightness",
+        "function_instance": "main",
+        "brightness": 49,
+        "supported": [
+          1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+          21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
+          38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
+          55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71,
+          72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88,
+          89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100
+        ]
+      },
+      "effect": null,
+      "supports_white": false,
+      "channels": {},
+      "color_sequence_v2": {},
+      "color_individual": null,
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    },
+    "c881ade7-2d4a-4c71-b144-2741749b0cf3-light-trim": {
+      "metadevice": "c881ade7-2d4a-4c71-b144-2741749b0cf3",
+      "available": true,
+      "device_information": {
+        "device_class": "light",
+        "default_image": "leedarson-recessed-light-with-trim-icon",
+        "default_name": "Recessed Light With Accent Ring",
+        "manufacturer": "Commercial Electric",
+        "model": "Recessed Light With Accent Ring",
+        "name": "friendly-device-0 - trim",
+        "parent_id": "a6a9543f-f37e-4a7b-8b21-c302c17b1520",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": {
+        "parent_id": "c881ade7-2d4a-4c71-b144-2741749b0cf3",
+        "identifier": "light",
+        "instance": "trim"
+      },
+      "type": "light",
+      "on": {
+        "function_class": "power",
+        "function_instance": "trim",
+        "on": false
+      },
+      "color": {
+        "function_class": "color-rgb",
+        "function_instance": "trim",
+        "red": 255,
+        "green": 137,
+        "blue": 14
+      },
+      "color_mode": {
+        "function_class": "color-mode",
+        "function_instance": "trim",
+        "mode": "color"
+      },
+      "color_modes": ["sequence", "white", "color"],
+      "color_mode_hints": null,
+      "color_temperature": null,
+      "dimming": {
+        "function_class": "brightness",
+        "function_instance": "trim",
+        "brightness": 100,
+        "supported": [
+          1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+          21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
+          38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
+          55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71,
+          72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88,
+          89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100
+        ]
+      },
+      "effect": null,
+      "supports_white": false,
+      "channels": {},
+      "color_sequence_v2": {},
+      "color_individual": null,
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  }
+}

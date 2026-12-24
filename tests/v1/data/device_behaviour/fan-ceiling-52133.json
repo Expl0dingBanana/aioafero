@@ -1,0 +1,144 @@
+{
+  "devices": {
+    "dc955f73-7657-46ee-a743-8d2af7076b39": {
+      "metadevice": "dc955f73-7657-46ee-a743-8d2af7076b39",
+      "available": true,
+      "device_information": {
+        "device_class": "ceiling-fan",
+        "default_image": "ceiling-fan-icon",
+        "default_name": "Ceiling Fan",
+        "manufacturer": "Hampton Bay",
+        "model": "52133, 37833",
+        "name": "friendly-device-0",
+        "parent_id": "e8f75ccf-5a90-4bb8-b126-674436fd8d5f",
+        "wifi_mac": "36ed6146-d340-4551-8b52-0651ac360cd0",
+        "ble_mac": "fe86caa1-ca5a-4056-9b42-739487647d49",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -40,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    }
+  },
+  "fans": {
+    "f70c785e-3175-4ede-aeb8-ba8015a74842": {
+      "metadevice": "f70c785e-3175-4ede-aeb8-ba8015a74842",
+      "available": true,
+      "device_information": {
+        "device_class": "fan",
+        "default_image": "ceiling-fan-icon",
+        "default_name": "Ceiling Fan",
+        "manufacturer": "Hampton Bay",
+        "model": "52133, 37833",
+        "name": "friendly-device-1",
+        "parent_id": "e8f75ccf-5a90-4bb8-b126-674436fd8d5f",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "fan",
+      "on": {
+        "function_class": "power",
+        "function_instance": "fan-power",
+        "on": false
+      },
+      "speed": {
+        "function_class": "fan-speed",
+        "function_instance": "fan-speed",
+        "speed": 50,
+        "speeds": [
+          "fan-speed-025",
+          "fan-speed-050",
+          "fan-speed-075",
+          "fan-speed-100"
+        ]
+      },
+      "direction": null,
+      "preset": {
+        "function_class": "toggle",
+        "function_instance": "comfort-breeze",
+        "enabled": false
+      },
+      "numbers": {
+        "power-off-timer|fan-power": {
+          "value": 0,
+          "min": 0,
+          "max": 1440,
+          "step": 1,
+          "name": "Timer",
+          "unit": "minutes"
+        }
+      },
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  },
+  "lights": {
+    "85daf819-6892-42f6-bf86-865cb7f0b4f9": {
+      "metadevice": "85daf819-6892-42f6-bf86-865cb7f0b4f9",
+      "available": true,
+      "device_information": {
+        "device_class": "light",
+        "default_image": "ceiling-fan-icon",
+        "default_name": "Ceiling Light",
+        "manufacturer": "Hampton Bay",
+        "model": "52133, 37833",
+        "name": "friendly-device-2",
+        "parent_id": "e8f75ccf-5a90-4bb8-b126-674436fd8d5f",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "light",
+      "on": {
+        "function_class": "power",
+        "function_instance": "light-power",
+        "on": false
+      },
+      "color": null,
+      "color_mode": null,
+      "color_modes": [],
+      "color_mode_hints": null,
+      "color_temperature": {
+        "function_class": "color-temperature",
+        "function_instance": null,
+        "temperature": 3000,
+        "supported": [2700, 3000, 3500, 4000, 5000, 6500],
+        "prefix": "K"
+      },
+      "dimming": {
+        "function_class": "brightness",
+        "function_instance": null,
+        "brightness": 1,
+        "supported": [
+          1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+          21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37,
+          38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
+          55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71,
+          72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88,
+          89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100
+        ]
+      },
+      "effect": null,
+      "supports_white": false,
+      "channels": {},
+      "color_sequence_v2": {},
+      "color_individual": null,
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  }
+}

@@ -1,0 +1,132 @@
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd available=false
+  devices 6608cddb-eced-4927-93ea-aaa6497e04cd available: true -> false
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd available: true -> false
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd abc-state="transmitter-initialized-receiver-key-mismatch"
+  nothing
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd abc-state="transmitter-and-receiver-initialized"
+  nothing
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd abc-state="receiver-key-mismatch"
+  nothing
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd abc-state="receiver-initialized"
+  nothing
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd abc-state="transmitter-initialized"
+  nothing
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd schedule-pause|active="on"
+  nothing
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd vacation-mode-group="group-e"
+  nothing
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd vacation-mode-group="group-d"
+  nothing
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd vacation-mode-group="group-c"
+  nothing
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd vacation-mode-group="group-b"
+  nothing
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd vacation-mode-group="group-a"
+  nothing
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd vacation-mode-group="opt-out"
+  nothing
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd vacation-mode-enable="on"
+  nothing
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd color-sequence|custom="diwali-fade"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd effect effect: "rainbow" -> "diwali-fade"
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd color-sequence|custom="cinco-de-mayo-fade"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd effect effect: "rainbow" -> "cinco-de-mayo-fade"
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd color-sequence|custom="hanukkah-fade"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd effect effect: "rainbow" -> "hanukkah-fade"
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd color-sequence|custom="st-patricks-day-fade"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd effect effect: "rainbow" -> "st-patricks-day-fade"
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd color-sequence|custom="easter-fade"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd effect effect: "rainbow" -> "easter-fade"
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd color-sequence|custom="halloween-fade"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd effect effect: "rainbow" -> "halloween-fade"
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd color-sequence|custom="sound-to-sleep"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd effect effect: "rainbow" -> "sound-to-sleep"
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd color-sequence|custom="valentines-day"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd effect effect: "rainbow" -> "valentines-day"
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd warm-dimming="enabled"
+  nothing
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd reconstitution="hw-switching-disabled"
+  nothing
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd reconstitution="enabled"
+  nothing
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd restore-values="partial-restore"
+  nothing
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd restore-values="not-restored"
+  nothing
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd power-off-timer=1440
+  nothing
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd speed|color-sequence=-10
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd numbers speed|color-sequence value: 1 -> -10
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd speed|color-sequence=10
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd numbers speed|color-sequence value: 1 -> 10
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd color-sequence|preset="jump-3"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd effect effect: "rainbow" -> "jump-3"
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd color-sequence|preset="jump-7"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd effect effect: "rainbow" -> "jump-7"
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd color-sequence|preset="fade-3"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd effect effect: "rainbow" -> "fade-3"
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd color-sequence|preset="fade-7"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd effect effect: "rainbow" -> "fade-7"
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd color-sequence|preset="flash"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd effect effect: "rainbow" -> "flash"
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd color-mode="circadian-rhythm"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd color_mode mode: "color" -> "circadian-rhythm"
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd color-mode="night-light"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd color_mode mode: "color" -> "night-light"
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd color-mode="sequence"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd color_mode mode: "color" -> "sequence"
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd color-mode="white"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd color_mode mode: "color" -> "white"
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd color-rgb={"color-rgb": {"b": 30, "g": 20, "r": 10}}
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd color blue: 0 -> 30
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd color green: 0 -> 20
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd color red: 255 -> 10
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd color-temperature=2700
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd color_temperature temperature: 4000 -> 2700
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd color-temperature=6500
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd color_temperature temperature: 4000 -> 6500
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd brightness=1
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd dimming brightness: 100 -> 1
+cloud 6608cddb-eced-4927-93ea-aaa6497e04cd power="off"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd on on: true -> false
+call lights 6608cddb-eced-4927-93ea-aaa6497e04cd turn_on()
+  nothing
+call lights 6608cddb-eced-4927-93ea-aaa6497e04cd turn_on() after turn_off
+  sent put 6608cddb-eced-4927-93ea-aaa6497e04cd/state power="on"
+call lights 6608cddb-eced-4927-93ea-aaa6497e04cd turn_off()
+  sent put 6608cddb-eced-4927-93ea-aaa6497e04cd/state power="off"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd on on: true -> false
+call lights 6608cddb-eced-4927-93ea-aaa6497e04cd set_brightness(brightness=42)
+  sent put 6608cddb-eced-4927-93ea-aaa6497e04cd/state brightness=42
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd dimming brightness: 100 -> 42
+call lights 6608cddb-eced-4927-93ea-aaa6497e04cd set_color_temperature(temperature=2700)
+  sent put 6608cddb-eced-4927-93ea-aaa6497e04cd/state color-mode="white"
+  sent put 6608cddb-eced-4927-93ea-aaa6497e04cd/state color-temperature="2700"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd color_mode mode: "color" -> "white"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd color_temperature temperature: 4000 -> 2700
+call lights 6608cddb-eced-4927-93ea-aaa6497e04cd set_color_temperature(temperature=6500)
+  sent put 6608cddb-eced-4927-93ea-aaa6497e04cd/state color-mode="white"
+  sent put 6608cddb-eced-4927-93ea-aaa6497e04cd/state color-temperature="6500"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd color_mode mode: "color" -> "white"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd color_temperature temperature: 4000 -> 6500
+call lights 6608cddb-eced-4927-93ea-aaa6497e04cd set_rgb(red=10, green=20, blue=30)
+  sent put 6608cddb-eced-4927-93ea-aaa6497e04cd/state color-rgb={"color-rgb": {"b": 30, "g": 20, "r": 10}}
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd color blue: 0 -> 30
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd color green: 0 -> 20
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd color red: 255 -> 10
+call lights 6608cddb-eced-4927-93ea-aaa6497e04cd set_white(brightness=42)
+  sent put 6608cddb-eced-4927-93ea-aaa6497e04cd/state color-mode="white"
+  sent put 6608cddb-eced-4927-93ea-aaa6497e04cd/state brightness=42
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd color_mode mode: "color" -> "white"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd dimming brightness: 100 -> 42
+call lights 6608cddb-eced-4927-93ea-aaa6497e04cd set_effect(effect='chill')
+  sent put 6608cddb-eced-4927-93ea-aaa6497e04cd/state color-mode="sequence"
+  sent put 6608cddb-eced-4927-93ea-aaa6497e04cd/state color-sequence|preset="custom"
+  sent put 6608cddb-eced-4927-93ea-aaa6497e04cd/state color-sequence|custom="chill"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd color_mode mode: "color" -> "sequence"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd effect effect: "rainbow" -> "chill"
+call lights 6608cddb-eced-4927-93ea-aaa6497e04cd set_effect(effect='fade-3')
+  sent put 6608cddb-eced-4927-93ea-aaa6497e04cd/state color-mode="sequence"
+  sent put 6608cddb-eced-4927-93ea-aaa6497e04cd/state color-sequence|preset="fade-3"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd color_mode mode: "color" -> "sequence"
+  lights 6608cddb-eced-4927-93ea-aaa6497e04cd effect effect: "rainbow" -> "fade-3"

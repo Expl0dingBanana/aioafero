@@ -1,0 +1,34 @@
+cloud c921cca6-05b4-408d-a0b7-e2ec18ecb1f0 available=false
+  devices c921cca6-05b4-408d-a0b7-e2ec18ecb1f0 available: true -> false
+  switches c921cca6-05b4-408d-a0b7-e2ec18ecb1f0 available: true -> false
+cloud c921cca6-05b4-408d-a0b7-e2ec18ecb1f0 toggle|outlet-2="on"
+  switches c921cca6-05b4-408d-a0b7-e2ec18ecb1f0 on outlet-2 on: false -> true
+cloud c921cca6-05b4-408d-a0b7-e2ec18ecb1f0 power="on"
+  switches c921cca6-05b4-408d-a0b7-e2ec18ecb1f0 on None on: false -> true
+cloud c921cca6-05b4-408d-a0b7-e2ec18ecb1f0 timer|outlet-2=1440
+  nothing
+cloud c921cca6-05b4-408d-a0b7-e2ec18ecb1f0 timer|outlet-1=1440
+  nothing
+cloud c921cca6-05b4-408d-a0b7-e2ec18ecb1f0 toggle|outlet-1="on"
+  switches c921cca6-05b4-408d-a0b7-e2ec18ecb1f0 on outlet-1 on: false -> true
+call switches c921cca6-05b4-408d-a0b7-e2ec18ecb1f0 turn_on(instance='outlet-2')
+  sent put c921cca6-05b4-408d-a0b7-e2ec18ecb1f0/state toggle|outlet-2="on"
+  switches c921cca6-05b4-408d-a0b7-e2ec18ecb1f0 on outlet-2 on: false -> true
+call switches c921cca6-05b4-408d-a0b7-e2ec18ecb1f0 turn_off(instance='outlet-2')
+  nothing
+call switches c921cca6-05b4-408d-a0b7-e2ec18ecb1f0 turn_off(instance='outlet-2') after turn_on
+  sent put c921cca6-05b4-408d-a0b7-e2ec18ecb1f0/state power="off"
+call switches c921cca6-05b4-408d-a0b7-e2ec18ecb1f0 turn_on(instance=None)
+  sent put c921cca6-05b4-408d-a0b7-e2ec18ecb1f0/state power="on"
+  switches c921cca6-05b4-408d-a0b7-e2ec18ecb1f0 on None on: false -> true
+call switches c921cca6-05b4-408d-a0b7-e2ec18ecb1f0 turn_off(instance=None)
+  nothing
+call switches c921cca6-05b4-408d-a0b7-e2ec18ecb1f0 turn_off(instance=None) after turn_on
+  sent put c921cca6-05b4-408d-a0b7-e2ec18ecb1f0/state power="off"
+call switches c921cca6-05b4-408d-a0b7-e2ec18ecb1f0 turn_on(instance='outlet-1')
+  sent put c921cca6-05b4-408d-a0b7-e2ec18ecb1f0/state toggle|outlet-1="on"
+  switches c921cca6-05b4-408d-a0b7-e2ec18ecb1f0 on outlet-1 on: false -> true
+call switches c921cca6-05b4-408d-a0b7-e2ec18ecb1f0 turn_off(instance='outlet-1')
+  nothing
+call switches c921cca6-05b4-408d-a0b7-e2ec18ecb1f0 turn_off(instance='outlet-1') after turn_on
+  sent put c921cca6-05b4-408d-a0b7-e2ec18ecb1f0/state power="off"

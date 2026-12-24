@@ -1,0 +1,56 @@
+cloud ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 available=false
+  devices ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 available: true -> false
+  switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 available: true -> false
+cloud ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 toggle|outlet-4="off"
+  switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 on outlet-4 on: true -> false
+cloud ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 timer|outlet-3=1440
+  nothing
+cloud ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 toggle|outlet-3="off"
+  switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 on outlet-3 on: true -> false
+cloud ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 toggle|outlet-1="off"
+  switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 on outlet-1 on: true -> false
+cloud ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 power="off"
+  switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 on None on: true -> false
+cloud ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 timer|outlet-1=1440
+  nothing
+cloud ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 toggle|outlet-2="off"
+  switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 on outlet-2 on: true -> false
+cloud ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 timer|outlet-4=1440
+  nothing
+cloud ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 timer|outlet-2=1440
+  nothing
+call switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 turn_on(instance='outlet-4')
+  nothing
+call switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 turn_on(instance='outlet-4') after turn_off
+  sent put ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2/state power="on"
+call switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 turn_off(instance='outlet-4')
+  sent put ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2/state toggle|outlet-4="off"
+  switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 on outlet-4 on: true -> false
+call switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 turn_on(instance='outlet-3')
+  nothing
+call switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 turn_on(instance='outlet-3') after turn_off
+  sent put ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2/state power="on"
+call switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 turn_off(instance='outlet-3')
+  sent put ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2/state toggle|outlet-3="off"
+  switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 on outlet-3 on: true -> false
+call switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 turn_on(instance='outlet-1')
+  nothing
+call switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 turn_on(instance='outlet-1') after turn_off
+  sent put ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2/state power="on"
+call switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 turn_off(instance='outlet-1')
+  sent put ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2/state toggle|outlet-1="off"
+  switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 on outlet-1 on: true -> false
+call switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 turn_on(instance=None)
+  nothing
+call switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 turn_on(instance=None) after turn_off
+  sent put ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2/state power="on"
+call switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 turn_off(instance=None)
+  sent put ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2/state power="off"
+  switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 on None on: true -> false
+call switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 turn_on(instance='outlet-2')
+  nothing
+call switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 turn_on(instance='outlet-2') after turn_off
+  sent put ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2/state power="on"
+call switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 turn_off(instance='outlet-2')
+  sent put ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2/state toggle|outlet-2="off"
+  switches ba5e2b77-da7b-44d8-a1e0-e7fc5a5403f2 on outlet-2 on: true -> false

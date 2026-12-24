@@ -1,0 +1,31 @@
+{
+  "devices": {
+    "b5542297-5bd8-430e-af1e-f0a61044eb6b": {
+      "metadevice": "b5542297-5bd8-430e-af1e-f0a61044eb6b",
+      "available": true,
+      "device_information": {
+        "device_class": "remote",
+        "default_image": "leedarson-remote-switch-icon",
+        "default_name": "Switch Remote",
+        "manufacturer": "Commercial Electric",
+        "model": "Switch Remote",
+        "name": "friendly-device-0",
+        "parent_id": "41519fa0-3b59-40a6-b8ed-8164cc04310f",
+        "wifi_mac": "8211053c-54f8-429b-aeca-60099131e160",
+        "ble_mac": "96b8c8c8-de84-4f70-902f-b22cf17b3976",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "battery-level": {
+          "value": 100,
+          "unit": "%"
+        }
+      },
+      "binary_sensors": {}
+    }
+  }
+}

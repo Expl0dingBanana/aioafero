@@ -1,0 +1,34 @@
+cloud 8a2bb9b0-cbd3-43be-808f-7b2165aae5e3 available=false
+  devices 8a2bb9b0-cbd3-43be-808f-7b2165aae5e3 available: true -> false
+  switches 8a2bb9b0-cbd3-43be-808f-7b2165aae5e3 available: true -> false
+cloud 8a2bb9b0-cbd3-43be-808f-7b2165aae5e3 timer=1440
+  nothing
+cloud 8a2bb9b0-cbd3-43be-808f-7b2165aae5e3 vacation-mode-enable="on"
+  nothing
+cloud 8a2bb9b0-cbd3-43be-808f-7b2165aae5e3 power="off"
+  switches 8a2bb9b0-cbd3-43be-808f-7b2165aae5e3 on None on: true -> false
+cloud 8a2bb9b0-cbd3-43be-808f-7b2165aae5e3 abc-state="receiver-key-mismatch"
+  nothing
+cloud 8a2bb9b0-cbd3-43be-808f-7b2165aae5e3 abc-state="receiver-initialized"
+  nothing
+cloud 8a2bb9b0-cbd3-43be-808f-7b2165aae5e3 abc-state="transmitter-initialized"
+  nothing
+cloud 8a2bb9b0-cbd3-43be-808f-7b2165aae5e3 vacation-mode-group="group-e"
+  nothing
+cloud 8a2bb9b0-cbd3-43be-808f-7b2165aae5e3 vacation-mode-group="group-a"
+  nothing
+cloud 8a2bb9b0-cbd3-43be-808f-7b2165aae5e3 vacation-mode-group="group-c"
+  nothing
+cloud 8a2bb9b0-cbd3-43be-808f-7b2165aae5e3 vacation-mode-group="group-d"
+  nothing
+cloud 8a2bb9b0-cbd3-43be-808f-7b2165aae5e3 vacation-mode-group="group-b"
+  nothing
+cloud 8a2bb9b0-cbd3-43be-808f-7b2165aae5e3 dark-mode="on"
+  nothing
+call switches 8a2bb9b0-cbd3-43be-808f-7b2165aae5e3 turn_on(instance=None)
+  nothing
+call switches 8a2bb9b0-cbd3-43be-808f-7b2165aae5e3 turn_on(instance=None) after turn_off
+  sent put 8a2bb9b0-cbd3-43be-808f-7b2165aae5e3/state power="on"
+call switches 8a2bb9b0-cbd3-43be-808f-7b2165aae5e3 turn_off(instance=None)
+  sent put 8a2bb9b0-cbd3-43be-808f-7b2165aae5e3/state power="off"
+  switches 8a2bb9b0-cbd3-43be-808f-7b2165aae5e3 on None on: true -> false

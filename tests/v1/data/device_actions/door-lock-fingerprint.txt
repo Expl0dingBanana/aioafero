@@ -1,0 +1,483 @@
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 available=false
+  devices a6a682fc-0710-440f-853c-7e2b09b01b86 available: true -> false
+  locks a6a682fc-0710-440f-853c-7e2b09b01b86 available: true -> false
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 keypad-lockout="true"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 last-event="2fa-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 last-event="fingerprint-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 last-event="voice-lockout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 last-event="voice-pin-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 last-event="keypad-pin-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 last-event="2fa-unlock-fail"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 last-event="2fa-unlock-success"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 last-event="fingerprint-unlock-fail"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 keypad-unlock="lock-pin-10"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 keypad-unlock="lock-pin-9"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 keypad-unlock="lock-pin-8"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 keypad-unlock="lock-pin-7"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 keypad-unlock="lock-pin-6"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 keypad-unlock="lock-pin-5"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 keypad-unlock="lock-pin-4"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 keypad-unlock="lock-pin-3"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 admin-pin-status="wrong-pin"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 admin-pin-status="pin-not-set"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 battery-level=0
+  devices a6a682fc-0710-440f-853c-7e2b09b01b86 sensors battery-level value: 35 -> 0
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 battery-level=100
+  devices a6a682fc-0710-440f-853c-7e2b09b01b86 sensors battery-level value: 35 -> 100
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 keypad-lockout-protection="off"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 lock-direction="right"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 lock-direction="unknown"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 direction-check="start"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 lock-sounds="off"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-30="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-30="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-30="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-30="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-30="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-30="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-30="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-29="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-29="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-29="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-29="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-29="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-29="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-29="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-28="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-28="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-28="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-28="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-28="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-28="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-28="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-27="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-27="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-27="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-27="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-27="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-27="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-27="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-26="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-26="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-26="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-26="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-26="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-26="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-26="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-25="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-25="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-25="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-25="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-25="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-25="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-25="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-24="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-24="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-24="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-24="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-24="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-24="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-24="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-23="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-23="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-23="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-23="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-23="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-23="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-23="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-22="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-22="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-22="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-22="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-22="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-22="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-22="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-21="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-21="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-21="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-21="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-21="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-21="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-21="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-20="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-20="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-20="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-20="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-20="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-20="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-20="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-19="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-19="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-19="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-19="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-19="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-19="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-19="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-18="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-18="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-18="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-18="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-18="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-18="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-18="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-17="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-17="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-17="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-17="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-17="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-17="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-17="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-16="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-16="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-16="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-16="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-16="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-16="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-16="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-15="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-15="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-15="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-15="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-15="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-15="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-15="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-14="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-14="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-14="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-14="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-14="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-14="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-14="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-13="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-13="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-13="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-13="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-13="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-13="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-13="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-12="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-12="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-12="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-12="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-12="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-12="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-12="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-11="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-11="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-11="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-11="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-11="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-11="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-11="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-10="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-10="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-10="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-10="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-10="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-10="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-10="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-9="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-9="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-9="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-9="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-9="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-9="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-9="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-7="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-7="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-7="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-7="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-7="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-7="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-7="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-6="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-6="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-6="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-6="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-6="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-6="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-6="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-5="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-5="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-5="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-5="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-5="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-5="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-5="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-4="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-4="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-4="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-4="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-4="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-4="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-4="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-3="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-3="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-3="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-3="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-3="fingerprint-added-and-enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-3="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-3="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-2="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-2="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-2="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-2="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-2="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-2="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-2="not-used"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-1="cancel"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-1="delete"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-1="timeout-error"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-1="disabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-1="fingerprint-pending"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-1="add-fingerprint"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint|fingerprint-1="not-used"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 fingerprint-setup-status=100
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 second-factor-enabled="enabled"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 auto-lock-delay=600
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 auto-lock="on"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 vacation-mode="on"
+  nothing
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 lock-control="locking"
+  locks a6a682fc-0710-440f-853c-7e2b09b01b86 position position: "locked" -> "locking"
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 lock-control="unlocking"
+  locks a6a682fc-0710-440f-853c-7e2b09b01b86 position position: "locked" -> "unlocking"
+cloud a6a682fc-0710-440f-853c-7e2b09b01b86 lock-control="unlocked"
+  locks a6a682fc-0710-440f-853c-7e2b09b01b86 position position: "locked" -> "unlocked"
+call locks a6a682fc-0710-440f-853c-7e2b09b01b86 lock()
+  sent put a6a682fc-0710-440f-853c-7e2b09b01b86/state lock-control="locking"
+  locks a6a682fc-0710-440f-853c-7e2b09b01b86 position position: "locked" -> "locking"
+call locks a6a682fc-0710-440f-853c-7e2b09b01b86 unlock()
+  sent put a6a682fc-0710-440f-853c-7e2b09b01b86/state lock-control="unlocking"
+  locks a6a682fc-0710-440f-853c-7e2b09b01b86 position position: "locked" -> "unlocking"

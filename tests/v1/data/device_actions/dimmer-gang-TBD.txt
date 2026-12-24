@@ -1,0 +1,43 @@
+cloud ad214a10-c2c2-4e66-8320-0265d7b85947 available=false
+  devices ad214a10-c2c2-4e66-8320-0265d7b85947 available: true -> false
+  lights ad214a10-c2c2-4e66-8320-0265d7b85947 available: true -> false
+cloud ad214a10-c2c2-4e66-8320-0265d7b85947 power|gang-1="on"
+  lights ad214a10-c2c2-4e66-8320-0265d7b85947 on on: false -> true
+cloud ad214a10-c2c2-4e66-8320-0265d7b85947 fade-duration|gang-1-fade-off=60
+  nothing
+cloud ad214a10-c2c2-4e66-8320-0265d7b85947 brightness|gang-1=1
+  lights ad214a10-c2c2-4e66-8320-0265d7b85947 dimming brightness: 100 -> 1
+cloud ad214a10-c2c2-4e66-8320-0265d7b85947 timer|gang-1=1440
+  nothing
+cloud ad214a10-c2c2-4e66-8320-0265d7b85947 double-press-behavior|gang-1-on-brightness=0
+  nothing
+cloud ad214a10-c2c2-4e66-8320-0265d7b85947 trim|gang-1-high-trim=50
+  nothing
+cloud ad214a10-c2c2-4e66-8320-0265d7b85947 double-press-behavior|gang-1-off-brightness=0
+  nothing
+cloud ad214a10-c2c2-4e66-8320-0265d7b85947 double-press-behavior|gang-1-off-brightness=100
+  nothing
+cloud ad214a10-c2c2-4e66-8320-0265d7b85947 max-on-time|gang-1=1440
+  nothing
+cloud ad214a10-c2c2-4e66-8320-0265d7b85947 led-configuration="off"
+  nothing
+cloud ad214a10-c2c2-4e66-8320-0265d7b85947 led-configuration="on"
+  nothing
+cloud ad214a10-c2c2-4e66-8320-0265d7b85947 fade-duration|gang-1-fade-on=60
+  nothing
+cloud ad214a10-c2c2-4e66-8320-0265d7b85947 trim|gang-1-low-trim=0
+  nothing
+cloud ad214a10-c2c2-4e66-8320-0265d7b85947 trim|gang-1-low-trim=50
+  nothing
+call lights ad214a10-c2c2-4e66-8320-0265d7b85947 turn_on()
+  sent put ad214a10-c2c2-4e66-8320-0265d7b85947/state power|gang-1="on"
+  lights ad214a10-c2c2-4e66-8320-0265d7b85947 on on: false -> true
+call lights ad214a10-c2c2-4e66-8320-0265d7b85947 turn_off()
+  nothing
+call lights ad214a10-c2c2-4e66-8320-0265d7b85947 turn_off() after turn_on
+  sent put ad214a10-c2c2-4e66-8320-0265d7b85947/state power|gang-1="off"
+call lights ad214a10-c2c2-4e66-8320-0265d7b85947 set_brightness(brightness=42)
+  sent put ad214a10-c2c2-4e66-8320-0265d7b85947/state power|gang-1="on"
+  sent put ad214a10-c2c2-4e66-8320-0265d7b85947/state brightness|gang-1=42
+  lights ad214a10-c2c2-4e66-8320-0265d7b85947 dimming brightness: 100 -> 42
+  lights ad214a10-c2c2-4e66-8320-0265d7b85947 on on: false -> true

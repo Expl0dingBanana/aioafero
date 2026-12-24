@@ -1,0 +1,46 @@
+cloud 3fdbce74-d8c8-463e-aa29-81963777e416 available=false
+  devices 3fdbce74-d8c8-463e-aa29-81963777e416 available: true -> false
+  switches 3fdbce74-d8c8-463e-aa29-81963777e416 available: true -> false
+cloud 3fdbce74-d8c8-463e-aa29-81963777e416 dark-mode="on"
+  nothing
+cloud 3fdbce74-d8c8-463e-aa29-81963777e416 vacation-mode-group="group-e"
+  nothing
+cloud 3fdbce74-d8c8-463e-aa29-81963777e416 vacation-mode-group="opt-out"
+  nothing
+cloud 3fdbce74-d8c8-463e-aa29-81963777e416 vacation-mode-group="group-c"
+  nothing
+cloud 3fdbce74-d8c8-463e-aa29-81963777e416 vacation-mode-group="group-d"
+  nothing
+cloud 3fdbce74-d8c8-463e-aa29-81963777e416 vacation-mode-group="group-b"
+  nothing
+cloud 3fdbce74-d8c8-463e-aa29-81963777e416 vacation-mode-group="group-a"
+  nothing
+cloud 3fdbce74-d8c8-463e-aa29-81963777e416 abc-state="transmitter-initialized-receiver-key-mismatch"
+  nothing
+cloud 3fdbce74-d8c8-463e-aa29-81963777e416 abc-state="uninitialized"
+  nothing
+cloud 3fdbce74-d8c8-463e-aa29-81963777e416 abc-state="transmitter-initialized"
+  nothing
+cloud 3fdbce74-d8c8-463e-aa29-81963777e416 abc-state="receiver-key-mismatch"
+  nothing
+cloud 3fdbce74-d8c8-463e-aa29-81963777e416 abc-state="transmitter-and-receiver-initialized"
+  nothing
+cloud 3fdbce74-d8c8-463e-aa29-81963777e416 power-on-behavior="off"
+  nothing
+cloud 3fdbce74-d8c8-463e-aa29-81963777e416 power-on-behavior="on"
+  nothing
+cloud 3fdbce74-d8c8-463e-aa29-81963777e416 power="on"
+  switches 3fdbce74-d8c8-463e-aa29-81963777e416 on None on: false -> true
+cloud 3fdbce74-d8c8-463e-aa29-81963777e416 power-off-timer=1440
+  nothing
+cloud 3fdbce74-d8c8-463e-aa29-81963777e416 schedule-pause|active="on"
+  nothing
+cloud 3fdbce74-d8c8-463e-aa29-81963777e416 vacation-mode-enable="on"
+  nothing
+call switches 3fdbce74-d8c8-463e-aa29-81963777e416 turn_on(instance=None)
+  sent put 3fdbce74-d8c8-463e-aa29-81963777e416/state power="on"
+  switches 3fdbce74-d8c8-463e-aa29-81963777e416 on None on: false -> true
+call switches 3fdbce74-d8c8-463e-aa29-81963777e416 turn_off(instance=None)
+  nothing
+call switches 3fdbce74-d8c8-463e-aa29-81963777e416 turn_off(instance=None) after turn_on
+  sent put 3fdbce74-d8c8-463e-aa29-81963777e416/state power="off"

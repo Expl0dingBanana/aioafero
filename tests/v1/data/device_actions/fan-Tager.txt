@@ -1,0 +1,62 @@
+cloud e6ddeb2f-f049-4c0d-82f1-8f2511319740 available=true
+  devices e6ddeb2f-f049-4c0d-82f1-8f2511319740 available: false -> true
+  fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 available: false -> true
+cloud e6ddeb2f-f049-4c0d-82f1-8f2511319740 error-flag|acz-error=true
+  nothing
+cloud e6ddeb2f-f049-4c0d-82f1-8f2511319740 error-flag|storage-error=true
+  nothing
+cloud e6ddeb2f-f049-4c0d-82f1-8f2511319740 timer|fan-power=1440
+  fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 numbers timer|fan-power value: 0 -> 1440
+cloud e6ddeb2f-f049-4c0d-82f1-8f2511319740 toggle|comfort-breeze="enabled"
+  fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 preset enabled: false -> true
+cloud e6ddeb2f-f049-4c0d-82f1-8f2511319740 fan-reverse|fan-reverse="in-progress"
+  fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 direction forward: true -> false
+cloud e6ddeb2f-f049-4c0d-82f1-8f2511319740 fan-reverse|fan-reverse="reverse"
+  fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 direction forward: true -> false
+cloud e6ddeb2f-f049-4c0d-82f1-8f2511319740 fan-speed|fan-speed="fan-speed-9-090"
+  fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 speed speed: 100 -> 88
+cloud e6ddeb2f-f049-4c0d-82f1-8f2511319740 fan-speed|fan-speed="fan-speed-9-080"
+  fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 speed speed: 100 -> 77
+cloud e6ddeb2f-f049-4c0d-82f1-8f2511319740 fan-speed|fan-speed="fan-speed-9-070"
+  fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 speed speed: 100 -> 66
+cloud e6ddeb2f-f049-4c0d-82f1-8f2511319740 fan-speed|fan-speed="fan-speed-9-060"
+  fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 speed speed: 100 -> 55
+cloud e6ddeb2f-f049-4c0d-82f1-8f2511319740 fan-speed|fan-speed="fan-speed-9-050"
+  fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 speed speed: 100 -> 44
+cloud e6ddeb2f-f049-4c0d-82f1-8f2511319740 fan-speed|fan-speed="fan-speed-9-040"
+  fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 speed speed: 100 -> 33
+cloud e6ddeb2f-f049-4c0d-82f1-8f2511319740 fan-speed|fan-speed="fan-speed-9-030"
+  fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 speed speed: 100 -> 22
+cloud e6ddeb2f-f049-4c0d-82f1-8f2511319740 fan-speed|fan-speed="fan-speed-9-020"
+  fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 speed speed: 100 -> 11
+cloud e6ddeb2f-f049-4c0d-82f1-8f2511319740 power|fan-power="on"
+  fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 on on: false -> true
+call fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 turn_on()
+  sent put e6ddeb2f-f049-4c0d-82f1-8f2511319740/state power|fan-power="on"
+  fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 on on: false -> true
+call fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 turn_off()
+  nothing
+call fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 turn_off() after turn_on
+  sent put e6ddeb2f-f049-4c0d-82f1-8f2511319740/state power|fan-power="off"
+call fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 set_speed(speed=0)
+  nothing
+call fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 set_speed(speed=34)
+  sent put e6ddeb2f-f049-4c0d-82f1-8f2511319740/state power|fan-power="on"
+  sent put e6ddeb2f-f049-4c0d-82f1-8f2511319740/state fan-speed|fan-speed="fan-speed-9-050"
+  fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 on on: false -> true
+  fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 speed speed: 100 -> 44
+call fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 set_speed(speed=100)
+  sent put e6ddeb2f-f049-4c0d-82f1-8f2511319740/state power|fan-power="on"
+  fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 on on: false -> true
+call fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 set_direction(forward=True)
+  nothing
+call fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 set_direction(forward=False)
+  nothing
+call fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 set_preset(preset=True)
+  sent put e6ddeb2f-f049-4c0d-82f1-8f2511319740/state power|fan-power="on"
+  sent put e6ddeb2f-f049-4c0d-82f1-8f2511319740/state toggle|comfort-breeze="enabled"
+  fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 on on: false -> true
+  fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 preset enabled: false -> true
+call fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 set_preset(preset=False)
+  sent put e6ddeb2f-f049-4c0d-82f1-8f2511319740/state power|fan-power="on"
+  fans e6ddeb2f-f049-4c0d-82f1-8f2511319740 on on: false -> true

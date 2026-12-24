@@ -1,0 +1,306 @@
+{
+  "blinds": {
+    "33ef549d-dd42-413a-b58d-54584fbb175d": {
+      "metadevice": "33ef549d-dd42-413a-b58d-54584fbb175d",
+      "available": true,
+      "device_information": {
+        "device_class": "blinds-zone",
+        "default_image": "blinds-zone-icon",
+        "default_name": "Zone 6",
+        "manufacturer": "Home Decorators Collection",
+        "model": "UMR3472RNLLF",
+        "name": "friendly-device-6",
+        "parent_id": "7bb52e65-3624-4ae5-bd6e-889d541b8b0a",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "blinds-zone",
+      "position": {
+        "function_class": "blinds-open",
+        "function_instance": "blinds-open-6",
+        "position": 100,
+        "min": 0,
+        "max": 100,
+        "step": 25
+      },
+      "commands": {
+        "clear-all-limits": ["clear"],
+        "confirm-limit": ["confirm"],
+        "move-coarse": ["down", "up"],
+        "move-fine": ["down", "up"],
+        "pair-zone": ["pair"],
+        "start-limit-mode": ["bottom", "top"],
+        "stop-moving": ["stop"],
+        "toggle-motor-reverse": ["toggle"]
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    },
+    "893cd2f5-a618-4855-bcff-388ad78f8556": {
+      "metadevice": "893cd2f5-a618-4855-bcff-388ad78f8556",
+      "available": true,
+      "device_information": {
+        "device_class": "blinds-zone",
+        "default_image": "blinds-zone-icon",
+        "default_name": "Zone 1",
+        "manufacturer": "Home Decorators Collection",
+        "model": "UMR3472RNLLF",
+        "name": "friendly-device-1",
+        "parent_id": "7bb52e65-3624-4ae5-bd6e-889d541b8b0a",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "blinds-zone",
+      "position": {
+        "function_class": "blinds-open",
+        "function_instance": "blinds-open-1",
+        "position": 100,
+        "min": 0,
+        "max": 100,
+        "step": 25
+      },
+      "commands": {
+        "clear-all-limits": ["clear"],
+        "confirm-limit": ["confirm"],
+        "move-coarse": ["down", "up"],
+        "move-fine": ["down", "up"],
+        "pair-zone": ["pair"],
+        "start-limit-mode": ["bottom", "top"],
+        "stop-moving": ["stop"],
+        "toggle-motor-reverse": ["toggle"]
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    },
+    "8d5f10f0-93fa-48a4-a684-37b1806b8712": {
+      "metadevice": "8d5f10f0-93fa-48a4-a684-37b1806b8712",
+      "available": true,
+      "device_information": {
+        "device_class": "blinds-zone",
+        "default_image": "blinds-zone-icon",
+        "default_name": "Zone 5",
+        "manufacturer": "Home Decorators Collection",
+        "model": "UMR3472RNLLF",
+        "name": "friendly-device-5",
+        "parent_id": "7bb52e65-3624-4ae5-bd6e-889d541b8b0a",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "blinds-zone",
+      "position": {
+        "function_class": "blinds-open",
+        "function_instance": "blinds-open-5",
+        "position": 100,
+        "min": 0,
+        "max": 100,
+        "step": 25
+      },
+      "commands": {
+        "clear-all-limits": ["clear"],
+        "confirm-limit": ["confirm"],
+        "move-coarse": ["down", "up"],
+        "move-fine": ["down", "up"],
+        "pair-zone": ["pair"],
+        "start-limit-mode": ["bottom", "top"],
+        "stop-moving": ["stop"],
+        "toggle-motor-reverse": ["toggle"]
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    },
+    "c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877": {
+      "metadevice": "c0c4fbd8-aa2d-4cb4-ba67-39e4048bd877",
+      "available": true,
+      "device_information": {
+        "device_class": "blinds-zone",
+        "default_image": "blinds-zone-icon",
+        "default_name": "Zone 3",
+        "manufacturer": "Home Decorators Collection",
+        "model": "UMR3472RNLLF",
+        "name": "friendly-device-3",
+        "parent_id": "7bb52e65-3624-4ae5-bd6e-889d541b8b0a",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "blinds-zone",
+      "position": {
+        "function_class": "blinds-open",
+        "function_instance": "blinds-open-3",
+        "position": 100,
+        "min": 0,
+        "max": 100,
+        "step": 25
+      },
+      "commands": {
+        "clear-all-limits": ["clear"],
+        "confirm-limit": ["confirm"],
+        "move-coarse": ["down", "up"],
+        "move-fine": ["down", "up"],
+        "pair-zone": ["pair"],
+        "start-limit-mode": ["bottom", "top"],
+        "stop-moving": ["stop"],
+        "toggle-motor-reverse": ["toggle"]
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    },
+    "d3c1b4c7-c396-4ffd-8377-a7589da55636": {
+      "metadevice": "d3c1b4c7-c396-4ffd-8377-a7589da55636",
+      "available": true,
+      "device_information": {
+        "device_class": "blinds-zone",
+        "default_image": "blinds-zone-icon",
+        "default_name": "Zone 2",
+        "manufacturer": "Home Decorators Collection",
+        "model": "UMR3472RNLLF",
+        "name": "friendly-device-2",
+        "parent_id": "7bb52e65-3624-4ae5-bd6e-889d541b8b0a",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "blinds-zone",
+      "position": {
+        "function_class": "blinds-open",
+        "function_instance": "blinds-open-2",
+        "position": 100,
+        "min": 0,
+        "max": 100,
+        "step": 25
+      },
+      "commands": {
+        "clear-all-limits": ["clear"],
+        "confirm-limit": ["confirm"],
+        "move-coarse": ["down", "up"],
+        "move-fine": ["down", "up"],
+        "pair-zone": ["pair"],
+        "start-limit-mode": ["bottom", "top"],
+        "stop-moving": ["stop"],
+        "toggle-motor-reverse": ["toggle"]
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    },
+    "fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72": {
+      "metadevice": "fc46db0d-4172-4dcf-9ce6-c3ba1b3a2f72",
+      "available": true,
+      "device_information": {
+        "device_class": "blinds-zone",
+        "default_image": "blinds-zone-icon",
+        "default_name": "Zone 4",
+        "manufacturer": "Home Decorators Collection",
+        "model": "UMR3472RNLLF",
+        "name": "friendly-device-4",
+        "parent_id": "7bb52e65-3624-4ae5-bd6e-889d541b8b0a",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "blinds-zone",
+      "position": {
+        "function_class": "blinds-open",
+        "function_instance": "blinds-open-4",
+        "position": 100,
+        "min": 0,
+        "max": 100,
+        "step": 25
+      },
+      "commands": {
+        "clear-all-limits": ["clear"],
+        "confirm-limit": ["confirm"],
+        "move-coarse": ["down", "up"],
+        "move-fine": ["down", "up"],
+        "pair-zone": ["pair"],
+        "start-limit-mode": ["bottom", "top"],
+        "stop-moving": ["stop"],
+        "toggle-motor-reverse": ["toggle"]
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  },
+  "blinds_gateways": {
+    "3e26b24d-bb1b-41b8-a14f-6d79860fb477": {
+      "metadevice": "3e26b24d-bb1b-41b8-a14f-6d79860fb477",
+      "available": true,
+      "device_information": {
+        "device_class": "blinds-gateway",
+        "default_image": "blinds-gateway-icon",
+        "default_name": "Smart Blinds Gateway",
+        "manufacturer": "Home Decorators Collection",
+        "model": "UMR3472RNLLF",
+        "name": "friendly-device-0",
+        "parent_id": "7bb52e65-3624-4ae5-bd6e-889d541b8b0a",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "blinds-gateway",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-setup-state": {
+          "value": "connected",
+          "unit": null
+        },
+        "wifi-steady-state": {
+          "value": "connected",
+          "unit": null
+        }
+      },
+      "binary_sensors": {}
+    }
+  },
+  "devices": {
+    "3e26b24d-bb1b-41b8-a14f-6d79860fb477": {
+      "metadevice": "3e26b24d-bb1b-41b8-a14f-6d79860fb477",
+      "available": true,
+      "device_information": {
+        "device_class": "blinds-gateway",
+        "default_image": "blinds-gateway-icon",
+        "default_name": "Smart Blinds Gateway",
+        "manufacturer": "Home Decorators Collection",
+        "model": "UMR3472RNLLF",
+        "name": "friendly-device-0",
+        "parent_id": "7bb52e65-3624-4ae5-bd6e-889d541b8b0a",
+        "wifi_mac": "25e3390c-3469-4460-a685-f40a0dad9020",
+        "ble_mac": "7c611456-afb1-4db6-ae5e-d7c8085ec4a3",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -39,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    }
+  }
+}

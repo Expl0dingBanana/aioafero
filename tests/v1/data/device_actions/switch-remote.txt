@@ -1,0 +1,108 @@
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b available=false
+  devices b5542297-5bd8-430e-af1e-f0a61044eb6b available: true -> false
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b position-absolute-value|high=0
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b position-step=1
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b position-step=100
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b color-rgb={"color-rgb": {"b": 30, "g": 20, "r": 10}}
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b color-temperature-absolute-value|low=2200
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b color-temperature-absolute-value|low=6500
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b color-temperature-absolute-value|high=2200
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b color-temperature-absolute-value|high=6500
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b color-temperature-step|percent=1
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b color-temperature-step|percent=100
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b color-temperature-step|kelvin=100
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b color-temperature-step|kelvin=1000
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b battery-level=0
+  devices b5542297-5bd8-430e-af1e-f0a61044eb6b sensors battery-level value: 100 -> 0
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b abc-state="receiver-key-mismatch"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b abc-state="receiver-initialized"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b abc-state="uninitialized"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|double-press-button-2="position-low-absolute-stoppable"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|double-press-button-2="position-high-absolute-stoppable"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|double-press-button-2="position-stop"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|double-press-button-2="position-low-absolute"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|double-press-button-2="position-high-absolute"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|double-press-button-2="position-minus"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|double-press-button-2="position-plus"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|double-press-button-2="rgb-cycle"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|double-press-button-1="position-low-absolute-stoppable"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|double-press-button-1="position-high-absolute-stoppable"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|double-press-button-1="position-stop"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|double-press-button-1="position-low-absolute"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|double-press-button-1="position-high-absolute"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|double-press-button-1="position-minus"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|double-press-button-1="position-plus"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|double-press-button-1="rgb-cycle"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|button-2="position-low-absolute-stoppable"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|button-2="position-high-absolute-stoppable"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|button-2="position-stop"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|button-2="position-low-absolute"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|button-2="position-high-absolute"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|button-2="position-minus"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|button-2="position-plus"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|button-2="rgb-cycle"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|button-1="position-low-absolute-stoppable"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|button-1="position-high-absolute-stoppable"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|button-1="position-stop"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|button-1="position-low-absolute"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|button-1="position-high-absolute"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|button-1="position-minus"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|button-1="position-plus"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b button-function-type|button-1="rgb-cycle"
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b position-absolute-value|low=100
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b brightness-absolute-value|high=1
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b brightness-absolute-value|low=100
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b brightness-step=1
+  nothing
+cloud b5542297-5bd8-430e-af1e-f0a61044eb6b brightness-step=100
+  nothing

@@ -1,0 +1,95 @@
+{
+  "devices": {
+    "e6ddeb2f-f049-4c0d-82f1-8f2511319740": {
+      "metadevice": "e6ddeb2f-f049-4c0d-82f1-8f2511319740",
+      "available": false,
+      "device_information": {
+        "device_class": "fan",
+        "default_image": "ceiling-fan-slender-icon",
+        "default_name": "Ceiling Fan",
+        "manufacturer": "Home Decorators Collection",
+        "model": "Tager",
+        "name": "friendly-device-0",
+        "parent_id": "d9323e1c-d964-45cd-9f5c-5ef7fe7b159a",
+        "wifi_mac": "75253d2e-ecc6-4ea1-9ddd-3512fcce0542",
+        "ble_mac": "c35c3601-a33f-4e5d-9891-0d5a0afb57d1",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -50,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    }
+  },
+  "fans": {
+    "e6ddeb2f-f049-4c0d-82f1-8f2511319740": {
+      "metadevice": "e6ddeb2f-f049-4c0d-82f1-8f2511319740",
+      "available": false,
+      "device_information": {
+        "device_class": "fan",
+        "default_image": "ceiling-fan-slender-icon",
+        "default_name": "Ceiling Fan",
+        "manufacturer": "Home Decorators Collection",
+        "model": "Tager",
+        "name": "friendly-device-0",
+        "parent_id": "d9323e1c-d964-45cd-9f5c-5ef7fe7b159a",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "fan",
+      "on": {
+        "function_class": "power",
+        "function_instance": "fan-power",
+        "on": false
+      },
+      "speed": {
+        "function_class": "fan-speed",
+        "function_instance": "fan-speed",
+        "speed": 100,
+        "speeds": [
+          "fan-speed-9-020",
+          "fan-speed-9-030",
+          "fan-speed-9-040",
+          "fan-speed-9-050",
+          "fan-speed-9-060",
+          "fan-speed-9-070",
+          "fan-speed-9-080",
+          "fan-speed-9-090",
+          "fan-speed-9-100"
+        ]
+      },
+      "direction": {
+        "function_class": "fan-reverse",
+        "function_instance": "fan-reverse",
+        "forward": true
+      },
+      "preset": {
+        "function_class": "toggle",
+        "function_instance": "comfort-breeze",
+        "enabled": false
+      },
+      "numbers": {
+        "timer|fan-power": {
+          "value": 0,
+          "min": 0,
+          "max": 1440,
+          "step": 1,
+          "name": "Timer",
+          "unit": "minutes"
+        }
+      },
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  }
+}

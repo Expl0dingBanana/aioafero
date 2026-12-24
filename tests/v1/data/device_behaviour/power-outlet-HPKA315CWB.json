@@ -1,0 +1,72 @@
+{
+  "devices": {
+    "c921cca6-05b4-408d-a0b7-e2ec18ecb1f0": {
+      "metadevice": "c921cca6-05b4-408d-a0b7-e2ec18ecb1f0",
+      "available": true,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "smart-outlet",
+        "default_name": "Outlet",
+        "manufacturer": "Commercial Electric",
+        "model": "HPKA315CWB",
+        "name": "friendly-device-0",
+        "parent_id": "51323ac3-e4e3-4969-98be-d7f01d7b6dd3",
+        "wifi_mac": "f4d5fe06-ebad-4cf3-bab7-014f7e47dca9",
+        "ble_mac": "401522e9-e5e8-4cdf-adb3-6c1edde68475",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -48,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    }
+  },
+  "switches": {
+    "c921cca6-05b4-408d-a0b7-e2ec18ecb1f0": {
+      "metadevice": "c921cca6-05b4-408d-a0b7-e2ec18ecb1f0",
+      "available": true,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "smart-outlet",
+        "default_name": "Outlet",
+        "manufacturer": "Commercial Electric",
+        "model": "HPKA315CWB",
+        "name": "friendly-device-0",
+        "parent_id": "51323ac3-e4e3-4969-98be-d7f01d7b6dd3",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "switch",
+      "on": {
+        "None": {
+          "function_class": "power",
+          "function_instance": null,
+          "on": false
+        },
+        "outlet-1": {
+          "function_class": "toggle",
+          "function_instance": "outlet-1",
+          "on": false
+        },
+        "outlet-2": {
+          "function_class": "toggle",
+          "function_instance": "outlet-2",
+          "on": false
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  }
+}

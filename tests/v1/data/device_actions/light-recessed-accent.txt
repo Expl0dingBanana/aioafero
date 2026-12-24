@@ -1,0 +1,132 @@
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 available=false
+  devices c881ade7-2d4a-4c71-b144-2741749b0cf3 available: true -> false
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main available: true -> false
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-trim available: true -> false
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 power|main="on"
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main on on: false -> true
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 color-sequence|custom="valentines-day"
+  nothing
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 color-sequence|custom="moonlight"
+  nothing
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 color-sequence|custom="getting-ready"
+  nothing
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 color-sequence|custom="nightlight"
+  nothing
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 color-sequence|custom="clarity"
+  nothing
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 color-sequence|custom="dinner-party"
+  nothing
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 color-sequence|custom="focus"
+  nothing
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 color-sequence|custom="sleep"
+  nothing
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 reconstitution="hw-switching-disabled"
+  nothing
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 reconstitution="disabled"
+  nothing
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 restore-values="restored"
+  nothing
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 restore-values="not-restored"
+  nothing
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 power|global="on"
+  nothing
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 color-mode|trim="sequence"
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-trim color_mode mode: "color" -> "sequence"
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 color-mode|trim="white"
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-trim color_mode mode: "color" -> "white"
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 color-rgb|trim={"color-rgb": {"b": 30, "g": 20, "r": 10}}
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-trim color blue: 14 -> 30
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-trim color green: 137 -> 20
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-trim color red: 255 -> 10
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 brightness|trim=1
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-trim dimming brightness: 100 -> 1
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 power|trim="on"
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-trim on on: false -> true
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 speed|color-sequence=-10
+  nothing
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 speed|color-sequence=10
+  nothing
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 color-sequence|preset="jump-7"
+  nothing
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 color-sequence|preset="jump-3"
+  nothing
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 color-sequence|preset="fade-3"
+  nothing
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 color-sequence|preset="fade-7"
+  nothing
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 color-sequence|preset="flash"
+  nothing
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 color-mode|main="sequence"
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main color_mode mode: "white" -> "sequence"
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 color-mode|main="color"
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main color_mode mode: "white" -> "color"
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 color-rgb|main={"color-rgb": {"b": 30, "g": 20, "r": 10}}
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main color blue: 73 -> 30
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main color green: 23 -> 20
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main color red: 255 -> 10
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 color-temperature|main=6500
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main color_temperature temperature: 2700 -> 6500
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 brightness|main=1
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main dimming brightness: 49 -> 1
+cloud c881ade7-2d4a-4c71-b144-2741749b0cf3 brightness|main=100
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main dimming brightness: 49 -> 100
+call lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main turn_on()
+  sent put c881ade7-2d4a-4c71-b144-2741749b0cf3/state power|main="on"
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main on on: false -> true
+call lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main turn_off()
+  nothing
+call lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main turn_off() after turn_on
+  sent put c881ade7-2d4a-4c71-b144-2741749b0cf3/state power|main="off"
+call lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main set_brightness(brightness=42)
+  sent put c881ade7-2d4a-4c71-b144-2741749b0cf3/state power|main="on"
+  sent put c881ade7-2d4a-4c71-b144-2741749b0cf3/state brightness|main=42
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main dimming brightness: 49 -> 42
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main on on: false -> true
+call lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main set_color_temperature(temperature=2700)
+  sent put c881ade7-2d4a-4c71-b144-2741749b0cf3/state power|main="on"
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main on on: false -> true
+call lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main set_color_temperature(temperature=6500)
+  sent put c881ade7-2d4a-4c71-b144-2741749b0cf3/state power|main="on"
+  sent put c881ade7-2d4a-4c71-b144-2741749b0cf3/state color-temperature|main="6500"
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main color_temperature temperature: 2700 -> 6500
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main on on: false -> true
+call lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main set_rgb(red=10, green=20, blue=30)
+  sent put c881ade7-2d4a-4c71-b144-2741749b0cf3/state power|main="on"
+  sent put c881ade7-2d4a-4c71-b144-2741749b0cf3/state color-rgb|main={"color-rgb": {"b": 30, "g": 20, "r": 10}}
+  sent put c881ade7-2d4a-4c71-b144-2741749b0cf3/state color-mode|main="color"
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main color blue: 73 -> 30
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main color green: 23 -> 20
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main color red: 255 -> 10
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main color_mode mode: "white" -> "color"
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main on on: false -> true
+call lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main set_white(brightness=42)
+  sent put c881ade7-2d4a-4c71-b144-2741749b0cf3/state power|main="on"
+  sent put c881ade7-2d4a-4c71-b144-2741749b0cf3/state brightness|main=42
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main dimming brightness: 49 -> 42
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-main on on: false -> true
+call lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-trim turn_on()
+  sent put c881ade7-2d4a-4c71-b144-2741749b0cf3/state power|trim="on"
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-trim on on: false -> true
+call lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-trim turn_off()
+  nothing
+call lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-trim turn_off() after turn_on
+  sent put c881ade7-2d4a-4c71-b144-2741749b0cf3/state power|trim="off"
+call lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-trim set_brightness(brightness=42)
+  sent put c881ade7-2d4a-4c71-b144-2741749b0cf3/state power|trim="on"
+  sent put c881ade7-2d4a-4c71-b144-2741749b0cf3/state brightness|trim=42
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-trim dimming brightness: 100 -> 42
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-trim on on: false -> true
+call lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-trim set_rgb(red=10, green=20, blue=30)
+  sent put c881ade7-2d4a-4c71-b144-2741749b0cf3/state power|trim="on"
+  sent put c881ade7-2d4a-4c71-b144-2741749b0cf3/state color-rgb|trim={"color-rgb": {"b": 30, "g": 20, "r": 10}}
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-trim color blue: 14 -> 30
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-trim color green: 137 -> 20
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-trim color red: 255 -> 10
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-trim on on: false -> true
+call lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-trim set_white(brightness=42)
+  sent put c881ade7-2d4a-4c71-b144-2741749b0cf3/state power|trim="on"
+  sent put c881ade7-2d4a-4c71-b144-2741749b0cf3/state color-mode|trim="white"
+  sent put c881ade7-2d4a-4c71-b144-2741749b0cf3/state brightness|trim=42
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-trim color_mode mode: "color" -> "white"
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-trim dimming brightness: 100 -> 42
+  lights c881ade7-2d4a-4c71-b144-2741749b0cf3-light-trim on on: false -> true

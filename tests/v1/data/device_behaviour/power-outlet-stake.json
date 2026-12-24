@@ -1,0 +1,534 @@
+{
+  "devices": {
+    "6f6330a3-5d7f-42f3-b7af-f9567e12c11b": {
+      "metadevice": "6f6330a3-5d7f-42f3-b7af-f9567e12c11b",
+      "available": true,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "litesun-stake-timer-light-icon",
+        "default_name": "Smart Stake Timer",
+        "manufacturer": "Defiant",
+        "model": "Smart Stake Timer",
+        "name": "friendly-device-8",
+        "parent_id": "816791e1-89cb-4f9e-9259-ff9f8f2f0364",
+        "wifi_mac": "37dec756-947f-4422-a711-9776f80d2559",
+        "ble_mac": "1f08a1d4-5eb7-4476-bc5d-da6618ede12e",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -51,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    },
+    "9848002c-2f9d-47f9-850e-4e66644b8c83": {
+      "metadevice": "9848002c-2f9d-47f9-850e-4e66644b8c83",
+      "available": true,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "smart-stake-timer-icon",
+        "default_name": "Smart Stake Timer",
+        "manufacturer": "Defiant",
+        "model": "",
+        "name": "friendly-device-6",
+        "parent_id": "f45aa514-4e59-488b-ba92-5237aceb13b8",
+        "wifi_mac": "fd0d3fe1-68ef-4c7b-b2d1-64560cd08f6e",
+        "ble_mac": "2f41d95f-0820-4d96-9987-2b4f58e316cc",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -57,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    },
+    "a666a14c-e10c-47d8-b328-f28b7da7e11c": {
+      "metadevice": "a666a14c-e10c-47d8-b328-f28b7da7e11c",
+      "available": true,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "smart-stake-timer-icon",
+        "default_name": "Smart Stake Timer",
+        "manufacturer": "Defiant",
+        "model": "",
+        "name": "friendly-device-7",
+        "parent_id": "85cca743-acd2-4a1d-ade4-5cd8106aae5e",
+        "wifi_mac": "ecbe7035-e8a5-40db-b822-29bdd2ec1dfa",
+        "ble_mac": "b8a294b3-dddb-4ce2-903d-8fe62c1da557",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -23,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    },
+    "c3bacc93-07eb-442a-85c6-da47a077be0b": {
+      "metadevice": "c3bacc93-07eb-442a-85c6-da47a077be0b",
+      "available": false,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "smart-stake-timer-icon",
+        "default_name": "Smart Stake Timer",
+        "manufacturer": "Defiant",
+        "model": "",
+        "name": "friendly-device-3",
+        "parent_id": "b9c287b2-3dd2-4c58-a907-eefe0302462c",
+        "wifi_mac": "5347538b-6585-44cf-bca0-66e202db53ae",
+        "ble_mac": "0da8eb16-ca4f-4126-90de-e181582c2dc9",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -79,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    },
+    "ce481496-605c-4310-ba47-fcea2f57b27d": {
+      "metadevice": "ce481496-605c-4310-ba47-fcea2f57b27d",
+      "available": true,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "smart-stake-timer-icon",
+        "default_name": "Smart Stake Timer",
+        "manufacturer": "Defiant",
+        "model": "",
+        "name": "friendly-device-5",
+        "parent_id": "4d928eec-8308-47be-983d-0793ed4eb358",
+        "wifi_mac": "298ce270-99c3-44a5-99a0-b9558a759040",
+        "ble_mac": "f6b10f0d-5574-4388-99dd-6c6c9d7a5c00",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -46,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    },
+    "e920efcb-8f97-4405-8a01-f0c9e6e58c56": {
+      "metadevice": "e920efcb-8f97-4405-8a01-f0c9e6e58c56",
+      "available": true,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "litesun-stake-timer-light-icon",
+        "default_name": "Smart Stake Timer",
+        "manufacturer": "Defiant",
+        "model": "Smart Stake Timer",
+        "name": "friendly-device-2",
+        "parent_id": "4fd50204-dd2f-4c73-96e6-c85e2f7923a4",
+        "wifi_mac": "cf2a18c2-5d64-4652-889a-78eb4f272c94",
+        "ble_mac": "32b76dc9-0f10-43f2-84c7-454883e96ef9",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -62,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    },
+    "e9952806-7a01-4123-acd6-3b9bab319302": {
+      "metadevice": "e9952806-7a01-4123-acd6-3b9bab319302",
+      "available": false,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "smart-stake-timer-icon",
+        "default_name": "Smart Stake Timer",
+        "manufacturer": "Defiant",
+        "model": "",
+        "name": "friendly-device-4",
+        "parent_id": "73a0776c-aecc-4582-b30b-d2053b132766",
+        "wifi_mac": "97ba9b33-2b26-4aa0-95ea-700354f49340",
+        "ble_mac": "7e626b4e-ce83-4642-8eb7-8d15fe7c8bf3",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -55,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    }
+  },
+  "lights": {
+    "6e8787d0-4142-4f96-800f-d2fa035fe611": {
+      "metadevice": "6e8787d0-4142-4f96-800f-d2fa035fe611",
+      "available": true,
+      "device_information": {
+        "device_class": "light",
+        "default_image": "litesun-stake-timer-light-icon",
+        "default_name": "Stake Light",
+        "manufacturer": "Defiant",
+        "model": "Stake Light",
+        "name": "friendly-device-1",
+        "parent_id": "816791e1-89cb-4f9e-9259-ff9f8f2f0364",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "light",
+      "on": {
+        "function_class": "power",
+        "function_instance": "light",
+        "on": true
+      },
+      "color": null,
+      "color_mode": null,
+      "color_modes": [],
+      "color_mode_hints": null,
+      "color_temperature": null,
+      "dimming": null,
+      "effect": null,
+      "supports_white": false,
+      "channels": {},
+      "color_sequence_v2": {},
+      "color_individual": null,
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    },
+    "6f17133e-685a-4989-9b84-0168f2d159b1": {
+      "metadevice": "6f17133e-685a-4989-9b84-0168f2d159b1",
+      "available": true,
+      "device_information": {
+        "device_class": "light",
+        "default_image": "litesun-stake-timer-light-icon",
+        "default_name": "Stake Light",
+        "manufacturer": "Defiant",
+        "model": "Stake Light",
+        "name": "friendly-device-0",
+        "parent_id": "4fd50204-dd2f-4c73-96e6-c85e2f7923a4",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "light",
+      "on": {
+        "function_class": "power",
+        "function_instance": "light",
+        "on": true
+      },
+      "color": null,
+      "color_mode": null,
+      "color_modes": [],
+      "color_mode_hints": null,
+      "color_temperature": null,
+      "dimming": null,
+      "effect": null,
+      "supports_white": false,
+      "channels": {},
+      "color_sequence_v2": {},
+      "color_individual": null,
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  },
+  "switches": {
+    "0367c92c-7864-405a-a7f9-5422f56717d6": {
+      "metadevice": "0367c92c-7864-405a-a7f9-5422f56717d6",
+      "available": true,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "litesun-stake-timer-light-icon",
+        "default_name": "Stake Outlets",
+        "manufacturer": "Defiant",
+        "model": "Stake Outlets",
+        "name": "friendly-device-9",
+        "parent_id": "816791e1-89cb-4f9e-9259-ff9f8f2f0364",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "switch",
+      "on": {
+        "outlets": {
+          "function_class": "power",
+          "function_instance": "outlets",
+          "on": true
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    },
+    "1d3a96e8-a4c2-4bca-9695-5b9099bd53c5": {
+      "metadevice": "1d3a96e8-a4c2-4bca-9695-5b9099bd53c5",
+      "available": true,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "litesun-stake-timer-light-icon",
+        "default_name": "Stake Outlets",
+        "manufacturer": "Defiant",
+        "model": "Stake Outlets",
+        "name": "friendly-device-10",
+        "parent_id": "4fd50204-dd2f-4c73-96e6-c85e2f7923a4",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "switch",
+      "on": {
+        "outlets": {
+          "function_class": "power",
+          "function_instance": "outlets",
+          "on": false
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    },
+    "6f6330a3-5d7f-42f3-b7af-f9567e12c11b": {
+      "metadevice": "6f6330a3-5d7f-42f3-b7af-f9567e12c11b",
+      "available": true,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "litesun-stake-timer-light-icon",
+        "default_name": "Smart Stake Timer",
+        "manufacturer": "Defiant",
+        "model": "Smart Stake Timer",
+        "name": "friendly-device-8",
+        "parent_id": "816791e1-89cb-4f9e-9259-ff9f8f2f0364",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "switch",
+      "on": {
+        "primary": {
+          "function_class": "power",
+          "function_instance": "primary",
+          "on": true
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    },
+    "9848002c-2f9d-47f9-850e-4e66644b8c83": {
+      "metadevice": "9848002c-2f9d-47f9-850e-4e66644b8c83",
+      "available": true,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "smart-stake-timer-icon",
+        "default_name": "Smart Stake Timer",
+        "manufacturer": "Defiant",
+        "model": "",
+        "name": "friendly-device-6",
+        "parent_id": "f45aa514-4e59-488b-ba92-5237aceb13b8",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "switch",
+      "on": {
+        "None": {
+          "function_class": "power",
+          "function_instance": null,
+          "on": true
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    },
+    "a666a14c-e10c-47d8-b328-f28b7da7e11c": {
+      "metadevice": "a666a14c-e10c-47d8-b328-f28b7da7e11c",
+      "available": true,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "smart-stake-timer-icon",
+        "default_name": "Smart Stake Timer",
+        "manufacturer": "Defiant",
+        "model": "",
+        "name": "friendly-device-7",
+        "parent_id": "85cca743-acd2-4a1d-ade4-5cd8106aae5e",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "switch",
+      "on": {
+        "None": {
+          "function_class": "power",
+          "function_instance": null,
+          "on": true
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    },
+    "c3bacc93-07eb-442a-85c6-da47a077be0b": {
+      "metadevice": "c3bacc93-07eb-442a-85c6-da47a077be0b",
+      "available": false,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "smart-stake-timer-icon",
+        "default_name": "Smart Stake Timer",
+        "manufacturer": "Defiant",
+        "model": "",
+        "name": "friendly-device-3",
+        "parent_id": "b9c287b2-3dd2-4c58-a907-eefe0302462c",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "switch",
+      "on": {
+        "None": {
+          "function_class": "power",
+          "function_instance": null,
+          "on": true
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    },
+    "ce481496-605c-4310-ba47-fcea2f57b27d": {
+      "metadevice": "ce481496-605c-4310-ba47-fcea2f57b27d",
+      "available": true,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "smart-stake-timer-icon",
+        "default_name": "Smart Stake Timer",
+        "manufacturer": "Defiant",
+        "model": "",
+        "name": "friendly-device-5",
+        "parent_id": "4d928eec-8308-47be-983d-0793ed4eb358",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "switch",
+      "on": {
+        "None": {
+          "function_class": "power",
+          "function_instance": null,
+          "on": true
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    },
+    "e920efcb-8f97-4405-8a01-f0c9e6e58c56": {
+      "metadevice": "e920efcb-8f97-4405-8a01-f0c9e6e58c56",
+      "available": true,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "litesun-stake-timer-light-icon",
+        "default_name": "Smart Stake Timer",
+        "manufacturer": "Defiant",
+        "model": "Smart Stake Timer",
+        "name": "friendly-device-2",
+        "parent_id": "4fd50204-dd2f-4c73-96e6-c85e2f7923a4",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "switch",
+      "on": {
+        "primary": {
+          "function_class": "power",
+          "function_instance": "primary",
+          "on": true
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    },
+    "e9952806-7a01-4123-acd6-3b9bab319302": {
+      "metadevice": "e9952806-7a01-4123-acd6-3b9bab319302",
+      "available": false,
+      "device_information": {
+        "device_class": "power-outlet",
+        "default_image": "smart-stake-timer-icon",
+        "default_name": "Smart Stake Timer",
+        "manufacturer": "Defiant",
+        "model": "",
+        "name": "friendly-device-4",
+        "parent_id": "73a0776c-aecc-4582-b30b-d2053b132766",
+        "wifi_mac": null,
+        "ble_mac": null,
+        "version_data": null
+      },
+      "split": null,
+      "type": "switch",
+      "on": {
+        "None": {
+          "function_class": "power",
+          "function_instance": null,
+          "on": true
+        }
+      },
+      "numbers": {},
+      "selects": {},
+      "sensors": {},
+      "binary_sensors": {}
+    }
+  }
+}

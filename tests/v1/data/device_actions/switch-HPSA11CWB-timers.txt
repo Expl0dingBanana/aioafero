@@ -1,0 +1,48 @@
+cloud 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 available=false
+  devices 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 available: true -> false
+  switches 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 available: true -> false
+cloud 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 power-off-timer=1440
+  nothing
+cloud 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 vacation-mode-group="group-c"
+  nothing
+cloud 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 vacation-mode-group="group-a"
+  nothing
+cloud 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 vacation-mode-group="group-e"
+  nothing
+cloud 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 vacation-mode-group="group-d"
+  nothing
+cloud 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 vacation-mode-group="group-b"
+  nothing
+cloud 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 vacation-mode-group="opt-out"
+  nothing
+cloud 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 abc-state="transmitter-initialized"
+  nothing
+cloud 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 abc-state="transmitter-initialized-receiver-key-mismatch"
+  nothing
+cloud 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 abc-state="transmitter-and-receiver-initialized"
+  nothing
+cloud 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 abc-state="receiver-initialized"
+  nothing
+cloud 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 abc-state="receiver-key-mismatch"
+  nothing
+cloud 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 vacation-mode-enable="on"
+  nothing
+cloud 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 schedule-pause|active="on"
+  nothing
+cloud 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 max-on-time|gang-1=1440
+  nothing
+cloud 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 abc-mode="only-transmit-not-connected"
+  nothing
+cloud 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 power="on"
+  switches 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 on None on: false -> true
+cloud 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 led-configuration="off"
+  nothing
+cloud 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 led-configuration="on"
+  nothing
+call switches 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 turn_on(instance=None)
+  sent put 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3/state power="on"
+  switches 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 on None on: false -> true
+call switches 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 turn_off(instance=None)
+  nothing
+call switches 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3 turn_off(instance=None) after turn_on
+  sent put 36fe82ac-8033-4e56-a16b-5c90a5a4d9c3/state power="off"

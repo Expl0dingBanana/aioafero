@@ -1,0 +1,31 @@
+{
+  "devices": {
+    "9316543a-e908-4fe3-aeab-c95bf159942f": {
+      "metadevice": "9316543a-e908-4fe3-aeab-c95bf159942f",
+      "available": true,
+      "device_information": {
+        "device_class": "doorbell",
+        "default_image": "doorbell-icon",
+        "default_name": "Doorbell",
+        "manufacturer": "Hampton Bay",
+        "model": "HB-3015-00",
+        "name": "friendly-device-0",
+        "parent_id": "798d4b26-b955-4f90-89a0-e682015222e5",
+        "wifi_mac": "fb9e773d-7e28-4396-831e-41caefe7fe9f",
+        "ble_mac": "6375c98f-2d57-48c4-a2ee-dcaa6b3d8297",
+        "version_data": null
+      },
+      "split": null,
+      "type": "parent-device",
+      "numbers": {},
+      "selects": {},
+      "sensors": {
+        "wifi-rssi": {
+          "value": -59,
+          "unit": "dB"
+        }
+      },
+      "binary_sensors": {}
+    }
+  }
+}

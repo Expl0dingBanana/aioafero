@@ -1,0 +1,304 @@
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f available=false
+  devices 9316543a-e908-4fe3-aeab-c95bf159942f available: true -> false
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-8="whittington"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-8="auld-lang-syne"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-8="sundance"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-8="birthday-celebration"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-8="short-westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-8="ding"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-8="relax-triplet"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-8="westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-12="shorty"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-12="rockin-westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-12="sundance"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-12="we-wish-you-a-merry-christmas"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-12="whittington"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-12="lincolns-park"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-12="birthday-celebration"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-12="short-westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-10="beethovens-fifth"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-10="we-wish-you-a-merry-christmas"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-10="rockin-westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-10="whittington"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-10="shorty"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-10="ding-dong"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-10="sundance"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-10="star"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-14="jazzy-sax"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-14="auld-lang-syne"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-14="we-wish-you-a-merry-christmas"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-14="westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-14="relax-triplet"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-14="ding-dong"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-14="rockin-westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-14="birthday-celebration"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f volume|volume=100
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f mute|mute="muted"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-5="ding-dong"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-5="star"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-5="piano-westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-5="birthday-celebration"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-5="lincolns-park"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-5="rockin-westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-5="relax-triplet"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-5="auld-lang-syne"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f learn|learn="failure"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f learn|learn="learning"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-3="jazzy-sax"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-3="ding-dong"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-3="shorty"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-3="birthday-celebration"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-3="rockin-westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-3="we-wish-you-a-merry-christmas"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-3="piano-westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-3="short-westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-13="whittington"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-13="rockin-westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-13="westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-13="short-westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-13="ding-dong"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-13="jazzy-sax"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-13="shorty"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-13="auld-lang-syne"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f doorbell="button-10"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f doorbell="button-8"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f doorbell="button-5"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f doorbell="button-6"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f doorbell="button-3"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f doorbell="button-16"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f doorbell="button-2"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f doorbell="button-4"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-4="jazzy-sax"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-4="westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-4="short-westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-4="shorty"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-4="auld-lang-syne"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-4="birthday-celebration"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-4="beethovens-fifth"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-4="rockin-westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-2="auld-lang-syne"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-2="jazzy-sax"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-2="shorty"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-2="we-wish-you-a-merry-christmas"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-2="whittington"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-2="ding"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-2="piano-westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-2="ding-dong"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-1="whittington"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-1="lincolns-park"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-1="ding"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-1="beethovens-fifth"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-1="birthday-celebration"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-1="not-setup"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-1="shorty"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-1="star"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f timer|mute="until-sunrise"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f timer|mute="2-hours"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f tune-preview="sundance"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f tune-preview="jazzy-sax"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f tune-preview="ding"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f tune-preview="lincolns-park"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f tune-preview="we-wish-you-a-merry-christmas"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f tune-preview="birthday-celebration"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f tune-preview="beethovens-fifth"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f tune-preview="piano-westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-16="westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-16="ding-dong"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-16="shorty"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-16="relax-triplet"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-16="beethovens-fifth"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-16="whittington"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-16="piano-westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-16="sundance"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-11="we-wish-you-a-merry-christmas"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-11="westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-11="jazzy-sax"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-11="ding"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-11="piano-westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-11="short-westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-11="lincolns-park"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-11="birthday-celebration"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-7="whittington"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-7="piano-westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-7="birthday-celebration"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-7="sundance"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-7="we-wish-you-a-merry-christmas"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-7="relax-triplet"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-7="westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-7="ding-dong"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f led|led="off"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-6="short-westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-6="beethovens-fifth"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-6="star"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-6="whittington"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-6="ding-dong"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-6="relax-triplet"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-6="lincolns-park"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-6="shorty"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-9="lincolns-park"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-9="rockin-westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-9="star"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-9="birthday-celebration"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-9="relax-triplet"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-9="whittington"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-9="westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-9="short-westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-15="whittington"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-15="beethovens-fifth"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-15="star"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-15="westminster"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-15="lincolns-park"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-15="we-wish-you-a-merry-christmas"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-15="ding-dong"
+  nothing
+cloud 9316543a-e908-4fe3-aeab-c95bf159942f button|button-15="sundance"
+  nothing
