@@ -6,6 +6,7 @@ from aioafero.device import AferoDevice, SplitDeviceId
 from aioafero.errors import AferoError
 from aioafero.types import EventType, TemperatureUnit
 from aioafero.v1.conclave import events
+from aioafero.v1.models import features
 from tests.v1 import utils
 from tests.v1.conclave.helpers import get_conclave_dump, get_conclave_frames
 from tests.v1.utils import create_devices_from_data, create_hs_raw_from_device
@@ -965,6 +966,14 @@ async def test_conclave_temperature_respects_bridge_unit(mocked_bridge, unit, ex
 
 
 _RGBIC_DUMP = "light-rgbic-strip.json"
+# Captured attribute 352 payload: segment 5 off, Bounce at 77, Twinkle at 24,
+# depth 55, Trail and Remix on (see tests/v1/conclave/test_color_sequence.py).
+_EDITED_352 = (
+    "00800001064D0718370300140000FF640000000000FF640000000000FF640000000000FF6400"
+    "0000FF00000000000000FF006400000000FF006400000000FF006400000000FF006400000000"
+    "FF00640000000000FF6400000000FF006400000000FF00640000000000FF640000000000FF64"
+    "0000000000FF640000000000FF640000000000FF640000000000FF640000000000FF64000000"
+)
 
 
 async def _seed_rgbic_strip(bridge):
@@ -986,6 +995,112 @@ def _attr_payload(device, attr_id, value, data):
             "updatedTimestamp": 1700000000000,
         },
     }
+
+
+@pytest.mark.asyncio
+async def test_color_sequence_v2_push_updates_light_slot(mocked_bridge):
+    """A raw 352 push lands on the same model REST parses into."""
+    strip, light = await _seed_rgbic_strip(mocked_bridge)
+    assert light.color_sequence_v2["custom-2"].frames[0].green == 255
+
+    payload = _attr_payload(strip, 352, _EDITED_352, _EDITED_352)
+    assert await events.apply_attr_change(mocked_bridge, payload) is True
+    await mocked_bridge.async_block_until_done()
+
+    slot = light.color_sequence_v2["custom-2"]
+    assert slot.motion_effect is features.ColorSequenceMotionEffect.BOUNCE
+    assert slot.motion_speed == 77
+    assert slot.brightness_effect is features.ColorSequenceBrightnessEffect.TWINKLE
+    assert slot.brightness_speed == 24
+    assert slot.brightness_depth == 55
+    assert slot.trail is True
+    assert slot.remix is True
+    assert (slot.frames[4].red, slot.frames[4].brightness) == (255, 0)
+    assert len(slot.frames) == 20
+
+
+@pytest.mark.asyncio
+async def test_color_sequence_v2_push_leaves_other_slots(mocked_bridge):
+    strip, light = await _seed_rgbic_strip(mocked_bridge)
+    before = light.color_sequence_v2["custom-1"]
+    payload = _attr_payload(strip, 352, _EDITED_352, _EDITED_352)
+    assert await events.apply_attr_change(mocked_bridge, payload) is True
+    await mocked_bridge.async_block_until_done()
+    assert light.color_sequence_v2["custom-1"] == before
+
+
+@pytest.mark.asyncio
+async def test_color_sequence_v2_push_updates_cached_state(mocked_bridge):
+    """The cached REST state holds the same body the light model emits."""
+    strip, light = await _seed_rgbic_strip(mocked_bridge)
+    payload = _attr_payload(strip, 352, _EDITED_352, _EDITED_352)
+    assert await events.apply_attr_change(mocked_bridge, payload) is True
+    await mocked_bridge.async_block_until_done()
+    slot = light.color_sequence_v2["custom-2"]
+    cached = mocked_bridge.get_afero_device(strip.id)
+    state = next(
+        s
+        for s in cached.states
+        if s.functionClass == "color-sequence-v2" and s.functionInstance == "custom-2"
+    )
+    assert state.value == slot.api_value
+
+
+@pytest.mark.asyncio
+async def test_color_sequence_v2_push_keeps_unknown_fields(mocked_bridge):
+    """REST can know more than the raw attribute, and a write sends all of it."""
+    strip, light = await _seed_rgbic_strip(mocked_bridge)
+    cached = mocked_bridge.get_afero_device(strip.id)
+    (state,) = [
+        state
+        for state in cached.states
+        if (state.functionClass, state.functionInstance)
+        == ("color-sequence-v2", "custom-2")
+    ]
+    body = state.value["color-sequence-v2"]
+    body["foo"] = 1
+    body["frameBuffer"]["bar"] = 2
+    body["frameBuffer"]["framebuffer"][0]["baz"] = 3
+
+    payload = _attr_payload(strip, 352, _EDITED_352, _EDITED_352)
+    assert await events.apply_attr_change(mocked_bridge, payload) is True
+    await mocked_bridge.async_block_until_done()
+    slot = light.color_sequence_v2["custom-2"]
+    assert slot.motion_speed == 77
+    sent = slot.api_value["color-sequence-v2"]
+    assert sent["foo"] == 1
+    assert sent["frameBuffer"]["bar"] == 2
+    assert sent["frameBuffer"]["framebuffer"][0]["baz"] == 3
+    assert "baz" not in sent["frameBuffer"]["framebuffer"][1]
+
+
+@pytest.mark.parametrize(
+    ("cached", "expected"),
+    [
+        # Which segment a field belongs to is not known when there are more or less
+        ({"frames": [{"r": 1, "baz": 3}]}, {"frames": [{"r": 2}, {"r": 2}]}),
+        (None, {"frames": [{"r": 2}, {"r": 2}]}),
+        ("not an object", {"frames": [{"r": 2}, {"r": 2}]}),
+        (
+            {"foo": 1, "frames": [{"r": 1}, {"r": 1, "baz": 3}]},
+            {"foo": 1, "frames": [{"r": 2}, {"r": 2, "baz": 3}]},
+        ),
+    ],
+)
+def test_keep_unknown_fields(cached, expected):
+    pushed = {"frames": [{"r": 2}, {"r": 2}]}
+    assert events._keep_unknown_fields(cached, pushed) == expected
+
+
+@pytest.mark.asyncio
+async def test_color_sequence_v2_undecodable_push_keeps_cache(mocked_bridge):
+    strip, light = await _seed_rgbic_strip(mocked_bridge)
+    before = light.color_sequence_v2["custom-1"]
+    bad = "008000010032003264000014FF0000640000"
+    payload = _attr_payload(strip, 351, bad, bad)
+    assert await events.apply_attr_change(mocked_bridge, payload) is False
+    await mocked_bridge.async_block_until_done()
+    assert light.color_sequence_v2["custom-1"] == before
 
 
 @pytest.mark.asyncio

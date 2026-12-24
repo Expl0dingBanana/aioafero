@@ -98,7 +98,8 @@ Each frame also carries ``cct`` (kelvin) and ``white_brightness`` (0-100). The a
 pattern editor never sets them; they are kept unchanged on write unless ``frames``
 passes ``ColorSequenceFrame`` objects, which are written as given. Their visible
 effect on the strip has not been documented yet. Effect numbers outside the known
-enums are kept as plain ``int`` values.
+enums are kept as plain ``int`` values. Conclave pushes of the raw slot attributes
+are decoded into the same model (see :doc:`../conclave`).
 
 
 Dual-channel RGB+WW fixtures

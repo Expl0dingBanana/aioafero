@@ -18,6 +18,9 @@ Version 9.6.0
    (frames, motion and brightness effects, speeds, depth, Trail and Remix).
    ``LightController.set_color_sequence_v2`` writes a slot and, by default,
    shows it in the same update.
+ * Conclave pushes of the raw slot attributes (``351`` to ``353`` on the strip) are
+   decoded into the same ``Light.color_sequence_v2`` model; a payload that
+   cannot be decoded is skipped and the next REST poll reconciles the slot.
  * Stop logging the bearer token when a poll fails
    (`#124 <https://github.com/Expl0dingBanana/aioafero/issues/124>`__).
    The "Error contacting Afero IoT API" and "Unable to fetch version data"
