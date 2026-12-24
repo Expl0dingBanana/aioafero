@@ -21,6 +21,16 @@ Version 9.6.0
  * Conclave pushes of the raw slot attributes (``351`` to ``353`` on the strip) are
    decoded into the same ``Light.color_sequence_v2`` model; a payload that
    cannot be decoded is skipped and the next REST poll reconciles the slot.
+ * Stop logging the bearer token when a poll fails
+   (`#124 <https://github.com/Expl0dingBanana/aioafero/issues/124>`__).
+   The "Error contacting Afero IoT API" and "Unable to fetch version data"
+   warnings added in 9.5.0 printed the error's ``repr``, which for an HTTP
+   error includes the request headers. They now log only the status, message
+   and URL.
+ * New ``hide_username`` option on ``AferoBridgeV1``, ``AferoBridgeV1.open``,
+   ``AferoAuth`` and ``AferoAuth.for_login`` (default ``False``). When set, the
+   username (email) is left out of logger names and, with ``hide_secrets``,
+   redacted from logs.
 
 Version 9.5.0
 =============

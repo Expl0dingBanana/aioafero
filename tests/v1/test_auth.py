@@ -604,6 +604,40 @@ async def test_AferoAuth_for_login(aio_sess):
     assert test_auth._token_data is None
 
 
+@pytest.mark.parametrize(
+    ("hide_secrets", "hide_username", "logger_name", "username_secret"),
+    [
+        (True, False, "aioafero.v1[user@example.com]", False),
+        (True, True, "aioafero.v1", True),
+        (False, True, "aioafero.v1", False),
+    ],
+)
+@pytest.mark.asyncio
+async def test_AferoAuth_hide_username(
+    hide_secrets, hide_username, logger_name, username_secret, mocker, aio_sess
+):
+    add_secret = mocker.patch("aioafero.v1.auth.add_secret")
+    for test_auth in (
+        auth.AferoAuth(
+            aio_sess,
+            "user@example.com",
+            "refresh_token",
+            hide_secrets=hide_secrets,
+            hide_username=hide_username,
+        ),
+        auth.AferoAuth.for_login(
+            aio_sess,
+            "user@example.com",
+            "password",
+            hide_secrets=hide_secrets,
+            hide_username=hide_username,
+        ),
+    ):
+        assert test_auth.logger.name == logger_name
+    secrets = [call.args[0] for call in add_secret.call_args_list]
+    assert secrets.count("user@example.com") == (2 if username_secret else 0)
+
+
 @pytest.mark.asyncio
 async def test_for_login_requires_session():
     with pytest.raises(ValueError, match="session is required"):

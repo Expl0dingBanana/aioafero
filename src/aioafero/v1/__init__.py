@@ -131,6 +131,9 @@ class AferoBridgeV1:
         Defaults to "hubspace".
     :param hide_secrets: If True, sensitive information will be redacted from logs.
         Defaults to True.
+    :param hide_username: If True, treat the username (email) as a secret: it is left
+        out of logger names and, with ``hide_secrets``, redacted from logs.
+        Defaults to False.
     :param poll_version: If True, device version information will be polled periodically.
         Defaults to True.
     :param client_name: A name for the client to be used in the User-Agent header.
@@ -157,6 +160,7 @@ class AferoBridgeV1:
         discovery_interval: int = 3600,
         afero_client: str | None = "hubspace",
         hide_secrets: bool = True,
+        hide_username: bool = False,
         poll_version: bool = True,
         client_name: str | None = "aioafero",
         temperature_unit: TemperatureUnit = TemperatureUnit.CELSIUS,
@@ -186,10 +190,14 @@ class AferoBridgeV1:
             token_expiration=token_expiration,
             afero_client=afero_client,
             hide_secrets=hide_secrets,
+            hide_username=hide_username,
             client_name=client_name,
         )
         self.temperature_unit = temperature_unit
-        self.logger = logging.getLogger(f"{__package__}-{afero_client}[{username}]")
+        if hide_username:
+            self.logger = logging.getLogger(f"{__package__}-{afero_client}")
+        else:
+            self.logger = logging.getLogger(f"{__package__}-{afero_client}[{username}]")
         self._known_devs: dict[str, BaseResourcesController] = {}
         self._known_afero_devices: dict[str, AferoDevice] = {}
         # Per-parent metadevice consecutive Forbidden counts / paused poll set.
@@ -545,6 +553,7 @@ class AferoBridgeV1:
         discovery_interval: int = 3600,
         afero_client: str | None = "hubspace",
         hide_secrets: bool = True,
+        hide_username: bool = False,
         poll_version: bool = True,
         client_name: str | None = "aioafero",
         temperature_unit: TemperatureUnit = TemperatureUnit.CELSIUS,
@@ -568,6 +577,7 @@ class AferoBridgeV1:
             discovery_interval: Seconds between discovery polls.
             afero_client: Afero client identifier (default ``hubspace``).
             hide_secrets: Redact sensitive values from logs.
+            hide_username: Treat the username (email) as a secret.
             poll_version: Periodically fetch firmware version metadata.
             client_name: User-Agent token.
             temperature_unit: Unit for temperature API responses.
@@ -593,6 +603,7 @@ class AferoBridgeV1:
             discovery_interval=discovery_interval,
             afero_client=afero_client,
             hide_secrets=hide_secrets,
+            hide_username=hide_username,
             poll_version=poll_version,
             client_name=client_name,
             temperature_unit=temperature_unit,
@@ -778,7 +789,7 @@ class AferoBridgeV1:
                     ExceededMaximumRetries,
                 ) as err:
                     self.logger.warning(
-                        "Unable to fetch version data for device %s: %r",
+                        "Unable to fetch version data for device %s: %s",
                         dev_id,
                         err,
                     )

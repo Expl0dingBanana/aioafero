@@ -29,6 +29,8 @@ Common optional arguments:
 * ``discovery_interval`` — seconds between device discovery polls (default ``3600``)
 * ``temperature_unit`` — ``TemperatureUnit.CELSIUS`` (default) or ``FAHRENHEIT``
 * ``hide_secrets`` — redact sensitive values from logs (default ``True``)
+* ``hide_username`` — treat the username (email) as a secret: leave it out of logger
+  names and, with ``hide_secrets``, redact it from logs (default ``False``)
 * ``poll_version`` — periodically fetch firmware version metadata (default ``True``)
 * ``client_name`` — User-Agent token (default ``"aioafero"``)
 * ``enable_conclave`` — open the Conclave push socket once the first discovery
