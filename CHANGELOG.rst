@@ -12,6 +12,9 @@ Version 9.7.0
    longer raises ``KeyError``, which dropped that update of the device.
  * Fix fans that report a speed of zero (``fan-speed-6-000``). The update raised
    ``ValueError``, and such a fan was missing if it did so when discovered.
+ * ``anonymize_devices`` blanks Bluetooth keys (``abc-receiver-keys`` and
+   ``abc-transmitter-key``), PINs and the device ids inside states. Remove these
+   from dumps made with an earlier version before you share them.
 
 Version 9.6.0
 =============

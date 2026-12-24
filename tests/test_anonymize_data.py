@@ -445,3 +445,32 @@ def test_anonymize_split_clones_share_parent_mapping(mock_uuid):
         "its-a-1-light-main",
         "its-a-1-light-trim",
     }
+
+
+@pytest.mark.parametrize(
+    ("function_class", "value", "expected"),
+    [
+        (
+            "abc-receiver-keys",
+            {"keys": {"list": [{"deviceId": [1, 35], "key": [19, 113], "type": 2}]}},
+            {"keys": {"list": [{"deviceId": [0, 0], "key": [0, 0], "type": 2}]}},
+        ),
+        (
+            "lock-pin",
+            {"lock-pin": {"pin": "1234", "active": True, "type": 0}},
+            {"lock-pin": {"pin": "", "active": True, "type": 0}},
+        ),
+        ("lock-pin", {"lock-pin": {"pin": None}}, {"lock-pin": {"pin": None}}),
+        ("power", "on", "on"),
+    ],
+)
+def test_anonymize_secret_fields(function_class, value, expected):
+    """Keys and PINs are left out, and what they are part of is not."""
+    state = AferoState(functionClass=function_class, value=value)
+    assert anonymize_data.anonymize_state(state)["value"] == expected
+
+
+@pytest.mark.parametrize("function_class", sorted(anonymize_data.ANONYMIZE_STATES))
+def test_anonymize_identifying_states(function_class):
+    state = AferoState(functionClass=function_class, value="private")
+    assert "private" not in str(anonymize_data.anonymize_state(state))
