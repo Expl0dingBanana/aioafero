@@ -81,6 +81,8 @@ class BaseResourcesController[AferoResource]:
         self._subscribers: dict[str, list[EventSubscriptionType]] = {ID_FILTER_ALL: []}
         self._initialized: bool = False
         self._item_values = [x.value for x in self.ITEM_TYPES]
+        # Devices whose last event could not be processed
+        self._failing: set[str] = set()
 
     def __getitem__(self, device_id: str) -> AferoResource:
         """Get item by device_id."""
@@ -116,11 +118,49 @@ class BaseResourcesController[AferoResource]:
         if evt_data is None:
             return
         item_id = evt_data.get("device_id", None)
-        cur_item = await self._handle_event_type(evt_type, item_id, evt_data)
+        if self._should_load_again(evt_type, item_id, evt_data):
+            evt_type = EventType.RESOURCE_ADDED
+        try:
+            cur_item = await self._handle_event_type(evt_type, item_id, evt_data)
+        except Exception as err:  # noqa: BLE001
+            self._log_failure(item_id, evt_data, err)
+            # The states before the one that failed are applied, so tell about them
+            cur_item = self._items.get(item_id)
+        else:
+            if item_id in self._items or evt_type == EventType.RESOURCE_DELETED:
+                self._failing.discard(item_id)
         if evt_type == EventType.RESOURCE_UPDATE_RESPONSE:
             evt_type = EventType.RESOURCE_UPDATED
         if cur_item:
             await self.emit_to_subscribers(evt_type, item_id, cur_item)
+
+    def _should_load_again(
+        self, evt_type: EventType, item_id: str, evt_data: AferoEvent
+    ) -> bool:
+        """Tell if this is a chance to load a device that failed when it was added."""
+        return (
+            item_id in self._failing
+            and item_id not in self._items
+            and evt_type
+            in (EventType.RESOURCE_UPDATED, EventType.RESOURCE_UPDATE_RESPONSE)
+            # The echo of a write only has the states that were written
+            and bool(evt_data["device"].functions)
+        )
+
+    def _log_failure(self, item_id: str, evt_data: AferoEvent, err: Exception) -> None:
+        """Log a device that sent something unexpected, once until it is fine again."""
+        log = self._logger.debug if item_id in self._failing else self._logger.error
+        self._failing.add(item_id)
+        device = evt_data.get("device")
+        log(
+            "Unable to %s %s [%s]: %r. It is tried again on the next update. "
+            "Please open a bug report",
+            "update" if item_id in self._items else "load",
+            device.friendly_name if device else "device",
+            item_id,
+            err,
+            exc_info=err,
+        )
 
     async def _handle_event_type(
         self, evt_type: EventType, item_id: str, evt_data: AferoEvent

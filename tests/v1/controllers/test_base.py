@@ -21,6 +21,7 @@ from aioafero.v1.controllers.base import (
 from aioafero.v1.models.features import AferoFeature, AferoValueEmission, SelectFeature
 from aioafero.v1.models.resource import DeviceInformation
 from tests.v1 import utils
+from tests.v1.device_actions import settle
 
 MOCK_LAST_UPDATE_TIME = 12345
 MOCK_LAST_UPDATE_TIME_MS = MOCK_LAST_UPDATE_TIME * 1000
@@ -1728,3 +1729,65 @@ def test_unsubscribe(ex1_rc):
     ex1_rc._subscribers = {"*": [], "beans": [(whatever, None)]}
     unsub()
     assert ex1_rc._subscribers == {"*": [], "beans": []}
+
+
+def light_with(function_class: str, value) -> list[dict]:
+    """Return a light as the cloud sends it, with one state changed."""
+    raw = utils.create_hs_raw_from_dump("light-a21.json")
+    for state in raw[0]["state"]["values"]:
+        if state["functionClass"] == function_class:
+            state["value"] = value
+    return raw
+
+
+@pytest.mark.asyncio
+async def test_device_that_cannot_be_loaded_is_tried_again(mocked_bridge, caplog):
+    """It is added as soon as it can be read, and logged once until then."""
+    events = []
+    mocked_bridge.lights.subscribe(lambda evt_type, item: events.append(evt_type))
+
+    async def poll(raw):
+        await mocked_bridge.events.generate_events_from_data(raw)
+        await settle(mocked_bridge)
+        return [rec.getMessage() for rec in caplog.records if rec.levelname == "ERROR"]
+
+    for _ in range(2):
+        (error,) = await poll(light_with("brightness", None))
+    assert error.startswith("Unable to load friendly-device-")
+    assert mocked_bridge.lights.items == []
+    assert events == []
+    # The echo of a write does not have what is needed to load it
+    (light,) = light_with("brightness", 50)
+    light["description"]["functions"] = []
+    await poll([light])
+    assert mocked_bridge.lights.items == []
+
+    await poll(light_with("brightness", 50))
+    (item,) = mocked_bridge.lights.items
+    assert item.dimming.brightness == 50
+    assert events == [event.EventType.RESOURCE_ADDED]
+    assert mocked_bridge.get_device_controller(item.id) is mocked_bridge.lights
+    # It was fine in between, so this is news
+    assert len(await poll(light_with("brightness", None))) == 2
+
+
+@pytest.mark.asyncio
+async def test_update_that_fails_halfway_is_announced(mocked_bridge, caplog):
+    """Subscribers hear of what did change, or they would never see it."""
+    await mocked_bridge.events.generate_events_from_data(light_with("power", "on"))
+    await settle(mocked_bridge)
+    (light,) = mocked_bridge.lights.items
+    seen = []
+    mocked_bridge.lights.subscribe(lambda evt_type, item: seen.append(item.on.on))
+
+    raw = light_with("power", "off")
+    states = raw[0]["state"]["values"]
+    states.sort(key=lambda state: state["functionClass"] != "power")
+    states.append(
+        {"functionClass": "brightness", "functionInstance": None, "value": None}
+    )
+    await mocked_bridge.events.generate_events_from_data(raw)
+    await settle(mocked_bridge)
+    assert "Unable to update friendly-device-" in caplog.text
+    assert light.on.on is False
+    assert seen == [False]

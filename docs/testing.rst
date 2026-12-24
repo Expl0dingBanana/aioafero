@@ -85,6 +85,10 @@ device offline, and calls the methods of each controller (power, brightness, col
 lock, mode, ...). A device that is already on is also turned on after turning it off.
 ``tests/v1/data/device_actions/`` lists what each step sends and changes.
 
+``tests/v1/test_odd_values.py`` replaces every state by something the cloud does not
+document (null, an unknown text, another type, nothing). No other device may notice,
+and the device itself has to be back after the next good poll.
+
 After adding a dump, or changing behaviour on purpose, regenerate them and
 review the diff. Every changed line is a change callers can see:
 

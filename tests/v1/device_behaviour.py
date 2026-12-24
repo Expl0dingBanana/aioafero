@@ -123,12 +123,14 @@ def describe_resource(resource: Any) -> dict[str, Any]:
     for field in dataclasses.fields(resource):
         if field.name in FEATURE_KINDS or field.name == "_id":
             continue
-        value = plain(getattr(resource, field.name))
+        value = getattr(resource, field.name)
         if field.name == "device_information":
             value = {
-                key: val for key, val in value.items() if key not in SKIPPED_INFORMATION
+                info.name: getattr(value, info.name)
+                for info in dataclasses.fields(value)
+                if info.name not in SKIPPED_INFORMATION
             }
-        described[field.name] = value
+        described[field.name] = plain(value)
     return described | describe_features(resource)
 
 

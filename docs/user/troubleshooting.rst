@@ -8,6 +8,14 @@ Afero does not always report enough metadata for automatic classification.
 Open a PR against ``src/aioafero/device.py`` and update ``AferoDevice.__post_init__``
 so the device maps to the correct ``device_class``.
 
+Device is missing or does not update
+------------------------------------
+
+Look for ``Unable to load`` or ``Unable to update`` in the log. The cloud sent a value
+that aioafero does not expect. It is logged once per device, which is tried again on
+every update, and other devices are not affected. Please open a bug report with the
+log and an anonymized dump of the device.
+
 Slow or stale updates
 ---------------------
 

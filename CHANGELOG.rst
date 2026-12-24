@@ -19,6 +19,12 @@ Version 9.7.0
    keeps the value.
  * A device that cannot be split into its parts no longer stops the discovery of
    the others. It is logged once, and kept without its parts.
+ * A device that cannot be loaded because of an unexpected value is tried again on
+   every update, and added once it can be read. It stayed missing until a restart.
+ * An update that fails halfway announces what did change. Subscribers kept the old
+   values until those changed again.
+ * Both log one error that names the device, instead of ``Task exception was never
+   retrieved``.
  * ``anonymize_devices`` blanks Bluetooth keys (``abc-receiver-keys`` and
    ``abc-transmitter-key``), PINs and the device ids inside states. Remove these
    from dumps made with an earlier version before you share them.
