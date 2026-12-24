@@ -25,6 +25,8 @@ Version 9.7.0
    values until those changed again.
  * Both log one error that names the device, instead of ``Task exception was never
    retrieved``.
+ * A callback that raises no longer keeps an update from the other subscribers of
+   that device. The error is logged.
  * ``anonymize_devices`` blanks Bluetooth keys (``abc-receiver-keys`` and
    ``abc-transmitter-key``), PINs and the device ids inside states. Remove these
    from dumps made with an earlier version before you share them.

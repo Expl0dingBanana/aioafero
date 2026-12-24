@@ -125,7 +125,8 @@ alongside the REST poll status events.
 
 ``item`` is the controller's typed model (``Fan``, ``Light``, etc.) after the merge.
 Callbacks may be sync or ``async def``; async handlers are scheduled as tasks on the
-bridge event loop.
+bridge event loop. If a sync callback raises, the error is logged and the other
+subscribers still get the update.
 
 * ``bridge.events`` — ``EventStream``: bridge-level events such as ``CONNECTED`` /
   ``DISCONNECTED`` / ``RECONNECTED``, ``INVALID_AUTH``, ``POLLED_DATA`` /

@@ -702,6 +702,22 @@ async def test_emit_to_subscribers(
 
 
 @pytest.mark.asyncio
+async def test_failing_subscriber_does_not_stop_the_others(ex1_rc, mocker, caplog):
+    failing = mocker.Mock(side_effect=ValueError("not a number"))
+    working = mocker.Mock()
+    ex1_rc.subscribe(failing, id_filter="beans")
+    ex1_rc.subscribe(working, id_filter="beans")
+    await ex1_rc.emit_to_subscribers(
+        event.EventType.RESOURCE_UPDATED, "beans", test_res
+    )
+    failing.assert_called_once()
+    working.assert_called_once_with(event.EventType.RESOURCE_UPDATED, test_res)
+    (record,) = [rec for rec in caplog.records if rec.levelname == "ERROR"]
+    assert record.getMessage() == "A subscriber failed on beans"
+    assert record.exc_info[0] is ValueError
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize(
     ("evt_type", "evt_data", "called"),
     [

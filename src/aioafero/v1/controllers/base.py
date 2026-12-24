@@ -222,8 +222,12 @@ class BaseResourcesController[AferoResource]:
             # dispatch the full resource object to the callback
             if iscoroutinefunction(callback):
                 self._bridge.add_job(asyncio.create_task(callback(evt_type, item)))
-            else:
+                continue
+            try:
                 callback(evt_type, item)
+            except Exception:
+                # The other subscribers still need to hear about it
+                self._logger.exception("A subscriber failed on %s", item_id)
 
     def get_filtered_devices(self, initial_data: list[dict]) -> list[AferoDevice]:
         """Determine devices that align to the controller."""
