@@ -43,16 +43,16 @@ jobs:
           # Tags are bare versions (e.g. 9.5.0); Read the Docs builds one docs
           # version per tag. Re-running after a later step failed is fine as
           # long as the tag already points at this commit.
-          EXISTING=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$VERSION" --jq .object.sha 2>/dev/null || true)
-          if [ -n "$EXISTING" ]; then
-            TARGET=$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$EXISTING" --jq .object.sha 2>/dev/null || echo "$EXISTING")
-            if [ "$TARGET" != "$GITHUB_SHA" ]; then
-              echo "::error::Tag $VERSION already exists on $TARGET, not $GITHUB_SHA. Bump the version in pyproject.toml."
-              exit 1
-            fi
-            echo "Tag $VERSION already on $GITHUB_SHA; continuing."
-          else
+          # The ^{} line is the commit of an annotated tag, and comes last.
+          REFS=$(git ls-remote origin "refs/tags/$VERSION" "refs/tags/$VERSION^{}")
+          TARGET=$(echo "$REFS" | tail -n 1 | cut -f 1)
+          if [ -z "$TARGET" ]; then
             gh release create "$VERSION" --target "$GITHUB_SHA" --title "$VERSION" --generate-notes
+          elif [ "$TARGET" != "$GITHUB_SHA" ]; then
+            echo "::error::Tag $VERSION already exists on $TARGET, not $GITHUB_SHA. Bump the version in pyproject.toml."
+            exit 1
+          else
+            echo "Tag $VERSION already on $GITHUB_SHA; continuing."
           fi
 
   pypi-publish:
